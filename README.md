@@ -17,6 +17,7 @@ NeatBot is a Discord bourbon bot built with Python, `discord.py`, and guild-scop
 - `/referral-set member: inviter:` (mods) credits a member's referral by hand.
 - `/referral-remove member:` (mods) takes a referral credit away.
 - `/referral-winners` (mods) posts the 1st/2nd/3rd place podium in the current channel.
+- `/referral-export` (mods) downloads every referral on record as a CSV.
 
 ## Allocation Tracker
 
@@ -42,7 +43,7 @@ BOTY and Battle votes are stored in local JSON files on the running service. For
 
 When a member joins, NeatBot works out which invite link they used and credits whoever
 created it. The leaderboard counts members who joined before `REFERRAL_CONTEST_END`
-(default: end of Dec 1, 2026, Central) and were still in the server when it closed. Ties go
+(default: end of Dec 15, 2026, Central) and were still in the server when it closed. Ties go
 to whoever reached their total first. Self-invites and bots never count, and a member who
 leaves and rejoins keeps their original referral, so nobody gets credit twice.
 
@@ -68,6 +69,9 @@ system channel.
 Only joins after tracking is turned on are detected. Vanity URLs, invites NeatBot could not
 read, and joins before tracking started show up as unknown; fix those with `/referral-set`.
 Referral history lives in SQLite at `REFERRAL_DB_PATH` (`/data/referrals.db`), on the volume.
+NeatBot snapshots that database to `referral-backups/` next to it on startup and every 6 hours,
+keeping the latest 30. Members who join while the bot is offline (a deploy or restart) are
+recorded on startup and listed in the log channel so a mod can credit them with `/referral-set`.
 
 ## Local Setup
 

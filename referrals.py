@@ -1,6 +1,9 @@
 import asyncio
+import csv
+import io
 import os
 import random
+import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -17,8 +20,8 @@ DB_PATH = Path(
         "/data/referrals.db" if Path("/data").exists() else Path(__file__).parent / "referrals.db"
     )
 )
-# Default: the contest closes at the end of Dec 1, Central time (CST is UTC-6 in December).
-CONTEST_END_RAW = os.getenv("REFERRAL_CONTEST_END", "2026-12-01T23:59:59-06:00")
+# Default: the contest closes at the end of Dec 15, Central time (CST is UTC-6 in December).
+CONTEST_END_RAW = os.getenv("REFERRAL_CONTEST_END", "2026-12-15T23:59:59-06:00")
 CONTEST_START_RAW = os.getenv("REFERRAL_CONTEST_START", "")
 
 
@@ -100,6 +103,9 @@ ROYAL_RETURNS = [
     "His Majesty Jon 👑 grants a full royal pardon. 📜🥃",
 ]
 ANNOUNCE_CHECK_SECONDS = 300
+BACKUP_DIR = DB_PATH.parent / "referral-backups"
+BACKUPS_TO_KEEP = 30
+BACKUP_EVERY_SECONDS = 6 * 60 * 60
 GOLD = discord.Color.from_str("#C9973A")
 PLACES = ["🥇 1st Place", "🥈 2nd Place", "🥉 3rd Place"]
 
@@ -146,9 +152,12 @@ class ReferralCog(commands.Cog):
         self.announce_task: Optional[asyncio.Task] = None
         self.variant_decks: dict[tuple[int, str], list[str]] = {}
         self.last_variant: dict[tuple[int, str], str] = {}
+        self.last_backup: Optional[datetime] = None
 
     async def cog_load(self):
         await self.init_db()
+        print(f"Referral contest ends {CONTEST_END.isoformat()} (REFERRAL_CONTEST_END={CONTEST_END_RAW!r}).")
+        await self.backup_db()
         self.announce_task = asyncio.create_task(self.announce_loop())
 
     async def cog_unload(self):
@@ -197,6 +206,41 @@ class ReferralCog(commands.Cog):
             )
             await db.commit()
 
+    # ---------- backups ----------
+
+    def _backup_sync(self):
+        if not self.db_path.exists():
+            return None
+
+        BACKUP_DIR.mkdir(parents=True, exist_ok=True)
+        target = BACKUP_DIR / f"referrals-{utcnow().strftime('%Y%m%d-%H%M%S')}.db"
+        source = sqlite3.connect(self.db_path)
+        dest = sqlite3.connect(target)
+
+        try:
+            # SQLite's online backup API copies a consistent snapshot even while the bot is writing.
+            source.backup(dest)
+        finally:
+            dest.close()
+            source.close()
+
+        old = sorted(BACKUP_DIR.glob("referrals-*.db"))[:-BACKUPS_TO_KEEP]
+
+        for path in old:
+            path.unlink(missing_ok=True)
+
+        return target
+
+    async def backup_db(self):
+        try:
+            target = await asyncio.to_thread(self._backup_sync)
+            self.last_backup = utcnow()
+
+            if target:
+                print(f"Referral DB backed up to {target}")
+        except Exception as exc:
+            print(f"WARNING: referral DB backup failed: {exc}")
+
     # ---------- invite tracking ----------
 
     def guild_lock(self, guild_id: int):
@@ -228,6 +272,57 @@ class ReferralCog(commands.Cog):
         for guild in self.bot.guilds:
             async with self.guild_lock(guild.id):
                 self.invite_cache[guild.id] = await self.snapshot_invites(guild)
+
+            try:
+                await self.record_missed_joins(guild)
+            except Exception as exc:
+                print(f"Could not check for missed joins in {guild.name}: {exc}")
+
+    async def record_missed_joins(self, guild: discord.Guild):
+        """Members who joined while NeatBot was offline (a deploy or restart) never fire
+        on_member_join. Record them so they show up for mods to credit with /referral-set."""
+        async with aiosqlite.connect(self.db_path) as db:
+            cursor = await db.execute(
+                "SELECT MIN(joined_at) FROM referrals WHERE guild_id = ?",
+                (str(guild.id),),
+            )
+            row = await cursor.fetchone()
+            tracking_started = row[0] if row else None
+
+            if not tracking_started:
+                return
+
+            cursor = await db.execute("SELECT member_id FROM referrals WHERE guild_id = ?", (str(guild.id),))
+            known = {r[0] for r in await cursor.fetchall()}
+            missed = [
+                m for m in guild.members
+                if not m.bot
+                and m.joined_at
+                and str(m.id) not in known
+                and to_db_time(m.joined_at) > tracking_started
+            ]
+
+            for member in missed:
+                await db.execute(
+                    """
+                    INSERT OR IGNORE INTO referrals (
+                        guild_id, member_id, member_name, inviter_id, invite_code, source, joined_at, left_at
+                    )
+                    VALUES (?, ?, ?, NULL, NULL, 'missed', ?, NULL)
+                    """,
+                    (str(guild.id), str(member.id), str(member), to_db_time(member.joined_at)),
+                )
+
+            await db.commit()
+
+        if missed:
+            names = ", ".join(m.mention for m in missed[:20])
+            more = f" …and {len(missed) - 20} more" if len(missed) > 20 else ""
+            await self.log(
+                guild,
+                f"⚠️ {len(missed)} member(s) joined while I was offline, so I couldn't see their invite: "
+                f"{names}{more}. Credit them with `/referral-set`.",
+            )
 
     @commands.Cog.listener()
     async def on_guild_join(self, guild: discord.Guild):
@@ -593,6 +688,9 @@ class ReferralCog(commands.Cog):
         await self.bot.wait_until_ready()
 
         while not self.bot.is_closed():
+            if not self.last_backup or (utcnow() - self.last_backup).total_seconds() >= BACKUP_EVERY_SECONDS:
+                await self.backup_db()
+
             if contest_over():
                 for guild in self.bot.guilds:
                     try:
@@ -742,6 +840,35 @@ class ReferralCog(commands.Cog):
             await self.mark_announced(interaction.guild.id, message)
 
         await interaction.followup.send("Posted.", ephemeral=True)
+
+    @app_commands.command(name="referral-export", description="Mods: download every referral on record as a CSV.")
+    @app_commands.checks.has_permissions(manage_guild=True)
+    async def referral_export(self, interaction: discord.Interaction):
+        if not interaction.guild:
+            await interaction.response.send_message("This command only works in a server.", ephemeral=True)
+            return
+
+        async with aiosqlite.connect(self.db_path) as db:
+            cursor = await db.execute(
+                """
+                SELECT member_id, member_name, inviter_id, invite_code, source, joined_at, left_at
+                FROM referrals WHERE guild_id = ? ORDER BY joined_at
+                """,
+                (str(interaction.guild.id),),
+            )
+            rows = await cursor.fetchall()
+
+        buffer = io.StringIO()
+        writer = csv.writer(buffer)
+        writer.writerow(["member_id", "member_name", "inviter_id", "inviter_name", "invite_code", "source", "joined_at", "left_at"])
+
+        for member_id, member_name, inviter_id, code, source, joined_at, left_at in rows:
+            inviter = interaction.guild.get_member(int(inviter_id)) if inviter_id else None
+            writer.writerow([member_id, member_name, inviter_id or "", str(inviter) if inviter else "", code or "", source, joined_at, left_at or ""])
+
+        stamp = utcnow().strftime("%Y%m%d-%H%M")
+        file = discord.File(io.BytesIO(buffer.getvalue().encode("utf-8")), filename=f"referrals-{stamp}.csv")
+        await interaction.response.send_message(f"{len(rows)} referral records.", file=file, ephemeral=True)
 
     async def cog_app_command_error(self, interaction: discord.Interaction, error: app_commands.AppCommandError):
         if isinstance(error, app_commands.MissingPermissions):
