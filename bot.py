@@ -5787,57 +5787,68 @@ async def handle_allocation_tracker_message(message: discord.Message):
     )
 
 
+CHAT_TRIGGER_IMAGES = [
+    (FELLAS_PATTERN, FELLAS_IMAGE_PATH, "fellas.png"),
+    (WHADD_PATTERN, WHADD_IMAGE_PATH, "whadd.png"),
+    (NERD_PATTERN, NERD_IMAGE_PATH, "nerd.jpg"),
+    (GOOD_BOT_PATTERN, GOOD_BOT_IMAGE_PATH, "good-bot.png"),
+    (BAD_BOT_PATTERN, BAD_BOT_IMAGE_PATH, "bad-bot.png"),
+    (KOALA_PATTERN, KOALA_IMAGE_PATH, "koala.png"),
+    (YUH_PATTERN, YUH_IMAGE_PATH, "yuh.png"),
+    (MID_PATTERN, MID_IMAGE_PATH, "mid.jpg"),
+    (CUCK_PATTERN, CUCK_IMAGE_PATH, "cuck.jpg"),
+    (NATASHA_PATTERN, NATASHA_IMAGE_PATH, "natasha.jpg"),
+    (COLORED_CORN_PATTERN, YELLOW_DENT_IMAGE_PATH, "yellow-dent.jpg"),
+]
+# Discord allows at most 10 attachments per message, and caps the upload size
+# (10 MB on servers without boosts), so big batches are split across messages.
+MAX_ATTACHMENTS_PER_MESSAGE = 10
+MAX_ATTACHMENT_BYTES_PER_MESSAGE = 9 * 1024 * 1024
+
+
+def batch_chat_trigger_images(matches):
+    batches, batch, batch_bytes = [], [], 0
+
+    for image_path, filename in matches:
+        size = image_path.stat().st_size
+
+        if batch and (
+            len(batch) >= MAX_ATTACHMENTS_PER_MESSAGE
+            or batch_bytes + size > MAX_ATTACHMENT_BYTES_PER_MESSAGE
+        ):
+            batches.append(batch)
+            batch, batch_bytes = [], 0
+
+        batch.append((image_path, filename))
+        batch_bytes += size
+
+    if batch:
+        batches.append(batch)
+
+    return batches
+
+
+def matching_chat_trigger_images(content: str):
+    return [
+        (image_path, filename)
+        for pattern, image_path, filename in CHAT_TRIGGER_IMAGES
+        if pattern.search(content) and image_path.exists()
+    ]
+
+
 async def maybe_send_chat_trigger_image(message: discord.Message):
     if not message.guild:
         return
 
-    content = message.content or ""
-    image_path = None
-    filename = None
+    # Every trigger in the message posts its image, together in one message.
+    matches = matching_chat_trigger_images(message.content or "")
 
-    if FELLAS_PATTERN.search(content):
-        image_path = FELLAS_IMAGE_PATH
-        filename = "fellas.png"
-    elif WHADD_PATTERN.search(content):
-        image_path = WHADD_IMAGE_PATH
-        filename = "whadd.png"
-    elif NERD_PATTERN.search(content):
-        image_path = NERD_IMAGE_PATH
-        filename = "nerd.jpg"
-    elif GOOD_BOT_PATTERN.search(content):
-        image_path = GOOD_BOT_IMAGE_PATH
-        filename = "good-bot.png"
-    elif BAD_BOT_PATTERN.search(content):
-        image_path = BAD_BOT_IMAGE_PATH
-        filename = "bad-bot.png"
-    elif KOALA_PATTERN.search(content):
-        image_path = KOALA_IMAGE_PATH
-        filename = "koala.png"
-    elif YUH_PATTERN.search(content):
-        image_path = YUH_IMAGE_PATH
-        filename = "yuh.png"
-    elif MID_PATTERN.search(content):
-        image_path = MID_IMAGE_PATH
-        filename = "mid.jpg"
-    elif CUCK_PATTERN.search(content):
-        image_path = CUCK_IMAGE_PATH
-        filename = "cuck.jpg"
-    elif NATASHA_PATTERN.search(content):
-        image_path = NATASHA_IMAGE_PATH
-        filename = "natasha.jpg"
-    elif COLORED_CORN_PATTERN.search(content):
-        image_path = YELLOW_DENT_IMAGE_PATH
-        filename = "yellow-dent.jpg"
-
-    if not image_path or not image_path.exists():
-        return
-
-    try:
-        file = discord.File(image_path, filename=filename)
-        await message.channel.send(file=file)
-    except discord.HTTPException:
-        pass
-
+    for batch in batch_chat_trigger_images(matches):
+        try:
+            files = [discord.File(image_path, filename=filename) for image_path, filename in batch]
+            await message.channel.send(files=files)
+        except discord.HTTPException:
+            pass
 
 intents = discord.Intents.default()
 intents.message_content = True
