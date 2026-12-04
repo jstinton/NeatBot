@@ -100,7 +100,13 @@ YUH_PATTERN = re.compile(r"\byuh+\b", re.IGNORECASE)
 MID_PATTERN = re.compile(r"\bmi+d\b", re.IGNORECASE)
 CUCK_PATTERN = re.compile(r"\bcu+ck\b|🪑|<a?:cuck:\d+>", re.IGNORECASE)
 NATASHA_PATTERN = re.compile(r"\bnatasha+\b", re.IGNORECASE)
-COLORED_CORN_PATTERN = re.compile(r"\b(?:red|blue)[\s_-]*corns?\b", re.IGNORECASE)
+# Red or blue corn in words or emoji, mixed freely: "red corn", "bluecorn",
+# "blue 🌽", "🔵 corn", "blue 🔵 🌽", "🟥🌽". Hearts are left out so "I ❤️ 🌽" stays quiet.
+CORN_COLOR = r"(?:\b(?:red|blue)|🔴|🔵|🟥|🟦)"
+COLORED_CORN_PATTERN = re.compile(
+    CORN_COLOR + r"(?:[\s_-]*" + CORN_COLOR + r")*[\s_-]*(?:corns?\b|🌽)",
+    re.IGNORECASE,
+)
 HANDYBOT_CLAIM_PATTERN = re.compile(
     r"\b(?:i\s+)?snagged(?:\s+that\s+bottle|\s+it)?\b|\bi\s+(?:got|grabbed|secured|picked\s+up)\b",
     re.IGNORECASE
