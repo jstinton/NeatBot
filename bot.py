@@ -5800,6 +5800,8 @@ CHAT_TRIGGER_IMAGES = [
     (NATASHA_PATTERN, NATASHA_IMAGE_PATH, "natasha.jpg"),
     (COLORED_CORN_PATTERN, YELLOW_DENT_IMAGE_PATH, "yellow-dent.jpg"),
 ]
+# Secret phrase that posts every trigger image at once.
+POUR_THEM_ALL_PATTERN = re.compile(r"\bpour\s+(?:them|th[ae]m|'?em)\s+all\b", re.IGNORECASE)
 # Discord allows at most 10 attachments per message, and caps the upload size
 # (10 MB on servers without boosts), so big batches are split across messages.
 MAX_ATTACHMENTS_PER_MESSAGE = 10
@@ -5829,10 +5831,11 @@ def batch_chat_trigger_images(matches):
 
 
 def matching_chat_trigger_images(content: str):
+    pour_them_all = bool(POUR_THEM_ALL_PATTERN.search(content))
     return [
         (image_path, filename)
         for pattern, image_path, filename in CHAT_TRIGGER_IMAGES
-        if pattern.search(content) and image_path.exists()
+        if (pour_them_all or pattern.search(content)) and image_path.exists()
     ]
 
 
