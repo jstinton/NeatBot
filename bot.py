@@ -65,6 +65,7 @@ MID_IMAGE_PATH = Path(__file__).parent / "assets" / "mid.jpg"
 CUCK_IMAGE_PATH = Path(__file__).parent / "assets" / "cuck.jpg"
 NATASHA_IMAGE_PATH = Path(__file__).parent / "assets" / "natasha.jpg"
 YELLOW_DENT_IMAGE_PATH = Path(__file__).parent / "assets" / "yellow-dent.jpg"
+TRIBUSSY_IMAGE_PATH = Path(__file__).parent / "assets" / "tribussy.jpg"
 ALLOCATION_DB_PATH = Path(
     os.getenv(
         "ALLOCATION_DB_PATH",
@@ -107,6 +108,7 @@ COLORED_CORN_PATTERN = re.compile(
     CORN_COLOR + r"(?:[\s_-]*" + CORN_COLOR + r")*[\s_-]*(?:corns?\b|🌽)",
     re.IGNORECASE,
 )
+TRIBUSSY_PATTERN = re.compile(r"\btribu+ss+y+\b", re.IGNORECASE)
 HANDYBOT_CLAIM_PATTERN = re.compile(
     r"\b(?:i\s+)?snagged(?:\s+that\s+bottle|\s+it)?\b|\bi\s+(?:got|grabbed|secured|picked\s+up)\b",
     re.IGNORECASE
@@ -5805,6 +5807,7 @@ CHAT_TRIGGER_IMAGES = [
     (CUCK_PATTERN, CUCK_IMAGE_PATH, "cuck.jpg"),
     (NATASHA_PATTERN, NATASHA_IMAGE_PATH, "natasha.jpg"),
     (COLORED_CORN_PATTERN, YELLOW_DENT_IMAGE_PATH, "yellow-dent.jpg"),
+    (TRIBUSSY_PATTERN, TRIBUSSY_IMAGE_PATH, "tribussy.jpg"),
 ]
 # Secret phrase that posts every trigger image at once.
 POUR_THEM_ALL_PATTERN = re.compile(r"\bpour\s+(?:them|th[ae]m|'?em)\s+all\b", re.IGNORECASE)
