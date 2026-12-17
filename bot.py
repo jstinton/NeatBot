@@ -111,7 +111,7 @@ COLORED_CORN_PATTERN = re.compile(
     re.IGNORECASE,
 )
 TRIBUSSY_PATTERN = re.compile(r"\btribu+ss+y+\b", re.IGNORECASE)
-TANAGUSSY_PATTERN = re.compile(r"\btana+gu+ss+y+\b", re.IGNORECASE)
+TANAGUSSY_PATTERN = re.compile(r"\btana+gu+ss+y+\b|\btangy[\s_-]*bu+ss+y+\b", re.IGNORECASE)
 SANTA_PATTERN = re.compile(
     r"\bmerry\s+(?:christmas|x-?mas)\b|\bsanta\b|\bmrs\.?\s+claus(?:e|es)?\b|🎅|🤶|🧑\u200d🎄",
     re.IGNORECASE,
