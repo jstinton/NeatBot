@@ -111,7 +111,7 @@ COLORED_CORN_PATTERN = re.compile(
 )
 TRIBUSSY_PATTERN = re.compile(r"\btribu+ss+y+\b", re.IGNORECASE)
 SANTA_PATTERN = re.compile(
-    r"\bmerry\s+(?:christmas|x-?mas)\b|\bsanta\b|\bmrs\.?\s+claus(?:e|es)?\b",
+    r"\bmerry\s+(?:christmas|x-?mas)\b|\bsanta\b|\bmrs\.?\s+claus(?:e|es)?\b|🎅|🤶|🧑\u200d🎄",
     re.IGNORECASE,
 )
 HANDYBOT_CLAIM_PATTERN = re.compile(
