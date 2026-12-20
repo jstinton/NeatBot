@@ -8,6 +8,12 @@ from typing import Optional
 
 import aiohttp
 import discord
+
+try:
+    # Connects with a real Chrome TLS fingerprint, which bot filters let through when aiohttp gets blocked.
+    from curl_cffi.requests import AsyncSession as BrowserSession
+except ImportError:  # pragma: no cover - optional until requirements are installed
+    BrowserSession = None
 from discord import app_commands
 from discord.ext import commands
 
@@ -213,6 +219,7 @@ class BearsCog(commands.Cog):
         self.cached_at = 0.0  # time.monotonic() of the last live fetch
         self.fetched_wall: Optional[float] = None  # time.time() of the last good fetch
         self.no_game = False
+        self.last_error: Optional[str] = None
         self.lock = asyncio.Lock()
         self.poll_task: Optional[asyncio.Task] = None
         self.load_saved()
@@ -259,6 +266,19 @@ class BearsCog(commands.Cog):
 
             if attempt < FETCH_ATTEMPTS - 1:
                 await asyncio.sleep(0.5 * 2 ** attempt)
+
+        # aiohttp was refused or couldn't connect: try again looking exactly like Chrome.
+        if BrowserSession is not None:
+            try:
+                async with BrowserSession(impersonate="chrome", timeout=8) as browser:
+                    response = await browser.get(url)
+
+                if response.status_code == 200:
+                    return json.loads(response.content)
+
+                last_error = ValueError(f"HTTP {response.status_code} (aiohttp: {last_error!r})")
+            except Exception as exc:
+                last_error = ValueError(f"{type(exc).__name__}: {exc} (aiohttp: {last_error!r})")
 
         raise last_error
 
@@ -307,8 +327,10 @@ class BearsCog(commands.Cog):
                 game = await self.fetch_game()
             except Exception as exc:
                 print(f"/bears could not fetch the score: {exc}")
+                self.last_error = str(exc)
                 return False
 
+            self.last_error = None
             self.cached_at, self.fetched_wall = time.monotonic(), time.time()
             self.no_game = game is None
 
@@ -377,6 +399,10 @@ class BearsCog(commands.Cog):
         if not live and self.fetched_wall:
             minutes = max(1, int((time.time() - self.fetched_wall) // 60))
             footer = f"ESPN's slow right now. This is the last score I got, {minutes} min ago. Drink responsibly, ya jagoff."
+
+        if not live and self.last_error:
+            # Show why ESPN failed so it can be fixed without digging through server logs.
+            footer += f"\nESPN error: {self.last_error}"[:300]
 
         embed.set_footer(text=footer)
 
