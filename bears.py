@@ -1,5 +1,6 @@
 import random
 import time
+from pathlib import Path
 from typing import Optional
 
 import aiohttp
@@ -12,6 +13,7 @@ SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/sco
 TEAM_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/chi"
 BEARS_ABBR = "CHI"
 CACHE_SECONDS = 30
+BEARS_IMAGE_PATH = Path(__file__).parent / "assets" / "bears.jpg"
 NAVY = discord.Color.from_str("#0B162A")
 ORANGE = discord.Color.from_str("#C83803")
 GREY = discord.Color.from_str("#6B6B6B")
@@ -252,7 +254,15 @@ class BearsCog(commands.Cog):
             embed.add_field(name="Status", value=game["detail"], inline=False)
 
         embed.set_footer(text="Scores from ESPN. Drink responsibly, ya jagoff.")
-        await interaction.followup.send(embed=embed)
+
+        if not BEARS_IMAGE_PATH.exists():
+            await interaction.followup.send(embed=embed)
+            return
+
+        # Discord puts an embed's image below its text, so the picture gets its own embed first.
+        file = discord.File(BEARS_IMAGE_PATH, filename="bears.jpg")
+        picture = discord.Embed(color=color).set_image(url="attachment://bears.jpg")
+        await interaction.followup.send(file=file, embeds=[picture, embed])
 
 
 async def setup(bot: commands.Bot):
