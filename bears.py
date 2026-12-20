@@ -134,11 +134,20 @@ def parse_event(event: dict) -> Optional[dict]:
         "opp": team.get("shortDisplayName") or team.get("displayName") or team.get("abbreviation") or "other guys",
         "opp_full": team.get("displayName") or team.get("shortDisplayName") or "Opponent",
         "home": bears.get("homeAway") == "home",
-        "link": next(
-            (l.get("href") for l in event.get("links") or [] if "gamecast" in (l.get("rel") or [])),
-            None,
-        ),
+        "link": game_link(event),
     }
+
+
+def game_link(event: dict) -> Optional[str]:
+    # The team feed tags the game page "gamecast"; the scoreboard tags it "live" (or "summary" when it's over).
+    links = event.get("links") or []
+
+    for rel in ("gamecast", "live", "summary"):
+        for link in links:
+            if rel in (link.get("rel") or []) and link.get("href"):
+                return link["href"]
+
+    return None
 
 
 def broadcast(game: dict) -> tuple[str, str, discord.Color]:
