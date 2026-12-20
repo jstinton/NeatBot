@@ -1,3 +1,6 @@
+import asyncio
+import json
+import os
 import random
 import time
 from pathlib import Path
@@ -13,6 +16,24 @@ SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/sco
 TEAM_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/chi"
 BEARS_ABBR = "CHI"
 CACHE_SECONDS = 30
+# ESPN rejects requests with an unfamiliar User-Agent (HTTP 403), so look like a browser.
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json",
+}
+FETCH_ATTEMPTS = 3
+LIVE_POLL_SECONDS = 60
+IDLE_POLL_SECONDS = 10 * 60
+# The last good score is saved so /bears can always answer, even if ESPN is down or the bot restarted.
+LAST_GAME_PATH = Path(
+    os.getenv(
+        "BEARS_LAST_GAME_PATH",
+        "/data/bears_last_game.json" if Path("/data").exists() else Path(__file__).parent / "bears_last_game.json",
+    )
+)
 BEARS_IMAGE_PATH = Path(__file__).parent / "assets" / "bears.jpg"
 NAVY = discord.Color.from_str("#0B162A")
 ORANGE = discord.Color.from_str("#C83803")
@@ -180,88 +201,191 @@ def broadcast(game: dict) -> tuple[str, str, discord.Color]:
     return "🐻😬 All Tied Up", pick(TIED_LINES, **values), NAVY
 
 
+def game_is_complete(game: Optional[dict]) -> bool:
+    # A started game without both scores is a half-filled feed; don't trust it over a saved score.
+    return bool(game) and (game["state"] == "pre" or (game["us"] is not None and game["them"] is not None))
+
+
 class BearsCog(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
         self.cached: Optional[dict] = None
-        self.cached_at = 0.0
+        self.cached_at = 0.0  # time.monotonic() of the last live fetch
+        self.fetched_wall: Optional[float] = None  # time.time() of the last good fetch
+        self.no_game = False
+        self.lock = asyncio.Lock()
+        self.poll_task: Optional[asyncio.Task] = None
+        self.load_saved()
+
+    async def cog_load(self):
+        self.poll_task = asyncio.create_task(self.poll_loop())
+
+    async def cog_unload(self):
+        if self.poll_task:
+            self.poll_task.cancel()
+
+    # ---------- saved score ----------
+
+    def load_saved(self):
+        try:
+            saved = json.loads(LAST_GAME_PATH.read_text())
+            self.cached, self.fetched_wall = saved["game"], saved["fetched_at"]
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+
+    def save(self):
+        try:
+            LAST_GAME_PATH.parent.mkdir(parents=True, exist_ok=True)
+            tmp = LAST_GAME_PATH.with_suffix(".tmp")
+            tmp.write_text(json.dumps({"game": self.cached, "fetched_at": self.fetched_wall}))
+            tmp.replace(LAST_GAME_PATH)
+        except OSError as exc:
+            print(f"/bears could not save the last score: {exc!r}")
+
+    # ---------- fetching ----------
 
     async def fetch_json(self, session: aiohttp.ClientSession, url: str):
-        async with session.get(url) as response:
-            if response.status != 200:
-                raise ValueError(f"ESPN returned HTTP {response.status}")
-            return await response.json(content_type=None)
+        last_error = None
 
-    async def current_game(self) -> Optional[dict]:
-        if self.cached and time.monotonic() - self.cached_at < CACHE_SECONDS:
-            return self.cached
+        for attempt in range(FETCH_ATTEMPTS):
+            try:
+                async with session.get(url) as response:
+                    if response.status == 200:
+                        return await response.json(content_type=None)
 
-        timeout = aiohttp.ClientTimeout(total=8)
-        headers = {"User-Agent": "NeatBot/1.0"}
+                    last_error = ValueError(f"ESPN returned HTTP {response.status} for {url}")
+            except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as exc:
+                last_error = exc
 
-        async with aiohttp.ClientSession(timeout=timeout, headers=headers) as session:
+            if attempt < FETCH_ATTEMPTS - 1:
+                await asyncio.sleep(0.5 * 2 ** attempt)
+
+        raise last_error
+
+    async def fetch_game(self) -> Optional[dict]:
+        """Fetch the Bears game from ESPN. Raises if every source failed."""
+        timeout = aiohttp.ClientTimeout(total=6)
+        errors = []
+
+        async with aiohttp.ClientSession(timeout=timeout, headers=HEADERS) as session:
             # This week's scoreboard has the live or most recent game.
-            scoreboard = await self.fetch_json(session, SCOREBOARD_URL)
-            game = None
+            try:
+                scoreboard = await self.fetch_json(session, SCOREBOARD_URL)
 
-            for event in scoreboard.get("events") or []:
-                game = parse_event(event)
+                for event in scoreboard.get("events") or []:
+                    game = parse_event(event)
 
-                if game:
-                    break
+                    if game_is_complete(game):
+                        return game
+            except Exception as exc:
+                errors.append(exc)
 
-            # Bye week (or the scoreboard rolled over): fall back to the team's next game.
-            if not game:
+            # Bye week, rolled-over scoreboard, or the scoreboard is down: try the team's own feed.
+            try:
                 team = await self.fetch_json(session, TEAM_URL)
 
                 for event in (team.get("team") or {}).get("nextEvent") or []:
                     game = parse_event(event)
 
-                    if game:
-                        break
+                    if game_is_complete(game):
+                        return game
 
-        self.cached, self.cached_at = game, time.monotonic()
-        return game
+                if not errors:
+                    return None  # Both feeds answered; there's just no Bears game on them.
+            except Exception as exc:
+                errors.append(exc)
+
+        raise RuntimeError("; ".join(repr(e) for e in errors) or "no usable Bears game in the ESPN feeds")
+
+    async def refresh(self) -> bool:
+        """Update the cached game from ESPN. Returns False if ESPN couldn't be reached."""
+        async with self.lock:
+            if time.monotonic() - self.cached_at < CACHE_SECONDS and self.fetched_wall:
+                return True
+
+            try:
+                game = await self.fetch_game()
+            except Exception as exc:
+                print(f"/bears could not fetch the score: {exc}")
+                return False
+
+            self.cached_at, self.fetched_wall = time.monotonic(), time.time()
+            self.no_game = game is None
+
+            if game:
+                self.cached = game
+                self.save()
+
+            return True
+
+    async def poll_loop(self):
+        # Keep the score warm so /bears answers instantly and has something recent if ESPN hiccups.
+        await self.bot.wait_until_ready()
+
+        while not self.bot.is_closed():
+            await self.refresh()
+            live = bool(self.cached) and self.cached.get("state") == "in"
+            await asyncio.sleep(LIVE_POLL_SECONDS if live else IDLE_POLL_SECONDS)
+
+    # ---------- command ----------
 
     @app_commands.command(name="bears", description="Get the current Bears score, with a sassy bourbon broadcast.")
     async def bears(self, interaction: discord.Interaction):
         await interaction.response.defer()
 
         try:
-            game = await self.current_game()
-        except (aiohttp.ClientError, TimeoutError, ValueError) as exc:
-            print(f"/bears could not fetch the score: {exc!r}")
-            await interaction.followup.send(
-                "Aw, jeez. I can't get the Bears score right now. ESPN's not pickin' up. Try again in a minute, pal."
-            )
-            return
+            live = await self.refresh()
+            await self.send_broadcast(interaction, live)
+        except Exception as exc:
+            print(f"/bears failed: {exc!r}")
+            # Last resort: answer with whatever we have rather than leaving the command hanging.
+            await interaction.followup.send(self.plain_text_score())
+
+    def plain_text_score(self):
+        game = self.cached
 
         if not game:
-            await interaction.followup.send(
+            return "🐻 Da Bears! Scoreboard's foggier than a Lake Michigan mornin'. Give it a sec and hit /bears again, pal."
+
+        return f"🐻 Bears {game['us'] or 0}, {game['opp']} {game['them'] or 0} ({game['detail']})"
+
+    async def send_broadcast(self, interaction: discord.Interaction, live: bool):
+        game = self.cached
+        file = discord.File(BEARS_IMAGE_PATH, filename="bears.jpg") if BEARS_IMAGE_PATH.exists() else None
+
+        if not game or (live and self.no_game):
+            text = (
                 "No Bears game on the board right now. Offseason, huh? Guess I'll just drink the bourbon without the heartbreak."
+                if live
+                else self.plain_text_score()
             )
-            return
+            embed = discord.Embed(title="🐻 Da Bears", description=text, color=NAVY)
+        else:
+            title, reading, color = broadcast(game)
+            embed = discord.Embed(title=title, description=reading, color=color, url=game.get("link"))
 
-        title, reading, color = broadcast(game)
-        embed = discord.Embed(title=title, description=reading, color=color, url=game["link"])
+            if game["state"] != "pre":
+                home, away = ("Bears", game["opp_full"]) if game["home"] else (game["opp_full"], "Bears")
+                home_score, away_score = (game["us"], game["them"]) if game["home"] else (game["them"], game["us"])
+                embed.add_field(name="Score", value=f"**{away}** {away_score} @ **{home}** {home_score}", inline=False)
 
-        if game["state"] != "pre":
-            home, away = ("Bears", game["opp_full"]) if game["home"] else (game["opp_full"], "Bears")
-            home_score, away_score = (game["us"], game["them"]) if game["home"] else (game["them"], game["us"])
-            embed.add_field(name="Score", value=f"**{away}** {away_score} @ **{home}** {home_score}", inline=False)
+            if game["detail"]:
+                embed.add_field(name="Status", value=game["detail"], inline=False)
 
-        if game["detail"]:
-            embed.add_field(name="Status", value=game["detail"], inline=False)
+        footer = "Scores from ESPN. Drink responsibly, ya jagoff."
 
-        embed.set_footer(text="Scores from ESPN. Drink responsibly, ya jagoff.")
+        if not live and self.fetched_wall:
+            minutes = max(1, int((time.time() - self.fetched_wall) // 60))
+            footer = f"ESPN's slow right now. This is the last score I got, {minutes} min ago. Drink responsibly, ya jagoff."
 
-        if not BEARS_IMAGE_PATH.exists():
+        embed.set_footer(text=footer)
+
+        if not file:
             await interaction.followup.send(embed=embed)
             return
 
         # Discord puts an embed's image below its text, so the picture gets its own embed first.
-        file = discord.File(BEARS_IMAGE_PATH, filename="bears.jpg")
-        picture = discord.Embed(color=color).set_image(url="attachment://bears.jpg")
+        picture = discord.Embed(color=embed.color).set_image(url="attachment://bears.jpg")
         await interaction.followup.send(file=file, embeds=[picture, embed])
 
 
