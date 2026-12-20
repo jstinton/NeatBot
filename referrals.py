@@ -833,7 +833,19 @@ class ReferralCog(commands.Cog):
             return
 
         await interaction.response.defer(ephemeral=True)
-        message = await self.post_winners(interaction.channel, interaction.guild)
+
+        try:
+            message = await self.post_winners(interaction.channel, interaction.guild)
+        except discord.Forbidden:
+            # Still show the results privately so the mod isn't left with nothing.
+            embed, _ = await self.winners_embed(interaction.guild)
+            await interaction.followup.send(
+                "I couldn't post in this channel. Give me **Send Messages** and **Embed Links** here, "
+                "or run this in another channel. Here are the results:",
+                embed=embed,
+                ephemeral=True,
+            )
+            return
 
         if contest_over():
             # Counts as the official announcement so the automatic one doesn't double-post.
@@ -872,10 +884,20 @@ class ReferralCog(commands.Cog):
 
     async def cog_app_command_error(self, interaction: discord.Interaction, error: app_commands.AppCommandError):
         if isinstance(error, app_commands.MissingPermissions):
-            await interaction.response.send_message("Only mods can do that.", ephemeral=True)
-            return
+            text = "Only mods can do that."
+        else:
+            print(f"Referral command /{interaction.command.name if interaction.command else '?'} failed: {error!r}")
+            original = getattr(error, "original", error)
+            text = f"Something went wrong: `{type(original).__name__}: {original}`"[:1900]
 
-        raise error
+        # A deferred command shows "thinking…" forever unless it gets a follow-up.
+        try:
+            if interaction.response.is_done():
+                await interaction.followup.send(text, ephemeral=True)
+            else:
+                await interaction.response.send_message(text, ephemeral=True)
+        except discord.HTTPException:
+            pass
 
 
 async def setup(bot: commands.Bot):
