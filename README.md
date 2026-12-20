@@ -18,6 +18,7 @@ NeatBot is a Discord bourbon bot built with Python, `discord.py`, and guild-scop
 - `/referral-remove member:` (mods) takes a referral credit away.
 - `/referral-winners` (mods) posts the 1st/2nd/3rd place podium in the current channel.
 - `/referral-export` (mods) downloads every referral on record as a CSV.
+- `/bears` posts the current Bears score with a sassy, Chicago-accent bourbon broadcast (ESPN scores).
 
 ## Allocation Tracker
 
