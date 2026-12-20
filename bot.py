@@ -5885,6 +5885,7 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 async def setup_hook():
     await bot.load_extension("group_trip")
     await bot.load_extension("referrals")
+    await bot.load_extension("bears")
 
     if not REFERRAL_TRACKING_ENABLED:
         print(
