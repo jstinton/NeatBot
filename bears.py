@@ -3,6 +3,7 @@ import json
 import os
 import random
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -20,6 +21,11 @@ from discord.ext import commands
 
 SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
 TEAM_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/chi"
+# ESPN serves the same scoreboard from other hosts, which a block on one host may not cover.
+WEB_SCOREBOARD_URL = "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
+CDN_SCOREBOARD_URL = "https://cdn.espn.com/core/nfl/scoreboard?xhr=1"
+# Last resort, not ESPN at all: TheSportsDB's free feed (a few minutes behind ESPN). League 4391 is the NFL.
+TSDB_DAY_URL = "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d={day}&l=4391"
 BEARS_ABBR = "CHI"
 CACHE_SECONDS = 30
 # ESPN rejects requests with an unfamiliar User-Agent (HTTP 403), so look like a browser.
@@ -30,7 +36,7 @@ HEADERS = {
     ),
     "Accept": "application/json",
 }
-FETCH_ATTEMPTS = 3
+FETCH_ATTEMPTS = 2
 LIVE_POLL_SECONDS = 60
 IDLE_POLL_SECONDS = 10 * 60
 # The last good score is saved so /bears can always answer, even if ESPN is down or the bot restarted.
@@ -207,6 +213,49 @@ def broadcast(game: dict) -> tuple[str, str, discord.Color]:
     return "🐻😬 All Tied Up", pick(TIED_LINES, **values), NAVY
 
 
+TSDB_FINAL = {"FT", "AOT", "MATCH FINISHED", "FINAL", "FINISHED"}
+TSDB_NOT_STARTED = {"", "NS", "NOT STARTED", "TBD", "SCHEDULED"}
+
+
+def parse_tsdb_event(event: dict) -> Optional[dict]:
+    """Turn a TheSportsDB event into the same shape parse_event returns."""
+    home, away = event.get("strHomeTeam") or "", event.get("strAwayTeam") or ""
+
+    if "Chicago Bears" not in (home, away):
+        return None
+
+    bears_home = home == "Chicago Bears"
+    status = (event.get("strStatus") or "").strip()
+    state = "post" if status.upper() in TSDB_FINAL else "pre" if status.upper() in TSDB_NOT_STARTED else "in"
+
+    def score(raw):
+        try:
+            return int(raw)
+        except (TypeError, ValueError):
+            return None
+
+    home_score, away_score = score(event.get("intHomeScore")), score(event.get("intAwayScore"))
+    opp_full = away if bears_home else home
+
+    if state == "pre":
+        detail = f"{event.get('dateEvent', '')} {(event.get('strTime') or '')[:5]} UTC".strip()
+    elif state == "post":
+        detail = "Final"
+    else:
+        detail = status
+
+    return {
+        "state": state,
+        "detail": detail,
+        "us": home_score if bears_home else away_score,
+        "them": away_score if bears_home else home_score,
+        "opp": opp_full.split()[-1] if opp_full else "other guys",
+        "opp_full": opp_full or "Opponent",
+        "home": bears_home,
+        "link": None,
+    }
+
+
 def game_is_complete(game: Optional[dict]) -> bool:
     # A started game without both scores is a half-filled feed; don't trust it over a saved score.
     return bool(game) and (game["state"] == "pre" or (game["us"] is not None and game["them"] is not None))
@@ -220,6 +269,8 @@ class BearsCog(commands.Cog):
         self.fetched_wall: Optional[float] = None  # time.time() of the last good fetch
         self.no_game = False
         self.last_error: Optional[str] = None
+        self.source = "ESPN"
+        self.source_url: Optional[str] = None
         self.lock = asyncio.Lock()
         self.poll_task: Optional[asyncio.Task] = None
         self.load_saved()
@@ -283,39 +334,58 @@ class BearsCog(commands.Cog):
         raise last_error
 
     async def fetch_game(self) -> Optional[dict]:
-        """Fetch the Bears game from ESPN. Raises if every source failed."""
+        """Try each score source in order. Returns the Bears game, None if the sources that
+        answered have no Bears game, and raises only if every source failed."""
         timeout = aiohttp.ClientTimeout(total=6)
         errors = []
+        answered = False
+
+        def espn_events(data):
+            return data.get("events") or []
+
+        def cdn_events(data):
+            return ((data.get("content") or {}).get("sbData") or {}).get("events") or []
+
+        def team_events(data):
+            return (data.get("team") or {}).get("nextEvent") or []
+
+        now = datetime.now(timezone.utc)
+        # Evening US games fall on the next UTC day, so check today and yesterday.
+        tsdb_days = [(now - timedelta(days=offset)).strftime("%Y-%m-%d") for offset in (0, 1)]
+        sources = [
+            ("ESPN", SCOREBOARD_URL, espn_events, parse_event),
+            ("ESPN", WEB_SCOREBOARD_URL, espn_events, parse_event),
+            ("ESPN", CDN_SCOREBOARD_URL, cdn_events, parse_event),
+            ("ESPN", TEAM_URL, team_events, parse_event),
+            *[
+                ("TheSportsDB", TSDB_DAY_URL.format(day=day), lambda d: d.get("events") or [], parse_tsdb_event)
+                for day in tsdb_days
+            ],
+        ]
 
         async with aiohttp.ClientSession(timeout=timeout, headers=HEADERS) as session:
-            # This week's scoreboard has the live or most recent game.
-            try:
-                scoreboard = await self.fetch_json(session, SCOREBOARD_URL)
+            for name, url, events_of, parse in sources:
+                try:
+                    data = await self.fetch_json(session, url)
+                except Exception as exc:
+                    errors.append(f"{url.split('/')[2]}: {exc}")
+                    continue
 
-                for event in scoreboard.get("events") or []:
-                    game = parse_event(event)
+                answered = True
 
-                    if game_is_complete(game):
-                        return game
-            except Exception as exc:
-                errors.append(exc)
-
-            # Bye week, rolled-over scoreboard, or the scoreboard is down: try the team's own feed.
-            try:
-                team = await self.fetch_json(session, TEAM_URL)
-
-                for event in (team.get("team") or {}).get("nextEvent") or []:
-                    game = parse_event(event)
+                for event in events_of(data):
+                    game = parse(event)
 
                     if game_is_complete(game):
+                        if name != self.source or url != self.source_url:
+                            print(f"/bears is now getting scores from {url}")
+                        self.source, self.source_url = name, url
                         return game
 
-                if not errors:
-                    return None  # Both feeds answered; there's just no Bears game on them.
-            except Exception as exc:
-                errors.append(exc)
+        if answered:
+            return None  # Sources answered; there's just no Bears game on them.
 
-        raise RuntimeError("; ".join(repr(e) for e in errors) or "no usable Bears game in the ESPN feeds")
+        raise RuntimeError("; ".join(errors))
 
     async def refresh(self) -> bool:
         """Update the cached game from ESPN. Returns False if ESPN couldn't be reached."""
@@ -394,15 +464,15 @@ class BearsCog(commands.Cog):
             if game["detail"]:
                 embed.add_field(name="Status", value=game["detail"], inline=False)
 
-        footer = "Scores from ESPN. Drink responsibly, ya jagoff."
+        footer = f"Scores from {self.source}. Drink responsibly, ya jagoff."
 
         if not live and self.fetched_wall:
             minutes = max(1, int((time.time() - self.fetched_wall) // 60))
-            footer = f"ESPN's slow right now. This is the last score I got, {minutes} min ago. Drink responsibly, ya jagoff."
+            footer = f"The scoreboard's slow right now. This is the last score I got, {minutes} min ago. Drink responsibly, ya jagoff."
 
         if not live and self.last_error:
             # Show why ESPN failed so it can be fixed without digging through server logs.
-            footer += f"\nESPN error: {self.last_error}"[:300]
+            footer += f"\nScore error: {self.last_error}"[:300]
 
         embed.set_footer(text=footer)
 
