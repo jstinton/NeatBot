@@ -53,8 +53,11 @@ BOTTLE_SUBMISSIONS_PATH = Path(
         "/data/bottle_submissions.json" if Path("/data").exists() else Path(__file__).parent / "bottle_submissions.json"
     )
 )
-BOTY_VOTES_PATH = Path(__file__).parent / "boty_votes.json"
-BATTLE_VOTES_PATH = Path(__file__).parent / "battle_votes.json"
+VOTES_DIR = Path(os.getenv("VOTES_DIR") or ("/data" if Path("/data").exists() else Path(__file__).parent))
+BOTY_VOTES_PATH = VOTES_DIR / "boty_votes.json"
+BATTLE_VOTES_PATH = VOTES_DIR / "battle_votes.json"
+# Without a volume, the list of votes in each post is the only copy that survives a deploy, so it has to stay there.
+VOTES_ARE_SAVED = VOTES_DIR != Path(__file__).parent
 WHADD_IMAGE_PATH = Path(__file__).parent / "assets" / "whadd.png"
 NERD_IMAGE_PATH = Path(__file__).parent / "assets" / "nerd.jpg"
 BRICKED_IMAGE_PATH = Path(__file__).parent / "assets" / "bricked.png"
@@ -239,9 +242,14 @@ def load_json(path: Path, default):
 def save_json(path: Path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
 
-    with open(path, "w", encoding="utf-8") as f:
+    # Write a full copy first, so a crash midway can't leave a broken file behind.
+    partial = path.with_name(path.name + ".tmp")
+
+    with open(partial, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
         f.write("\n")
+
+    os.replace(partial, path)
 
 
 BOTTLE_SUBMISSIONS = load_json(BOTTLE_SUBMISSIONS_PATH, {})
@@ -847,17 +855,56 @@ def bottle_aliases(data: dict):
     return [alias for alias in aliases if alias]
 
 
-def find_bottle(query: str):
+SHORT_YEAR_PATTERN = re.compile(r"^(.*\D)\s?2(\d)$")
+RELEASE_SHORTHAND_PATTERN = re.compile(r"^(.+?)\s+(?:2\d[a-d]|2[4-7]|20\d\d|[a-d]\d{3}|batch #?\d+)$")
+SHORTHAND_PATTERN = re.compile(r"^(?:[a-z]{2,4}\d{1,4}|[a-z]{2,3})$")
+
+
+def find_exact_bottle(query: str):
+    """Match a full name or nickname, ignoring spaces ("ER 12") and allowing short years ("GTS 26")."""
     q = normalize(query)
+    short_year = SHORT_YEAR_PATTERN.match(q)
+    wanted = [q, q.replace(" ", "")]
 
-    for name in BOTTLE_NAMES:
-        if q == normalize(name):
-            return name, BOTTLES[name]
+    if short_year:
+        wanted.append(f"{short_year[1].strip()} 202{short_year[2]}")
 
-    for name, data in BOTTLES.items():
-        for alias in bottle_aliases(data):
-            if q == normalize(alias):
-                return name, data
+    for index, text in enumerate(wanted):
+        squeeze = index == 1
+
+        if not text:
+            continue
+
+        for name in BOTTLE_NAMES:
+            clean = normalize(name)
+            if text == (clean.replace(" ", "") if squeeze else clean):
+                return name, BOTTLES[name]
+
+        for name, data in BOTTLES.items():
+            for alias in bottle_aliases(data):
+                clean = normalize(alias)
+                if text == (clean.replace(" ", "") if squeeze else clean):
+                    return name, data
+
+    return None, None
+
+
+def find_bottle(query: str):
+    name, data = find_exact_bottle(query)
+
+    if name:
+        return name, data
+
+    # "Stagg 26C" or "OFBB 26" with no entry of its own: use the main bottle.
+    release = RELEASE_SHORTHAND_PATTERN.match(normalize(query))
+    name, data = find_exact_bottle(release[1]) if release else (None, None)
+
+    if name:
+        return name, data
+
+    # One letter changes the whole bottle in shorthand like "EW23", so a close match would be a wrong guess.
+    if SHORTHAND_PATTERN.match(normalize(query).replace(" ", "")):
+        return None, None
 
     searchable = BOTTLE_NAMES[:]
     alias_to_name = {}
@@ -876,21 +923,6 @@ def find_bottle(query: str):
     canonical = alias_to_name.get(matched, matched)
 
     return canonical, BOTTLES[canonical]
-
-
-def find_exact_bottle(query: str):
-    q = normalize(query)
-
-    for name in BOTTLE_NAMES:
-        if q == normalize(name):
-            return name, BOTTLES[name]
-
-    for name, data in BOTTLES.items():
-        for alias in bottle_aliases(data):
-            if q == normalize(alias):
-                return name, data
-
-    return None, None
 
 
 RELEASE_SUFFIX_PATTERN = re.compile(r"\s+(?:20\d\d(?:\s+release)?|[A-D]\d{2,3})$", re.IGNORECASE)
@@ -931,7 +963,13 @@ async def bottle_autocomplete(interaction: discord.Interaction, current: str):
         # Exact nicknames first, then bottles with real details, then names that start with what was typed.
         ranked.append((typed not in (clean_name, *aliases), "proof" not in data, not clean_name.startswith(typed), clean_name, name))
 
-    return [app_commands.Choice(name=entry[-1], value=entry[-1]) for entry in sorted(ranked)[:25]]
+    names = [entry[-1] for entry in sorted(ranked)]
+    exact = find_exact_bottle(current)[0] if typed else None
+
+    if exact and len(exact) <= 100:
+        names = [exact, *(name for name in names if name != exact)]
+
+    return [app_commands.Choice(name=name, value=name) for name in names[:25]]
 
 
 def bottle_search_text(name: str, data: dict):
@@ -4212,6 +4250,21 @@ def decode_vote_ledger(value: Optional[str]):
     return votes
 
 
+def add_vote_ledger(embed: discord.Embed, votes: dict):
+    if not VOTES_ARE_SAVED:
+        embed.add_field(name="Vote Ledger", value=encode_vote_ledger(votes), inline=False)
+
+
+def votes_from_embed(embed: discord.Embed, count_field: str):
+    """Votes listed in an older post, or None if it had votes but no longer lists them."""
+    ledger = embed_field_value(embed, "Vote Ledger")
+
+    if ledger is None and (embed_field_value(embed, count_field) or "0") != "0":
+        return None
+
+    return decode_vote_ledger(ledger)
+
+
 def embed_field_value(embed: discord.Embed, field_name: str):
     for field in embed.fields:
         if field.name == field_name:
@@ -4248,7 +4301,7 @@ def boty_embed(vote_id: str):
 
     embed.add_field(name="Average Score", value=f"{average:.2f}/10" if votes else "No votes yet", inline=True)
     embed.add_field(name="Votes", value=str(len(votes)), inline=True)
-    embed.add_field(name="Vote Ledger", value=encode_vote_ledger(votes), inline=False)
+    add_vote_ledger(embed, votes)
     embed.set_footer(text="BOTY = Bottle of the Year. Discuss this bottle in the thread.")
 
     return embed
@@ -4280,7 +4333,7 @@ def battle_embed(vote_id: str):
     embed.add_field(name=one_label, value=f"{one_votes} vote(s)", inline=True)
     embed.add_field(name=two_label, value=f"{two_votes} vote(s)", inline=True)
     embed.add_field(name="Total Votes", value=str(len(votes)), inline=False)
-    embed.add_field(name="Vote Ledger", value=encode_vote_ledger(votes), inline=False)
+    add_vote_ledger(embed, votes)
     embed.set_footer(text="Winner gets the trophy. Loser gets humbled.")
 
     return embed
@@ -4295,9 +4348,14 @@ def recover_boty_state(message: discord.Message):
             bottle_name = title[len(prefix):].strip()
 
             if bottle_name and bottle_name != "Unknown bottle":
+                votes = votes_from_embed(embed, "Votes")
+
+                if votes is None:
+                    return None
+
                 state = {
                     "bottle": bottle_name,
-                    "votes": decode_vote_ledger(embed_field_value(embed, "Vote Ledger"))
+                    "votes": votes
                 }
                 attach_vote_message_context(state, message)
                 return state
@@ -4336,10 +4394,15 @@ def recover_battle_state(message: discord.Message):
         bottle_two = clean_battle_bottle_label(embed.fields[1].name)
 
         if bottle_one and bottle_two:
+            votes = votes_from_embed(embed, "Total Votes")
+
+            if votes is None:
+                return None
+
             state = {
                 "bottle_one": bottle_one,
                 "bottle_two": bottle_two,
-                "votes": decode_vote_ledger(embed_field_value(embed, "Vote Ledger"))
+                "votes": votes
             }
 
             thread = getattr(message, "thread", None)
@@ -4493,6 +4556,93 @@ class BattleVoteButton(discord.ui.DynamicItem[discord.ui.Button], template=r"bat
             battle_embed(vote_id),
             BattleView(vote_id)
         )
+
+
+VOTE_BUTTON_PATTERN = re.compile(r"^(boty_score|battle_vote):(\d+):\d+$")
+OLD_VOTE_POST_LIMIT = 300
+
+
+async def hide_votes_in_post(message: discord.Message):
+    """Save the votes listed in an older post, then take the list of voters off it. Returns True if it changed."""
+    if not any(embed_field_value(embed, "Vote Ledger") is not None for embed in message.embeds):
+        return False
+
+    ids = [getattr(item, "custom_id", None) or "" for row in message.components for item in getattr(row, "children", [])]
+    button = next(filter(None, map(VOTE_BUTTON_PATTERN.match, ids)), None)
+
+    if not button:
+        return False
+
+    kind, vote_id = button.groups()
+    is_boty = kind == "boty_score"
+    saved, path = (BOTY_VOTES, BOTY_VOTES_PATH) if is_boty else (BATTLE_VOTES, BATTLE_VOTES_PATH)
+    listed = recover_boty_state(message) if is_boty else recover_battle_state(message)
+
+    if not listed:
+        return False
+
+    state = saved.setdefault(vote_id, listed)
+    state["votes"] = {**listed["votes"], **state.get("votes", {})}
+    attach_vote_message_context(state, message)
+    save_json(path, saved)
+
+    if is_boty:
+        await message.edit(embed=boty_embed(vote_id), view=BOTYView(vote_id))
+    else:
+        await message.edit(embed=battle_embed(vote_id), view=BattleView(vote_id))
+
+    return True
+
+
+async def hide_votes_in_channel(channel):
+    changed = 0
+    archived = isinstance(channel, discord.Thread) and channel.archived
+
+    async for message in channel.history(limit=5 if isinstance(channel, discord.Thread) else OLD_VOTE_POST_LIMIT, oldest_first=isinstance(channel, discord.Thread)):
+        if message.author.id != bot.user.id or not any(embed_field_value(e, "Vote Ledger") is not None for e in message.embeds):
+            continue
+
+        # Discord refuses edits in an archived thread, so open it for a moment.
+        if archived and channel.archived:
+            channel = await channel.edit(archived=False)
+
+        changed += await hide_votes_in_post(message)
+
+    if archived and not channel.archived:
+        await channel.edit(archived=True)
+
+    return changed
+
+
+async def hide_old_vote_ledgers():
+    """Older BOTY and battle posts showed every voter's ID. Clean them up once the votes are saved."""
+    if not VOTES_ARE_SAVED:
+        print("WARNING: votes are not on a volume, so BOTY and battle posts still list voter IDs. Attach one at /data.")
+        return
+
+    changed = 0
+
+    for guild in bot.guilds:
+        for channel in guild.text_channels:
+            if not any(word in channel.name.lower() for word in ("boty", "battle")):
+                continue
+
+            places = [channel, *channel.threads]
+
+            try:
+                async for thread in channel.archived_threads(limit=OLD_VOTE_POST_LIMIT):
+                    places.append(thread)
+            except discord.HTTPException as error:
+                print(f"Could not list old threads in #{channel.name}: {error}")
+
+            for place in places:
+                try:
+                    changed += await hide_votes_in_channel(place)
+                except discord.HTTPException as error:
+                    print(f"Could not clean up votes in #{place.name}: {error}")
+
+    if changed:
+        print(f"Took the voter list off {changed} BOTY and battle posts.")
 
 
 class FlipBinButton(discord.ui.DynamicItem[discord.ui.Button], template=r"bin_(?P<message_id>[0-9]+)"):
@@ -6195,6 +6345,9 @@ async def on_ready():
 
     if COMMANDS_SYNCED:
         return
+
+    if not getattr(bot, "vote_cleanup", None):
+        bot.vote_cleanup = asyncio.create_task(hide_old_vote_ledgers())
 
     try:
         guild_ids = parse_guild_ids()

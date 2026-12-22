@@ -82,6 +82,11 @@ On Chicago time, NeatBot posts for Christmas (Dec 25, 8am), New Year (midnight a
 
 `/guess-bottle` (clues appear one at a time) and `/duel` (best of three against another member) both pay into `/tater-points`. They live in `bar_games.py`, and scores are saved in `/data/bar_games.json`.
 
+## BOTY and Battle Votes
+
+Votes are saved in `/data` (change the folder with `VOTES_DIR`), and posts show only totals. On startup the bot saves the votes
+listed in older posts, then takes the voter IDs off them. Without a volume, posts keep the list, because it's the only copy.
+
 ## Easter Eggs
 
 Secret phrases, Golden Pours, the Angel's Share, Tater Court (react 🥔 enough times) and `/wrapped` live in `easter_eggs.py`. `TATER_COURT_VOTES` sets how many potatoes start a trial. `CHAT_TRIGGER_COOLDOWN_SECONDS` sets how often each chat image can repeat in a channel.
