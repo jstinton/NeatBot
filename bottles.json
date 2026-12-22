@@ -2227,11 +2227,26 @@
       "sweet mash"
     ]
   },
+  "King of Kentucky Single Barrel": {
+    "name": "King of Kentucky Single Barrel",
+    "aliases": [
+      "king of kentucky",
+      "kok",
+      "kok single barrel",
+      "king of kentucky 14 year"
+    ],
+    "proof": "Varies by barrel, about 125-135 in 2026",
+    "style": "14 year single barrel bourbon",
+    "distillery": "Brown-Forman",
+    "msrp": 399.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "The original King of Kentucky, a high-proof single barrel released each fall. The 2026 release is 14 years old.",
+    "source_url": "https://breakingbourbon.com/bourbon-whiskey-press-releases/king-of-kentucky-returns-in-2026-with-14-year-old-single-barrel-bourbon"
+  },
   "King of Kentucky Small Batch Bourbon": {
     "aliases": [
       "kok small batch",
       "king of kentucky small batch",
-      "king of kentucky sb",
       "kok 2026",
       "king of kentucky 2026",
       "kok small batch bourbon"
