@@ -74,6 +74,17 @@ NeatBot snapshots that database to `referral-backups/` next to it on startup and
 keeping the latest 30. Members who join while the bot is offline (a deploy or restart) are
 recorded on startup and listed in the log channel so a mod can credit them with `/referral-set`.
 
+## Holiday Posts
+
+NeatBot posts a Christmas message at 8am Chicago time on Dec 25 and New Year fireworks at midnight Chicago time as Jan 1 begins. They go to `HOLIDAY_CHANNEL_ID`, or else the first channel with "general" in its name, or else the server's system channel. Mods can check both with `/holiday-preview`.
+
+## Tests
+
+```sh
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
 ## Local Setup
 
 Create `.env`:

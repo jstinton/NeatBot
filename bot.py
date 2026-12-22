@@ -1,4 +1,6 @@
+import asyncio
 import os
+import socket
 import sys
 import time
 import json
@@ -7,11 +9,13 @@ import re
 import uuid
 import random
 import ipaddress
+import weakref
 from datetime import datetime, timedelta
 from html import unescape
-from urllib.parse import quote_plus, unquote, urlparse
+from urllib.parse import quote_plus, unquote, urljoin, urlparse
 from pathlib import Path
 from typing import Optional
+from zoneinfo import ZoneInfo
 
 import aiohttp
 import aiosqlite
@@ -260,6 +264,13 @@ def tater_role_tag(store: Optional[str]):
         return f"<@&{role_id}>"
 
     return None
+
+
+def tater_allowed_mentions(store: Optional[str]):
+    """Only the chosen store's role may be pinged, never a role or @everyone typed into the notes."""
+    role_id = (STORE_ROLE_MAP.get(store) or {}).get("role_id")
+    roles = [discord.Object(id=int(role_id))] if role_id else False
+    return discord.AllowedMentions(everyone=False, users=True, roles=roles)
 
 
 def tater_price(value: Optional[float]):
@@ -584,8 +595,8 @@ async def post_tater_find_alert(
         resolved_location = configured_tater_location(store, location)
         is_store_pick = has_store_pick_marker(bottle)
         bottle_lookup = strip_store_pick_marker(bottle) if is_store_pick else bottle
-        bottle_name, _ = find_bottle(bottle_lookup)
-        display_bottle = bottle_name or canonical_bottle_name(bottle_lookup)
+        # Exact names and aliases only: a fuzzy guess here would alert people about the wrong bottle.
+        display_bottle = canonical_bottle_name(bottle_lookup)
 
         if is_store_pick:
             pick_source = store_pick_source_from_context(store, resolved_location)
@@ -614,7 +625,7 @@ async def post_tater_find_alert(
         post = await channel.send(
             content=content,
             embed=embed,
-            allowed_mentions=discord.AllowedMentions(roles=True)
+            allowed_mentions=tater_allowed_mentions(store)
         )
     except ValueError:
         await interaction.followup.send(
@@ -848,7 +859,7 @@ def bottle_list_entries(search: Optional[str] = None):
     if not search:
         return entries
 
-    terms = [normalize(term) for term in re.findall(r"[a-z0-9’']+", search) if term.strip()]
+    terms = re.findall(r"[a-z0-9]+", normalize(search))
 
     if not terms:
         return entries
@@ -1111,6 +1122,37 @@ def bottle_submission_record(
     }
 
 
+def is_public_ip(value: str):
+    try:
+        # Also reads shorthand like 2130706433 or 127.1, which connect as 127.0.0.1.
+        value = socket.inet_ntoa(socket.inet_aton(value))
+    except OSError:
+        pass
+
+    ip = ipaddress.ip_address(value)
+    ip = getattr(ip, "ipv4_mapped", None) or ip
+    return ip.is_global and not ip.is_multicast
+
+
+class PublicOnlyResolver(aiohttp.abc.AbstractResolver):
+    """Refuses host names that point at private or internal addresses, at connection time."""
+
+    def __init__(self):
+        self.resolver = aiohttp.ThreadedResolver()
+
+    async def resolve(self, host, port=0, family=socket.AF_INET):
+        found = await self.resolver.resolve(host, port, family)
+        public = [entry for entry in found if is_public_ip(entry["host"].split("%")[0])]
+
+        if not public:
+            raise OSError("That address is not on the public internet")
+
+        return public
+
+    async def close(self):
+        await self.resolver.close()
+
+
 def safe_external_url(value: Optional[str]):
     url = clean_source_link(value)
 
@@ -1128,11 +1170,10 @@ def safe_external_url(value: Optional[str]):
         return None
 
     try:
-        ip = ipaddress.ip_address(hostname)
-
-        if ip.is_private or ip.is_loopback or ip.is_link_local:
+        if not is_public_ip(hostname):
             return None
     except ValueError:
+        # A name, not an address. PublicOnlyResolver checks what it resolves to.
         pass
 
     return url
@@ -1615,23 +1656,51 @@ def url_submission_aliases(name: str, text: str = ""):
     ])
 
 
+MAX_SUBMISSION_PAGE_BYTES = 2 * 1024 * 1024
+MAX_SUBMISSION_REDIRECTS = 5
+
+
 async def fetch_submission_page(url: str):
     timeout = aiohttp.ClientTimeout(total=8)
     headers = {
         "User-Agent": "NeatBot/1.0 bottle-submission-review"
     }
+    connector = aiohttp.TCPConnector(resolver=PublicOnlyResolver())
 
-    async with aiohttp.ClientSession(timeout=timeout, headers=headers) as session:
-        async with session.get(url) as response:
-            if response.status != 200:
-                raise ValueError(f"Page returned HTTP {response.status}")
+    async with aiohttp.ClientSession(timeout=timeout, headers=headers, connector=connector) as session:
+        for _ in range(MAX_SUBMISSION_REDIRECTS + 1):
+            # Redirects are followed by hand so every hop gets the same check as the first URL.
+            if not safe_external_url(url):
+                raise ValueError("That URL does not lead to a public page")
 
-            content_type = response.headers.get("content-type", "")
+            async with session.get(url, allow_redirects=False) as response:
+                if response.status in {301, 302, 303, 307, 308} and response.headers.get("location"):
+                    url = urljoin(str(response.url), response.headers["location"])
+                    continue
 
-            if "text/html" not in content_type and "application/xhtml" not in content_type:
-                raise ValueError("That URL does not look like an HTML page")
+                if response.status != 200:
+                    raise ValueError(f"Page returned HTTP {response.status}")
 
-            return await response.text(errors="ignore")
+                content_type = response.headers.get("content-type", "")
+
+                if "text/html" not in content_type and "application/xhtml" not in content_type:
+                    raise ValueError("That URL does not look like an HTML page")
+
+                body = bytearray()
+
+                # The bottle name is near the top, so a huge page is cut off rather than refused.
+                async for chunk in response.content.iter_chunked(64 * 1024):
+                    body.extend(chunk)
+
+                    if len(body) >= MAX_SUBMISSION_PAGE_BYTES:
+                        break
+
+                try:
+                    return body[:MAX_SUBMISSION_PAGE_BYTES].decode(response.charset or "utf-8", errors="ignore")
+                except LookupError:
+                    return body[:MAX_SUBMISSION_PAGE_BYTES].decode("utf-8", errors="ignore")
+
+    raise ValueError("That URL redirects too many times")
 
 
 def page_text_for_inference(html: str):
@@ -2433,8 +2502,12 @@ def analyze_allocation_message(content: str):
     }
 
 
+ALLOCATION_TIMEZONE = ZoneInfo("America/Chicago")
+
+
 def allocation_year(dt=None):
-    return (dt or discord.utils.utcnow()).year
+    # The year turns over at midnight in Chicago, not at midnight UTC (6pm on Dec 31).
+    return (dt or discord.utils.utcnow()).astimezone(ALLOCATION_TIMEZONE).year
 
 
 async def init_allocation_db():
@@ -2671,12 +2744,8 @@ async def save_confirmed_allocation(pending):
 
 
 def public_bottle_name(query: str) -> str:
-    bottle_name, _ = find_bottle(query)
-
-    if bottle_name:
-        return bottle_name
-
-    return title_format_bottle_name(query)
+    # Used for announcements and logs, so never swap in a fuzzy guess.
+    return canonical_bottle_name(query)
 
 
 def is_image_attachment(attachment: discord.Attachment):
@@ -3166,10 +3235,10 @@ async def allocation_leaderboard_data(guild_id: int, year: int):
 
         async with db.execute(
             """
-            SELECT username, COUNT(*) AS total
+            SELECT username, COUNT(*) AS total, MAX(id) AS latest_id
             FROM allocations
             WHERE guild_id = ? AND year = ?
-            GROUP BY user_id, username
+            GROUP BY user_id
             ORDER BY total DESC, username COLLATE NOCASE ASC
             LIMIT 5
             """,
@@ -3333,11 +3402,11 @@ async def allocation_user_stats(guild_id: int, user_id: int, year: int):
 
         async with db.execute(
             """
-            SELECT user_id, COUNT(*) AS total
+            SELECT user_id, username, COUNT(*) AS total, MAX(id) AS latest_id
             FROM allocations
             WHERE guild_id = ? AND year = ?
             GROUP BY user_id
-            ORDER BY total DESC, user_id ASC
+            ORDER BY total DESC, username COLLATE NOCASE ASC
             """,
             (str(guild_id), year),
         ) as cursor:
@@ -3352,10 +3421,10 @@ async def allocation_rank_context(guild_id: int, user_id: int, year: int):
         db.row_factory = aiosqlite.Row
         async with db.execute(
             """
-            SELECT user_id, username, COUNT(*) AS total
+            SELECT user_id, username, COUNT(*) AS total, MAX(id) AS latest_id
             FROM allocations
             WHERE guild_id = ? AND year = ?
-            GROUP BY user_id, username
+            GROUP BY user_id
             ORDER BY total DESC, username COLLATE NOCASE ASC
             """,
             (str(guild_id), year),
@@ -4354,54 +4423,84 @@ class FlipBinButton(discord.ui.DynamicItem[discord.ui.Button], template=r"bin_(?
         )
 
 
+# Two people can have the BIN confirmation open at once, each holding an old copy of the
+# post. Closing happens one at a time per flip, against a freshly fetched copy.
+FLIP_LOCKS = weakref.WeakValueDictionary()
+CLOSED_FLIP_MESSAGE_IDS = set()
+
+
+def flip_lock(message_id: int):
+    lock = FLIP_LOCKS.get(message_id)
+
+    if lock is None:
+        lock = asyncio.Lock()
+        FLIP_LOCKS[message_id] = lock
+
+    return lock
+
+
+async def latest_flip_message(message: discord.Message):
+    try:
+        return await message.fetch()
+    except discord.HTTPException:
+        # No Read Message History, for example. CLOSED_FLIP_MESSAGE_IDS still blocks a second close.
+        return message
+
+
+def flip_message_is_closed(message: discord.Message):
+    return message.id in CLOSED_FLIP_MESSAGE_IDS or bool(message.embeds and flip_is_closed(message.embeds[0]))
+
+
 async def perform_bin(interaction: discord.Interaction, original_message_id: int, flip_message: discord.Message):
-    if not flip_message or not flip_message.embeds:
-        await interaction.response.edit_message(
-            content="I can’t read this flip anymore. Please make a new `/flip` post.",
-            view=None
+    await interaction.response.defer()
+
+    async def finish(content: str):
+        await interaction.edit_original_response(content=content, view=None)
+
+    async with flip_lock(flip_message.id):
+        flip_message = await latest_flip_message(flip_message)
+
+        if not flip_message.embeds:
+            await finish("I can’t read this flip anymore. Please make a new `/flip` post.")
+            return
+
+        if flip_message_is_closed(flip_message):
+            await finish("This flip is already closed.")
+            return
+
+        embed = flip_message.embeds[0]
+        seller_id = extract_user_id_from_mention(extract_embed_field(embed, "👤 Seller:"))
+
+        if not seller_id:
+            await finish("I can’t find the original seller on this flip. Please make a new `/flip` post.")
+            return
+
+        if interaction.user.id == seller_id:
+            await finish("You can't bin your own flip, boss. 😄")
+            return
+
+        bottle_ft = (embed.title or "🥃 this bottle").replace("🥃 ", "", 1)
+        binned_at = discord.utils.utcnow()
+        updated_embed = embed.copy()
+        updated_embed.add_field(
+            name="🤝 Binned by:",
+            value=f"{interaction.user.mention} at {discord.utils.format_dt(binned_at, 'f')}",
+            inline=False
         )
-        return
 
-    embed = flip_message.embeds[0]
+        try:
+            await flip_message.edit(
+                embed=updated_embed,
+                view=FlipBinView(original_message_id, disabled=True)
+            )
+        except discord.HTTPException as error:
+            print(f"BIN failed for flip message {flip_message.id}: {error}")
+            await finish("I could not close this flip, so it is not binned. Please try again.")
+            return
 
-    if flip_is_closed(embed):
-        await interaction.response.edit_message(
-            content="This flip is already closed.",
-            view=None
-        )
-        return
+        CLOSED_FLIP_MESSAGE_IDS.add(flip_message.id)
 
-    seller_id = extract_user_id_from_mention(extract_embed_field(embed, "👤 Seller:"))
-
-    if not seller_id:
-        await interaction.response.edit_message(
-            content="I can’t find the original seller on this flip. Please make a new `/flip` post.",
-            view=None
-        )
-        return
-
-    if interaction.user.id == seller_id:
-        await interaction.response.edit_message(
-            content="You can't bin your own flip, boss. 😄",
-            view=None
-        )
-        return
-
-    bottle_ft = (embed.title or "🥃 this bottle").replace("🥃 ", "", 1)
-    binned_at = discord.utils.utcnow()
-    updated_embed = discord.Embed.from_dict(embed.to_dict())
-    updated_embed.add_field(
-        name="🤝 Binned by:",
-        value=f"{interaction.user.mention} at {discord.utils.format_dt(binned_at, 'f')}",
-        inline=False
-    )
-
-    await flip_message.edit(
-        embed=updated_embed,
-        view=FlipBinView(original_message_id, disabled=True)
-    )
-
-    await interaction.response.edit_message(content="Confirmed. This offer is now binned.", view=None)
+    await finish("Confirmed. This offer is now binned.")
 
     author = interaction.guild.get_member(seller_id) if interaction.guild else None
 
@@ -4531,18 +4630,26 @@ class FlipCloseButton(discord.ui.DynamicItem[discord.ui.Button], template=r"clos
             )
             return
 
-        closed_at = discord.utils.utcnow()
-        updated_embed = discord.Embed.from_dict(embed.to_dict())
-        updated_embed.add_field(
-            name="🔒 Closed by:",
-            value=f"{interaction.user.mention} at {discord.utils.format_dt(closed_at, 'f')}",
-            inline=False
-        )
+        async with flip_lock(interaction.message.id):
+            flip_message = await latest_flip_message(interaction.message)
 
-        await interaction.response.edit_message(
-            embed=updated_embed,
-            view=FlipBinView(self.original_message_id, disabled=True)
-        )
+            if not flip_message.embeds or flip_message_is_closed(flip_message):
+                await interaction.response.send_message("This flip is already closed.", ephemeral=True)
+                return
+
+            closed_at = discord.utils.utcnow()
+            updated_embed = flip_message.embeds[0].copy()
+            updated_embed.add_field(
+                name="🔒 Closed by:",
+                value=f"{interaction.user.mention} at {discord.utils.format_dt(closed_at, 'f')}",
+                inline=False
+            )
+
+            await interaction.response.edit_message(
+                embed=updated_embed,
+                view=FlipBinView(self.original_message_id, disabled=True)
+            )
+            CLOSED_FLIP_MESSAGE_IDS.add(flip_message.id)
 
         thread = interaction.channel
 
@@ -5878,7 +5985,12 @@ intents.message_content = True
 # connection; set REFERRAL_TRACKING_ENABLED=false to run without it.
 REFERRAL_TRACKING_ENABLED = os.getenv("REFERRAL_TRACKING_ENABLED", "true").strip().lower() not in {"0", "false", "no", "off"}
 intents.members = REFERRAL_TRACKING_ENABLED
-bot = commands.Bot(command_prefix="!", intents=intents)
+# Members' text ends up in bot messages, so @everyone and role pings are off unless a send asks for them.
+bot = commands.Bot(
+    command_prefix="!",
+    intents=intents,
+    allowed_mentions=discord.AllowedMentions(everyone=False, roles=False, users=True, replied_user=True),
+)
 
 
 @bot.event
@@ -5886,6 +5998,7 @@ async def setup_hook():
     await bot.load_extension("group_trip")
     await bot.load_extension("referrals")
     await bot.load_extension("bears")
+    await bot.load_extension("holiday_posts")
 
     if not REFERRAL_TRACKING_ENABLED:
         print(
