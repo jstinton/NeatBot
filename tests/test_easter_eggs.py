@@ -24,7 +24,7 @@ def clean(monkeypatch):
     bot._chat_trigger_last_sent.clear()
     real_sleep = asyncio.sleep
     monkeypatch.setattr(eggs.asyncio, "sleep", lambda seconds: real_sleep(0))
-    monkeypatch.setattr(eggs.random, "randrange", lambda odds: 1)  # no lucky rolls unless a test asks
+    monkeypatch.setattr(eggs.random, "randrange", lambda odds: min(1, odds - 1))  # no lucky rolls unless a test asks
 
 
 def make_cog(**kwargs):
@@ -220,3 +220,95 @@ def test_confirming_an_allocation_tells_the_easter_eggs(monkeypatch):
     interaction.response.edit_message = AsyncMock()
     asyncio.run(bot.AllocationConfirmButton("ab").callback(interaction))
     dispatch.assert_called_once_with("allocation_logged", interaction.channel, interaction.user, "RR15")
+
+
+def test_last_call_only_fires_as_the_whole_message():
+    for text in ("last call", "LAST CALL!!!", "🛎️ last call 🛎️"):
+        assert say(make_cog(), text).channel.send.await_count == 1
+
+    for text in ("last call?", "when is last call at Whaddapoolooza", "missed last call"):
+        say(make_cog(), text).channel.send.assert_not_called()
+
+
+@pytest.mark.parametrize("text", [
+    "just one bottle", "don’t tell my wife", "it was on sale", "I got a guy", "nice ankles",
+])
+def test_quips(text):
+    cog = make_cog()
+    assert say(cog, text).reply.await_count == 1
+    say(cog, text).reply.assert_not_called()  # cooldown
+
+
+def test_common_words_only_answer_sometimes(monkeypatch):
+    cog = make_cog()
+    say(cog, "so smooth, you tater").reply.assert_not_called()
+    monkeypatch.setattr(eggs.random, "randrange", lambda odds: 0)
+    assert say(cog, "so smooth").reply.await_count == 1
+
+
+def test_quips_leave_ordinary_chat_and_the_tracker_alone():
+    for text in ("just one bottle left at LV", "I have a guyser", "smoother", "crankles", "slurpee"):
+        say(make_cog(), text).reply.assert_not_called()
+
+    say(make_cog(), "slurp, just one bottle", channel="tracker").reply.assert_not_called()
+
+
+def test_what_should_i_open_sticks_to_its_answer(monkeypatch):
+    cog = make_cog()
+    monkeypatch.setattr(cog, "pour_list", lambda: ["RR15"])
+    assert "RR15" in say(cog, "what should I open tonight").reply.call_args.args[0]
+    monkeypatch.setattr(cog, "pour_list", lambda: ["Stagg"])
+    monkeypatch.setattr(cog, "ready", lambda *args: True)
+    assert "RR15" in say(cog, "what should i open").reply.call_args.args[0]
+    assert "Stagg" in say(cog, "what should i open", author=8).reply.call_args.args[0]
+
+
+def click(user_id, score=5, owner=7, message_id=100, send=None):
+    interaction = MagicMock()
+    interaction.user.id, interaction.user.mention, interaction.message.id = user_id, f"<@{user_id}>", message_id
+    interaction.message.delete = AsyncMock()
+    interaction.response.send_message = AsyncMock()
+    interaction.response.defer = AsyncMock()
+    interaction.followup.send = AsyncMock()
+    interaction.channel.send = send or AsyncMock()
+
+    async def run():
+        await eggs.SlurpButton(owner, score).callback(interaction)
+
+    asyncio.run(run())
+    return interaction
+
+
+def test_slurp_prompt_has_the_image_and_five_buttons():
+    cog = make_cog()
+    sent = say(cog, "that was a SLURP").reply.call_args.kwargs
+    assert sent["file"].filename == "slurp.png" and sent["embed"].image.url == "attachment://slurp.png"
+    ids = [item.custom_id for item in sent["view"].children]
+    assert ids == [f"slurp:7:{score}" for score in range(1, 6)]
+    assert all(eggs.SlurpButton.__discord_ui_compiled_template__.fullmatch(custom_id) for custom_id in ids)
+    say(cog, "slurp").reply.assert_not_called()
+    assert say(cog, "slurp", author=8).reply.await_count == 1
+
+
+def test_only_the_person_who_slurped_can_rate():
+    interaction = click(8, message_id=101)
+    interaction.channel.send.assert_not_called()
+    assert interaction.response.send_message.call_args.kwargs["ephemeral"]
+
+
+@pytest.mark.parametrize("score", range(1, 6))
+def test_the_rating_is_posted_and_the_prompt_removed(score):
+    interaction = click(7, score, message_id=200 + score)
+    embed = interaction.channel.send.call_args.kwargs["embed"]
+    assert f"{score} out of 5 slurps" in embed.title
+    assert any(line in embed.description for line in eggs.SLURP_LINES[score])
+    interaction.message.delete.assert_awaited_once()
+    click(7, score, message_id=200 + score).channel.send.assert_not_called()  # double click
+
+
+def test_a_failed_rating_can_be_tried_again():
+    broken = AsyncMock(side_effect=discord.HTTPException(MagicMock(status=500), "oops"))
+    interaction = click(7, message_id=300, send=broken)
+    interaction.message.delete.assert_not_called()
+    interaction.followup.send.assert_awaited_once()
+    assert click(7, message_id=300).channel.send.await_count == 1
