@@ -16654,5 +16654,27 @@
     "description": "A 4 year old blend, the Side B release.",
     "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
     "release_year": 2026
+  },
+  "Grommes & Ullrich 10 Year Straight Rye": {
+    "name": "Grommes & Ullrich 10 Year Straight Rye",
+    "aliases": [
+      "grommes & ullrich 10 year rye",
+      "grommes and ullrich 10 year rye",
+      "grommes & ullrich",
+      "grommes and ullrich",
+      "grommes ullrich",
+      "grommes 10 year rye",
+      "grommes rye",
+      "g&u rye",
+      "g&u 10 year rye"
+    ],
+    "proof": 115,
+    "style": "Straight rye",
+    "distillery": "Grommes & Ullrich (sourced from Indiana)",
+    "msrp": 75,
+    "msrp_source": "Chicago shop price, Dec 2026",
+    "description": "A blend of rye barrels aged 10 years, from a historic Chicago whiskey name brought back in 2026.",
+    "source_url": "https://grommesullrich.com/",
+    "release_year": 2026
   }
 }
