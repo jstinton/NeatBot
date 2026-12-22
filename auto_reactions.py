@@ -1,6 +1,6 @@
 """NeatBot adds an emoji to members' posts now and then: a price verdict, a word it knows, a haul photo, a pile-on, or no reason at all.
 
-Apart from a yawr, it never adds more than one of its own choosing to a post. It never reacts with the Tater Court potato, and keeps no messages.
+Apart from a nawr or a yawr, it never adds more than one of its own choosing to a post. It never reacts with the Tater Court potato, and keeps no messages.
 """
 import os
 import random
@@ -38,9 +38,9 @@ KEYWORDS = [
     (re.compile(r"\bcheers\b", re.IGNORECASE), "🥂"),
 ]
 NAWR = re.compile(r"\bn+a+[wu]+r+\b", re.IGNORECASE)  # nawr, nawrrrrr, naaawr, naur
-NOPE = "❌"
 YAWR = re.compile(r"\by+a+[wu]+r+\b", re.IGNORECASE)
-# ✅ 👍, then the letter blocks Y A W R. Added in this order so they read as a word.
+# Each ends in letter blocks (N A W R, Y A W R), added in this order so they read as a word.
+NOPE = ("❌", "👎", "\U0001F1F3", "\U0001F1E6", "\U0001F1FC", "\U0001F1F7")
 YEP = ("✅", "👍", "\U0001F1FE", "\U0001F1E6", "\U0001F1FC", "\U0001F1F7")
 HAUL = re.compile(r"\b(?:haul|pick(?:ed)? ?up|pickups?|scored?|snagged|grabbed|landed|found|new bottles?|mail ?day|store pick)\b", re.IGNORECASE)
 
@@ -188,14 +188,14 @@ class AutoReactionCog(commands.Cog):
 
         emoji = self.choose(message)
 
-        if emoji == YEP:
-            for letter in YEP:
+        # Every nawr and yawr gets its full set. Everything else is paced.
+        if emoji in (NOPE, YEP):
+            for letter in emoji:
                 if not await self.react(message, letter):
                     break  # don't leave a word with holes in it
             return
 
-        # A nawr always gets its ❌, and a yawr its full set. Everything else is paced.
-        if emoji and (emoji == NOPE or self.may_react(message.channel.id, emoji)):
+        if emoji and self.may_react(message.channel.id, emoji):
             await self.react(message, emoji)
 
     @commands.Cog.listener()
