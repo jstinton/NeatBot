@@ -73,6 +73,8 @@ def test_quiet_places():
     for channel in (place("tracker"), place("📦orders"), place("mod-chat"), place("thread", parent=place("orders")), place("x", category=place("Admin"))):
         assert reaction_to("saw some Pappy", channel=channel) is None
     assert reaction_to("saw some Pappy", channel=place("modern-whiskey")) == "🚨"
+    assert reaction_to("Nawrrr", channel=place("admin-bot-testing", category=place("Admin"))) == "❌"
+    assert reaction_to("Nawrrr", channel=place("admin-chat")) is None
     assert reaction_to("saw some Pappy", is_bot=True) is None
 
 
