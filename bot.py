@@ -26,6 +26,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+import allocation_seasons as seasons  # noqa: E402  reads settings, so it comes after load_dotenv
+
 TOKEN = os.getenv("DISCORD_TOKEN")
 GUILD_ID = os.getenv("GUILD_ID")
 GUILD_IDS = os.getenv("GUILD_IDS")
@@ -3336,12 +3338,14 @@ async def claim_and_save_allocation(pending_id: str, user_id: int):
             raise
 
 
-async def allocation_total_count(guild_id: int, year: int) -> int:
+async def allocation_total_count(guild_id: int, period: int) -> int:
+    where, values = seasons.period_filter(period)
+
     async with aiosqlite.connect(ALLOCATION_DB_PATH) as db:
         db.row_factory = aiosqlite.Row
         async with db.execute(
-            "SELECT COUNT(*) AS total FROM allocations WHERE guild_id = ? AND year = ?",
-            (str(guild_id), year),
+            f"SELECT COUNT(*) AS total FROM allocations WHERE guild_id = ? AND {where}",
+            (str(guild_id), *values),
         ) as cursor:
             return (await cursor.fetchone())["total"]
 
@@ -3374,50 +3378,52 @@ async def update_allocation_channel_name(channel, guild_id: int, year: int):
         pass
 
 
-async def allocation_leaderboard_data(guild_id: int, year: int):
+async def allocation_leaderboard_data(guild_id: int, period: int):
+    where, values = seasons.period_filter(period)
+
     async with aiosqlite.connect(ALLOCATION_DB_PATH) as db:
         db.row_factory = aiosqlite.Row
         async with db.execute(
-            "SELECT COUNT(*) AS total FROM allocations WHERE guild_id = ? AND year = ?",
-            (str(guild_id), year),
+            f"SELECT COUNT(*) AS total FROM allocations WHERE guild_id = ? AND {where}",
+            (str(guild_id), *values),
         ) as cursor:
             total = (await cursor.fetchone())["total"]
 
         async with db.execute(
-            """
+            f"""
             SELECT username, COUNT(*) AS total, MAX(id) AS latest_id
             FROM allocations
-            WHERE guild_id = ? AND year = ?
+            WHERE guild_id = ? AND {where}
             GROUP BY user_id
             ORDER BY total DESC, username COLLATE NOCASE ASC
             LIMIT 5
             """,
-            (str(guild_id), year),
+            (str(guild_id), *values),
         ) as cursor:
             hunters = await cursor.fetchall()
 
         async with db.execute(
-            """
+            f"""
             SELECT username, bottle_name
             FROM allocations
-            WHERE guild_id = ? AND year = ?
+            WHERE guild_id = ? AND {where}
             ORDER BY created_at DESC, id DESC
             LIMIT 5
             """,
-            (str(guild_id), year),
+            (str(guild_id), *values),
         ) as cursor:
             latest = await cursor.fetchall()
 
         async with db.execute(
-            """
+            f"""
             SELECT bottle_name, COUNT(*) AS total
             FROM allocations
-            WHERE guild_id = ? AND year = ?
+            WHERE guild_id = ? AND {where}
             GROUP BY bottle_name
             ORDER BY total DESC, bottle_name COLLATE NOCASE ASC
             LIMIT 5
             """,
-            (str(guild_id), year),
+            (str(guild_id), *values),
         ) as cursor:
             bottles = await cursor.fetchall()
 
@@ -3454,18 +3460,39 @@ def allocation_bottle_rows(rows):
     return "\n".join(f"{index}. {row['bottle_name']} — {row['total']}" for index, row in enumerate(rows, start=1))
 
 
-async def allocation_leaderboard_embed(guild_id: int, year: int):
-    total, hunters, latest, bottles = await allocation_leaderboard_data(guild_id, year)
+async def allocation_leaderboard_embed(guild_id: int, period: int):
+    total, hunters, latest, bottles = await allocation_leaderboard_data(guild_id, period)
     embed = discord.Embed(
-        title=f"🥃 {year} Allocation Tracker",
+        title=f"🥃 {seasons.period_name(period)}{'' if seasons.is_season(period) else ' Allocation Tracker'}",
         description=f"**Server Total:** {total} bottle{'s' if total != 1 else ''}",
         color=discord.Color.from_str("#C9973A"),
     )
     embed.add_field(name="Top Hunters", value=allocation_rows(hunters), inline=False)
     embed.add_field(name="Latest Allocations", value=allocation_rows(latest, latest=True), inline=False)
     embed.add_field(name="Top Bottles", value=allocation_bottle_rows(bottles), inline=False)
-    embed.set_footer(text="Historical allocation data is preserved by year.")
+
+    if seasons.is_season(period):
+        year = period // 100
+        year_total, year_hunters, _, _ = await allocation_leaderboard_data(guild_id, year)
+        embed.add_field(name=f"{year} So Far ({year_total})", value=allocation_rows(year_hunters[:3]), inline=False)
+        embed.set_footer(text="Everyone starts fresh on the 1st. Yearly totals keep counting.")
+    else:
+        embed.set_footer(text="Historical allocation data is preserved by year.")
+
     return embed
+
+
+async def allocation_logged_text(guild_id: int, user_id: int, period: int):
+    """The rank message after a find, with the yearly count added during a season."""
+    text = allocation_sass(*await allocation_rank_context(guild_id, user_id, period))
+
+    if seasons.is_season(period):
+        rank, row, _ = await allocation_rank_context(guild_id, user_id, period // 100)
+
+        if row:
+            text += f"\n-# {seasons.period_name(period)} · {period // 100} total: {row['total']} (#{rank})"
+
+    return text
 
 
 async def tracker_message_id(guild_id: int, channel_id: int, year: int):
@@ -3501,7 +3528,7 @@ async def update_allocation_leaderboard(channel: discord.TextChannel, year: Opti
     if not channel.guild:
         return
 
-    year = year or allocation_year()
+    year = year or seasons.current_period()
     embed = await allocation_leaderboard_embed(channel.guild.id, year)
     message_id = await tracker_message_id(channel.guild.id, channel.id, year)
 
@@ -3517,48 +3544,50 @@ async def update_allocation_leaderboard(channel: discord.TextChannel, year: Opti
     await save_tracker_message_id(channel.guild.id, channel.id, year, message.id)
 
 
-async def allocation_user_stats(guild_id: int, user_id: int, year: int):
+async def allocation_user_stats(guild_id: int, user_id: int, period: int):
+    where, values = seasons.period_filter(period)
+
     async with aiosqlite.connect(ALLOCATION_DB_PATH) as db:
         db.row_factory = aiosqlite.Row
         async with db.execute(
-            "SELECT COUNT(*) AS total FROM allocations WHERE guild_id = ? AND user_id = ? AND year = ?",
-            (str(guild_id), str(user_id), year),
+            f"SELECT COUNT(*) AS total FROM allocations WHERE guild_id = ? AND user_id = ? AND {where}",
+            (str(guild_id), str(user_id), *values),
         ) as cursor:
             total = (await cursor.fetchone())["total"]
 
         async with db.execute(
-            """
+            f"""
             SELECT bottle_name, COUNT(*) AS total
             FROM allocations
-            WHERE guild_id = ? AND user_id = ? AND year = ?
+            WHERE guild_id = ? AND user_id = ? AND {where}
             GROUP BY bottle_name
             ORDER BY total DESC, bottle_name COLLATE NOCASE ASC
             LIMIT 1
             """,
-            (str(guild_id), str(user_id), year),
+            (str(guild_id), str(user_id), *values),
         ) as cursor:
             favorite = await cursor.fetchone()
 
         async with db.execute(
-            """
+            f"""
             SELECT bottle_name FROM allocations
-            WHERE guild_id = ? AND user_id = ? AND year = ?
+            WHERE guild_id = ? AND user_id = ? AND {where}
             ORDER BY created_at DESC, id DESC
             LIMIT 5
             """,
-            (str(guild_id), str(user_id), year),
+            (str(guild_id), str(user_id), *values),
         ) as cursor:
             recent = await cursor.fetchall()
 
         async with db.execute(
-            """
+            f"""
             SELECT user_id, username, COUNT(*) AS total, MAX(id) AS latest_id
             FROM allocations
-            WHERE guild_id = ? AND year = ?
+            WHERE guild_id = ? AND {where}
             GROUP BY user_id
             ORDER BY total DESC, username COLLATE NOCASE ASC
             """,
-            (str(guild_id), year),
+            (str(guild_id), *values),
         ) as cursor:
             rankings = await cursor.fetchall()
 
@@ -3566,18 +3595,20 @@ async def allocation_user_stats(guild_id: int, user_id: int, year: int):
     return total, favorite, recent, rank
 
 
-async def allocation_rank_context(guild_id: int, user_id: int, year: int):
+async def allocation_rank_context(guild_id: int, user_id: int, period: int):
+    where, values = seasons.period_filter(period)
+
     async with aiosqlite.connect(ALLOCATION_DB_PATH) as db:
         db.row_factory = aiosqlite.Row
         async with db.execute(
-            """
+            f"""
             SELECT user_id, username, COUNT(*) AS total, MAX(id) AS latest_id
             FROM allocations
-            WHERE guild_id = ? AND year = ?
+            WHERE guild_id = ? AND {where}
             GROUP BY user_id
             ORDER BY total DESC, username COLLATE NOCASE ASC
             """,
-            (str(guild_id), year),
+            (str(guild_id), *values),
         ) as cursor:
             rankings = await cursor.fetchall()
 
@@ -4983,13 +5014,12 @@ class AllocationConfirmButton(discord.ui.DynamicItem[discord.ui.Button], templat
             )
             return
 
-        year = allocation_year()
-        rank, user_row, leader = await allocation_rank_context(interaction.guild.id, interaction.user.id, year)
-        sass = allocation_sass(rank, user_row, leader)
+        period = seasons.current_period()
+        sass = await allocation_logged_text(interaction.guild.id, interaction.user.id, period)
         await interaction.response.edit_message(
             content=f"Logged **{pending['bottle_name']}** for {interaction.user.mention}.\n\n{sass}",
             embed=None,
-            view=AllocationLoggedView(year),
+            view=AllocationLoggedView(period),
         )
         bot.dispatch("allocation_logged", interaction.channel, interaction.user, pending["bottle_name"])
 
@@ -4999,8 +5029,8 @@ class AllocationConfirmButton(discord.ui.DynamicItem[discord.ui.Button], templat
             target_channel = target_channel.parent
 
         if isinstance(target_channel, discord.TextChannel):
-            await update_allocation_leaderboard(target_channel, year)
-            await update_allocation_channel_name(target_channel, interaction.guild.id, year)
+            await update_allocation_leaderboard(target_channel, period)
+            await update_allocation_channel_name(target_channel, interaction.guild.id, allocation_year())
 
 
 class AllocationCancelButton(discord.ui.DynamicItem[discord.ui.Button], template=r"alloc_cancel:(?P<pending_id>[a-f0-9-]+)"):
@@ -5037,7 +5067,7 @@ class AllocationConfirmView(discord.ui.View):
         self.add_item(AllocationCancelButton(pending_id))
 
 
-class AllocationLeaderboardButton(discord.ui.DynamicItem[discord.ui.Button], template=r"alloc_leaderboard:(?P<year>\d{4})"):
+class AllocationLeaderboardButton(discord.ui.DynamicItem[discord.ui.Button], template=r"alloc_leaderboard:(?P<year>\d{4}(?:\d{2})?)"):
     def __init__(self, year: int):
         super().__init__(
             discord.ui.Button(
@@ -6180,7 +6210,7 @@ async def handle_allocation_tracker_message(message: discord.Message):
     )
     embed.add_field(name="Matched", value=analysis["matched_alias"], inline=True)
     embed.add_field(name="Confidence", value=str(analysis["score"]), inline=True)
-    embed.set_footer(text="Confirm to add this to the annual allocation tracker.")
+    embed.set_footer(text="Confirm to add this to the allocation tracker.")
 
     await message.reply(
         embed=embed,
@@ -6319,6 +6349,7 @@ async def setup_hook():
             "new members won't be credited or announced automatically."
         )
     await init_allocation_db()
+    await bot.load_extension("allocation_seasons")
     bot.add_dynamic_items(BOTYScoreButton)
     bot.add_dynamic_items(BattleVoteButton)
     bot.add_dynamic_items(FlipBinButton)
@@ -6616,11 +6647,11 @@ async def alloc_add(interaction: discord.Interaction, name: str):
 
     await save_confirmed_allocation(pending)
 
-    year = allocation_year()
-    rank, user_row, leader = await allocation_rank_context(interaction.guild.id, interaction.user.id, year)
+    period = seasons.current_period()
+    sass = await allocation_logged_text(interaction.guild.id, interaction.user.id, period)
     await interaction.response.send_message(
-        f"Logged **{bottle_name}** for {interaction.user.mention}.\n\n{allocation_sass(rank, user_row, leader)}",
-        view=AllocationLoggedView(year),
+        f"Logged **{bottle_name}** for {interaction.user.mention}.\n\n{sass}",
+        view=AllocationLoggedView(period),
     )
     bot.dispatch("allocation_logged", interaction.channel, interaction.user, bottle_name)
 
@@ -6630,33 +6661,59 @@ async def alloc_add(interaction: discord.Interaction, name: str):
         target_channel = target_channel.parent
 
     if isinstance(target_channel, discord.TextChannel) and is_allocation_tracker_channel(target_channel):
-        await update_allocation_leaderboard(target_channel, year)
-        await update_allocation_channel_name(target_channel, interaction.guild.id, year)
+        await update_allocation_leaderboard(target_channel, period)
+        await update_allocation_channel_name(target_channel, interaction.guild.id, allocation_year())
+
+
+ALLOCATION_SEASON_CHOICES = [
+    app_commands.Choice(name="This season", value="current"),
+    app_commands.Choice(name="Last season", value="last"),
+]
+
+
+def allocation_period_choice(year: Optional[int], season: Optional[str], now=None):
+    """Which board to show. The current season wins unless a year was asked for."""
+    current = seasons.current_period(now)
+
+    if season == "last":
+        return seasons.previous_period(current) if seasons.is_season(current) else current - 1
+
+    return current if season or not year else year
 
 
 @bot.tree.command(name="alloc-leaderboard", description="Show allocation tracker rankings.")
-@app_commands.describe(year="Optional year, e.g. 2025")
-async def alloc_leaderboard(interaction: discord.Interaction, year: Optional[int] = None):
+@app_commands.describe(year="A full year, e.g. 2026", season="This month's season, or last month's")
+@app_commands.choices(season=ALLOCATION_SEASON_CHOICES)
+async def alloc_leaderboard(
+    interaction: discord.Interaction,
+    year: Optional[app_commands.Range[int, 2000, 2100]] = None,
+    season: Optional[str] = None,
+):
     if not interaction.guild:
         await interaction.response.send_message("This command only works in a server.", ephemeral=True)
         return
 
-    year = year or allocation_year()
-    embed = await allocation_leaderboard_embed(interaction.guild.id, year)
+    embed = await allocation_leaderboard_embed(interaction.guild.id, allocation_period_choice(year, season))
     await interaction.response.send_message(embed=embed, ephemeral=True)
 
 
 @bot.tree.command(name="alloc-stats", description="Show your allocation tracker stats.")
-@app_commands.describe(year="Optional year, e.g. 2025")
-async def alloc_stats(interaction: discord.Interaction, year: Optional[int] = None):
+@app_commands.describe(year="A full year, e.g. 2026", season="This month's season, or last month's")
+@app_commands.choices(season=ALLOCATION_SEASON_CHOICES)
+async def alloc_stats(
+    interaction: discord.Interaction,
+    year: Optional[app_commands.Range[int, 2000, 2100]] = None,
+    season: Optional[str] = None,
+):
     if not interaction.guild:
         await interaction.response.send_message("This command only works in a server.", ephemeral=True)
         return
 
-    year = year or allocation_year()
-    total, favorite, recent, rank = await allocation_user_stats(interaction.guild.id, interaction.user.id, year)
+    period = allocation_period_choice(year, season)
+    total, favorite, recent, rank = await allocation_user_stats(interaction.guild.id, interaction.user.id, period)
+    won = await seasons.crowns(ALLOCATION_DB_PATH, interaction.guild.id, interaction.user.id)
     embed = discord.Embed(
-        title=f"🥃 {year} Allocation Stats",
+        title=f"🥃 {seasons.period_name(period)} Allocation Stats",
         description=f"{interaction.user.mention} allocation report",
         color=discord.Color.from_str("#C9973A"),
     )
@@ -6672,6 +6729,11 @@ async def alloc_stats(interaction: discord.Interaction, year: Optional[int] = No
         value="\n".join(f"• {row['bottle_name']}" for row in recent) if recent else "None yet",
         inline=False,
     )
+
+    if won:
+        names = ", ".join(seasons.period_name(crown).replace(" Season", "") for crown in won[-6:])
+        embed.add_field(name=f"👑 Season Crowns: {len(won)}", value=names, inline=False)
+
     await interaction.response.send_message(embed=embed, ephemeral=True)
 
 

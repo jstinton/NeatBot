@@ -10,8 +10,8 @@ NeatBot is a Discord bourbon bot built with Python, `discord.py`, and guild-scop
 - `/boty name:` starts a Bottle of the Year scorecard with 1-10 rating buttons and creates a discussion thread.
 - `/battle bottle_one: bottle_two:` starts a head-to-head vote and marks the winner with a trophy and the loser with a poop emoji.
 - `/alloc-add name:` logs an allocation by hand when the tracker does not pick up a post.
-- `/alloc-leaderboard` shows the annual allocation rankings.
-- `/alloc-stats` shows your own allocation totals, rank, and recent pickups.
+- `/alloc-leaderboard` shows this month's season, or pick `season: Last season` or a `year:`.
+- `/alloc-stats` shows your own totals, rank, recent pickups, and season crowns.
 - `/referrals` shows the referral contest leaderboard.
 - `/referral-stats member:` shows how many people you (or someone else) brought in.
 - `/referral-set member: inviter:` (mods) credits a member's referral by hand.
@@ -34,11 +34,14 @@ example `Michter's 10` or `King of Kentucky`) is matched word-by-word against bo
 If a bottle still is not recognized, add it to `ALLOCATION_EXTRA_ALIASES` — and use
 `/alloc-add` in the meantime so the pickup is not lost.
 
+From January 2027 the board runs in **monthly seasons** (`allocation_seasons.py`). Everyone starts at zero on the 1st at midnight
+Chicago time, and at 10am a post in the general channel crowns last month's winner. Ties share the crown. Nothing is reset or
+deleted: a season is a date range over the same records, and yearly totals keep counting. Mods can check the next post with
+`/season-preview`.
+
 Allocation history lives in SQLite at `ALLOCATION_DB_PATH`. **This must point at a mounted
 volume** (`/data/allocations.db`), or every deploy erases the year. The bot prints a warning
 on startup if the path is not under `/data`.
-
-BOTY and Battle votes are stored in local JSON files on the running service. For permanent cross-deploy history, move vote storage to a database later.
 
 ## Referral Contest
 
