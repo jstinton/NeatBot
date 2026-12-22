@@ -16326,5 +16326,51 @@
     "description": "The September 2023 batch, aged 13 years and 7 months.",
     "source_url": "https://www.bourbonbanter.com/elijah-craig-barrel-proof-c923/",
     "release_year": 2023
+  },
+  "Barrell Bourbon New Year 2027": {
+    "name": "Barrell Bourbon New Year 2027",
+    "aliases": [
+      "barrell new year 2027",
+      "barrell new year 27"
+    ],
+    "style": "Cask strength bourbon",
+    "distillery": "Barrell Craft Spirits",
+    "msrp": 84.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A limited blend of straight bourbons from seven states.",
+    "source_url": "https://www.bevnet.com/pr/2026/11/09/barrell-craft-spirits-announces-barrell-bourbon-new-year-2027",
+    "release_year": 2026
+  },
+  "Milam & Greene Holiday Cask Strength Port Finished Rye 2026": {
+    "name": "Milam & Greene Holiday Cask Strength Port Finished Rye 2026",
+    "aliases": [
+      "milam & greene holiday rye",
+      "milam greene port rye 2026",
+      "milam and greene cask strength rye"
+    ],
+    "proof": 114.5,
+    "style": "Cask strength port-finished rye",
+    "distillery": "Milam & Greene",
+    "msrp": 79.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 468-bottle holiday release of rye finished in port casks.",
+    "source_url": "https://thewhiskeywash.com/whiskey-news/milam-greene-port-finished-rye-holiday-2026-release/",
+    "release_year": 2026
+  },
+  "High West Yippee Ki-Yay 2026": {
+    "name": "High West Yippee Ki-Yay 2026",
+    "aliases": [
+      "yippee ki-yay",
+      "yippee ki yay",
+      "high west yippee"
+    ],
+    "proof": 92,
+    "style": "Finished rye blend",
+    "distillery": "High West",
+    "msrp": 124.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A vermouth and Syrah cask finished rye blend, brought back for High West's 20th anniversary and sold in Utah.",
+    "source_url": "https://thebourbonculture.com/whiskey-news/high-west-yippee-ki-yay-returns/",
+    "release_year": 2026
   }
 }
