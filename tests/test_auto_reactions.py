@@ -126,3 +126,21 @@ def test_every_nawr_gets_an_x():
     for text in ("naw", "gnawr", "nawrth", "nah"):
         assert reaction_to(text, cog) is None
     assert reaction_to("saw some Pappy", cog) == "🚨"  # a nawr doesn't use up the channel's turn
+
+
+def test_every_yawr_is_spelled_out():
+    cog = make_cog()
+    for text in ("yawr", "YAWRRRR", "yaaawr dude", "yaur"):
+        message = post(text)
+        asyncio.run(cog.on_message(message))
+        assert [call.args[0] for call in message.add_reaction.call_args_list] == ["✅", "👍", "🇾", "🇦", "🇼", "🇷"]
+    for text in ("yaw", "yawn", "your", "yard", "raffle: yawr if you're in"):
+        assert reaction_to(text, cog) is None
+    assert reaction_to("yawr", cog, channel=place("mod-chat")) is None
+
+
+def test_yawr_stops_if_a_reaction_is_refused():
+    message = post("yawr")
+    message.add_reaction.side_effect = discord.HTTPException(MagicMock(status=403), "no")
+    asyncio.run(make_cog().on_message(message))
+    assert message.add_reaction.call_count == 1
