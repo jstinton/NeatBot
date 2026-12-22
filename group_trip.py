@@ -1,8 +1,10 @@
 import asyncio
 import os
+import re
 from datetime import datetime, time, timezone
 from pathlib import Path
 from typing import Optional
+from zoneinfo import ZoneInfo
 
 import aiosqlite
 import discord
@@ -13,6 +15,7 @@ from discord.ext import commands
 DB_PATH = Path(os.getenv("JUICETRIP_DB_PATH", Path(__file__).parent / "trips.db"))
 JUICED_IMAGE_PATH = Path(__file__).parent / "assets" / "youve-been-juiced.png"
 DEFAULT_MOD_CHANNEL_ID = os.getenv("JUICETRIP_MOD_CHANNEL_ID") or "1502458379875127346"
+DEADLINE_TIMEZONE = ZoneInfo("America/Chicago")
 STATUS_LABELS = {
     "confirmed": "✅ Confirmed",
     "maybe": "🤔 Maybe",
@@ -39,43 +42,49 @@ def utcnow_iso():
     return datetime.now(timezone.utc).isoformat()
 
 
-def parse_deadline(deadline: Optional[str]):
+def parse_deadline(deadline: Optional[str], created_at: Optional[datetime] = None):
+    """End of the deadline day in Chicago. A date without a year means the first one on or
+    after the day the trip was posted, so it stays put once it passes."""
     if not deadline:
         return None
 
-    cleaned = deadline.strip().replace(",", "")
-    cleaned = cleaned.replace("Sept ", "Sep ").replace("sept ", "sep ")
-    now = datetime.now()
-    formats = [
-        "%Y-%m-%d",
-        "%m/%d/%Y",
-        "%m/%d/%y",
-        "%b %d %Y",
-        "%B %d %Y",
-        "%b %d",
-        "%B %d",
-    ]
+    cleaned = re.sub(r"[,.]", " ", deadline.lower())
+    cleaned = re.sub(r"\bsept\b", "sep", cleaned)
+    cleaned = re.sub(r"\b(\d{1,2})(?:st|nd|rd|th)\b", r"\1", cleaned)
+    cleaned = " ".join(cleaned.split())
+    posted = (created_at or datetime.now(timezone.utc)).astimezone(DEADLINE_TIMEZONE).date()
 
-    for fmt in formats:
+    def end_of_day(day):
+        return datetime.combine(day, time.max, tzinfo=DEADLINE_TIMEZONE).astimezone(timezone.utc)
+
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y", "%b %d %Y", "%B %d %Y"):
         try:
-            parsed = datetime.strptime(cleaned, fmt)
-
-            if "%Y" not in fmt and "%y" not in fmt:
-                parsed = parsed.replace(year=now.year)
-
-                if parsed.date() < now.date():
-                    parsed = parsed.replace(year=now.year + 1)
-
-            return datetime.combine(parsed.date(), time.max).replace(tzinfo=timezone.utc)
+            return end_of_day(datetime.strptime(cleaned, fmt).date())
         except ValueError:
             continue
+
+    for fmt in ("%b %d %Y", "%B %d %Y"):
+        for year in (posted.year, posted.year + 1):
+            try:
+                day = datetime.strptime(f"{cleaned} {year}", fmt).date()
+            except ValueError:
+                continue
+
+            if day >= posted:
+                return end_of_day(day)
 
     return None
 
 
-def deadline_is_past(deadline: Optional[str]):
-    parsed = parse_deadline(deadline)
+def deadline_is_past(deadline: Optional[str], created_at: Optional[datetime] = None):
+    parsed = parse_deadline(deadline, created_at)
     return bool(parsed and datetime.now(timezone.utc) > parsed)
+
+
+def trip_is_closed(trip):
+    # A Discord message ID contains the time it was posted, so older trips work too.
+    created_at = discord.utils.snowflake_time(trip["message_id"]) if trip["message_id"] else None
+    return deadline_is_past(trip["deadline"], created_at)
 
 
 def progress_bar(filled: int, capacity: int, width: int = 10):
@@ -296,6 +305,7 @@ class GroupTripCog(commands.Cog):
         self.bot = bot
         self.db_path = DB_PATH
         self.deadline_task: Optional[asyncio.Task] = None
+        self.closed_trip_ids: set[int] = set()  # already shown as closed since startup
 
     async def cog_load(self):
         await self.init_db()
@@ -383,7 +393,7 @@ class GroupTripCog(commands.Cog):
                 trips = await cursor.fetchall()
 
         for trip in trips:
-            disabled = deadline_is_past(trip["deadline"])
+            disabled = trip_is_closed(trip)
             self.bot.add_view(GroupTripView(self, trip["trip_id"], disabled=disabled), message_id=trip["message_id"])
 
     async def deadline_loop(self):
@@ -404,7 +414,7 @@ class GroupTripCog(commands.Cog):
                 trips = await cursor.fetchall()
 
         for trip in trips:
-            if not deadline_is_past(trip["deadline"]):
+            if trip["trip_id"] in self.closed_trip_ids or not trip_is_closed(trip):
                 continue
 
             channel = self.bot.get_channel(trip["channel_id"])
@@ -419,6 +429,7 @@ class GroupTripCog(commands.Cog):
                 message = await channel.fetch_message(trip["message_id"])
                 embed = await self.trip_embed(trip["trip_id"])
                 await message.edit(embed=embed, view=GroupTripView(self, trip["trip_id"], disabled=True))
+                self.closed_trip_ids.add(trip["trip_id"])
             except discord.HTTPException:
                 continue
 
@@ -668,7 +679,7 @@ class GroupTripCog(commands.Cog):
                 inline=False,
             )
 
-        footer = "RSVP barrel is closed." if deadline_is_past(trip["deadline"]) else "Pick your pour below to RSVP."
+        footer = "RSVP barrel is closed." if trip_is_closed(trip) else "Pick your pour below to RSVP."
 
         if trip["deadline"]:
             footer = f"{footer} RSVP deadline: {trip['deadline']}"
@@ -683,7 +694,7 @@ class GroupTripCog(commands.Cog):
             return
 
         embed = await self.trip_embed(trip_id)
-        disabled = deadline_is_past(trip["deadline"])
+        disabled = trip_is_closed(trip)
         view = GroupTripView(self, trip_id, disabled=disabled)
 
         if source_message:
@@ -701,7 +712,7 @@ class GroupTripCog(commands.Cog):
             await interaction.response.send_message("That trip is no longer active.", ephemeral=True)
             return
 
-        if deadline_is_past(trip["deadline"]):
+        if trip_is_closed(trip):
             await interaction.response.send_message("RSVPs are closed for this trip.", ephemeral=True)
             await self.refresh_trip_message(trip_id, interaction.message)
             return
@@ -731,7 +742,7 @@ class GroupTripCog(commands.Cog):
             await interaction.response.send_message("That trip is no longer active.", ephemeral=True)
             return
 
-        if deadline_is_past(trip["deadline"]):
+        if trip_is_closed(trip):
             await interaction.response.send_message("RSVPs are closed for this trip.", ephemeral=True)
             await self.refresh_trip_message(trip_id, source_message)
             return
@@ -777,7 +788,7 @@ class GroupTripCog(commands.Cog):
             await interaction.response.send_message("That trip is no longer active.", ephemeral=True)
             return
 
-        if deadline_is_past(trip["deadline"]):
+        if trip_is_closed(trip):
             await interaction.response.send_message("RSVPs are closed for this trip.", ephemeral=True)
             await self.refresh_trip_message(trip_id, source_message)
             return
@@ -846,6 +857,13 @@ class GroupTripCog(commands.Cog):
     ):
         if airbnb_capacity < 1:
             await interaction.response.send_message("Airbnb capacity must be at least 1.", ephemeral=True)
+            return
+
+        if deadline and not parse_deadline(deadline):
+            await interaction.response.send_message(
+                "I can't read that deadline. Use a date like `Sept 30`, `Sept 30 2027`, or `9/30/2027`.",
+                ephemeral=True,
+            )
             return
 
         await interaction.response.defer()
