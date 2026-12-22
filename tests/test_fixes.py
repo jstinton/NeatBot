@@ -21,6 +21,7 @@ os.environ.update(
     COMMUNITY_BOTTLES_PATH=str(TMP / "community.json"),
     BOTTLE_SUBMISSIONS_PATH=str(TMP / "submissions.json"),
     BEARS_LAST_GAME_PATH=str(TMP / "bears.json"),
+    VOTES_DIR=str(TMP),
 )
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
