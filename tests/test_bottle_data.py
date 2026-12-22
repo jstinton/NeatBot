@@ -123,6 +123,9 @@ def test_dollars():
     ("jack daniels", "Jack Daniel's Old No. 7"),
     ("knob creek 12", "Knob Creek 12 Year"),
     ("four roses single barrel", "Four Roses Single Barrel"),
+    ("jd heroes rye", "Jack Daniel's Heroes Selection Barrel Proof Rye 2026"),
+    ("oak encore", "Bardstown Bourbon Company Oak Encore"),
+    ("stranahan's snowflake", "Stranahan's Snowflake Mt. Lincoln"),
 ])
 def test_recent_releases_are_found_by_their_usual_names(typed, expected):
     name, data = bot.find_exact_bottle(typed)

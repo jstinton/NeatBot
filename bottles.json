@@ -15928,5 +15928,118 @@
     "msrp_source": "NC state price list, Aug 2026",
     "description": "A bourbon from Heaven Hill.",
     "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/175340"
+  },
+  "Jack Daniel's Heroes Selection Barrel Proof Rye 2026": {
+    "name": "Jack Daniel's Heroes Selection Barrel Proof Rye 2026",
+    "aliases": [
+      "jack daniel's heroes selection barrel proof rye 2026",
+      "jack daniel's heroes selection",
+      "jd heroes rye"
+    ],
+    "proof": "Varies by barrel, 125-134",
+    "style": "Single barrel barrel proof rye",
+    "distillery": "Jack Daniel's",
+    "msrp": 69.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 barrel proof rye sold mainly through select military exchange stores.",
+    "source_url": "https://bourbonlens.com/jack-daniels-2026-heroes-selection-barrel-proof-rye/",
+    "release_year": 2026
+  },
+  "Bardstown Bourbon Company Oak Encore": {
+    "name": "Bardstown Bourbon Company Oak Encore",
+    "aliases": [
+      "bardstown bourbon company oak encore",
+      "oak encore",
+      "bardstown oak encore"
+    ],
+    "proof": 115.2,
+    "style": "Barrel finished bourbon",
+    "distillery": "Bardstown Bourbon Company",
+    "msrp": 99.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A limited 2026 bourbon sold at the company's two Kentucky locations; the price is for a 375ml bottle.",
+    "source_url": "https://www.breakingbourbon.com/bourbon-whiskey-press-releases/bardstown-bourbon-company-brings-rare-whiskey-back-into-the-spotlight-with-oak-encore",
+    "release_year": 2026
+  },
+  "Green River Clay Tile Blend": {
+    "name": "Green River Clay Tile Blend",
+    "aliases": [
+      "green river clay tile blend",
+      "clay tile blend",
+      "green river clay tile"
+    ],
+    "proof": 118,
+    "style": "Kentucky straight bourbon",
+    "distillery": "Green River",
+    "msrp": 49.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A distillery-only 2026 blend of bourbons aged in clay tile warehouses; the price is for a 375ml bottle.",
+    "source_url": "https://thebourbonculture.com/whiskey-news/green-river-clay-tile-blend-bourbon/",
+    "release_year": 2026
+  },
+  "Chicken Cock Inked Reserve Cask": {
+    "name": "Chicken Cock Inked Reserve Cask",
+    "aliases": [
+      "chicken cock inked reserve cask",
+      "chicken cock inked",
+      "inked reserve cask"
+    ],
+    "proof": 127.8,
+    "style": "Single barrel barrel proof bourbon",
+    "distillery": "Chicken Cock",
+    "msrp": 99.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 barrel proof release with a label drawn by a tattoo artist.",
+    "source_url": "https://www.bevnet.com/pr/2026/11/17/chicken-cock-whiskey-introduces-second-artist-series-release-in-partnership-with-inked-magazine",
+    "release_year": 2026
+  },
+  "Pursuit United Joint Operations Bourbon": {
+    "name": "Pursuit United Joint Operations Bourbon",
+    "aliases": [
+      "pursuit united joint operations bourbon",
+      "pursuit joint operations",
+      "joint operations bourbon"
+    ],
+    "proof": 108,
+    "style": "Blended straight bourbon",
+    "distillery": "Pursuit Spirits",
+    "msrp": 74.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 Veterans Day blend of five double oaked barrels.",
+    "source_url": "https://www.breakingbourbon.com/bourbon-whiskey-press-releases/pursuit-spirits-introduces-pursuit-united-joint-operations-bourbon-for-veterans-day",
+    "release_year": 2026
+  },
+  "Pursuit United XS Double Oak Rye": {
+    "name": "Pursuit United XS Double Oak Rye",
+    "aliases": [
+      "pursuit united xs double oak rye",
+      "pursuit xs double oak",
+      "xs double oak rye"
+    ],
+    "proof": 126.2,
+    "style": "Double oaked barrel proof rye",
+    "distillery": "Pursuit Spirits",
+    "msrp": 149.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 rye sold only at Pursuit Spirits on Whiskey Row in Louisville.",
+    "source_url": "https://www.breakingbourbon.com/bourbon-whiskey-press-releases/pursuit-spirits-introduces-pursuit-united-xs-double-oak",
+    "release_year": 2026
+  },
+  "Stranahan's Snowflake Mt. Lincoln": {
+    "name": "Stranahan's Snowflake Mt. Lincoln",
+    "aliases": [
+      "stranahan's snowflake mt. lincoln",
+      "stranahan's snowflake",
+      "snowflake batch 29",
+      "mount lincoln"
+    ],
+    "proof": 94,
+    "style": "American single malt",
+    "distillery": "Stranahan's",
+    "msrp": 120,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "The 2026 edition of Stranahan's annual Snowflake release.",
+    "source_url": "https://whiskyadvocate.com/stranahans-2026-snowflake-mt-lincoln-review",
+    "release_year": 2026
   }
 }
