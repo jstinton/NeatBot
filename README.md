@@ -50,6 +50,8 @@ created it. The leaderboard counts members who joined before `REFERRAL_CONTEST_E
 (default: end of Dec 15, 2026, Central) and were still in the server when it closed. Ties go
 to whoever reached their total first. Self-invites and bots never count, and a member who
 leaves and rejoins keeps their original referral, so nobody gets credit twice.
+The hosts (Jon And The Juice and NeatSipper) can't win and are left off the board. Add more user IDs with
+`REFERRAL_INELIGIBLE_IDS`, separated by commas.
 
 When the contest closes, NeatBot posts the 1st, 2nd and 3rd place winners in
 `REFERRAL_ANNOUNCE_CHANNEL_ID` (or the server's system channel) once. A mod can post them

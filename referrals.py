@@ -20,8 +20,10 @@ DB_PATH = Path(
         "/data/referrals.db" if Path("/data").exists() else Path(__file__).parent / "referrals.db"
     )
 )
-# Default: the contest closes at the end of Dec 15, Central time (CST is UTC-6 in December).
-CONTEST_END_RAW = os.getenv("REFERRAL_CONTEST_END", "2026-12-15T23:59:59-06:00")
+# The contest closes at the end of Dec 31, Central time (CST is UTC-6 in December).
+EXTENDED_END = "2026-12-31T23:59:59-06:00"
+ORIGINAL_END = "2026-12-15T23:59:59-06:00"  # before Jon extended the contest
+CONTEST_END_RAW = os.getenv("REFERRAL_CONTEST_END", EXTENDED_END)
 CONTEST_START_RAW = os.getenv("REFERRAL_CONTEST_START", "")
 
 
@@ -30,6 +32,10 @@ def channel_id_setting(name: str):
     return int(raw) if raw.isdigit() else None
 
 
+# The hosts can't win: Jon And The Juice, and NeatSipper. Their invites are still recorded.
+INELIGIBLE_IDS = {"1298483086845284373", "459815480425840650"} | {
+    part.strip() for part in os.getenv("REFERRAL_INELIGIBLE_IDS", "").split(",") if part.strip().isdigit()
+}
 ANNOUNCE_CHANNEL_ID = channel_id_setting("REFERRAL_ANNOUNCE_CHANNEL_ID")
 LOG_CHANNEL_ID = channel_id_setting("REFERRAL_LOG_CHANNEL_ID")
 WELCOME_CHANNEL_ID = channel_id_setting("REFERRAL_WELCOME_CHANNEL_ID")
@@ -119,7 +125,13 @@ def parse_timestamp(raw: str):
     return parsed.astimezone(timezone.utc)
 
 
-CONTEST_END = parse_timestamp(CONTEST_END_RAW)
+def contest_end_from(raw: str):
+    """The closing time. A setting still on the original date gets the extension."""
+    end = parse_timestamp(raw)
+    return parse_timestamp(EXTENDED_END) if end == parse_timestamp(ORIGINAL_END) else end
+
+
+CONTEST_END = contest_end_from(CONTEST_END_RAW)
 CONTEST_START = parse_timestamp(CONTEST_START_RAW) if CONTEST_START_RAW.strip() else None
 
 
@@ -547,13 +559,15 @@ class ReferralCog(commands.Cog):
     async def standings(self, guild_id: int):
         """Inviters ranked by referrals that joined in the contest window and were
         still in the server when it closed (or are still here, while it's running).
-        Ties go to whoever reached their total first."""
+        Ties go to whoever reached their total first. The hosts are left out."""
         params = [str(guild_id), to_db_time(CONTEST_END), to_db_time(CONTEST_END)]
         start_clause = ""
 
         if CONTEST_START:
             start_clause = "AND joined_at >= ?"
             params.append(to_db_time(CONTEST_START))
+
+        params.extend(sorted(INELIGIBLE_IDS))
 
         async with aiosqlite.connect(self.db_path) as db:
             db.row_factory = aiosqlite.Row
@@ -566,6 +580,7 @@ class ReferralCog(commands.Cog):
                   AND joined_at <= ?
                   AND (left_at IS NULL OR left_at > ?)
                   {start_clause}
+                  AND inviter_id NOT IN ({", ".join("?" * len(INELIGIBLE_IDS))})
                 GROUP BY inviter_id
                 ORDER BY total DESC, reached_at ASC
                 """,
@@ -612,7 +627,7 @@ class ReferralCog(commands.Cog):
 
             embed.add_field(name="Standings", value="\n".join(lines), inline=False)
 
-        embed.set_footer(text="Counts members who joined through your invite and stayed. Ties go to whoever got there first.")
+        embed.set_footer(text="Counts members who joined through your invite and stayed. Hosts can't win. Ties go to whoever got there first.")
         return embed
 
     async def winners_embed(self, guild: discord.Guild):
@@ -747,8 +762,12 @@ class ReferralCog(commands.Cog):
 
         invited = await self.invited_by(interaction.guild.id, target.id)
         embed = discord.Embed(title="🤝 Referral Stats", description=f"{target.mention}", color=GOLD)
-        embed.add_field(name="Contest Referrals", value=str(total), inline=True)
-        embed.add_field(name="Rank", value=f"#{rank}" if rank else "Unranked", inline=True)
+
+        if str(target.id) in INELIGIBLE_IDS:
+            embed.add_field(name="Contest", value="Not eligible (contest host)", inline=False)
+        else:
+            embed.add_field(name="Contest Referrals", value=str(total), inline=True)
+            embed.add_field(name="Rank", value=f"#{rank}" if rank else "Unranked", inline=True)
 
         if invited:
             lines = [
