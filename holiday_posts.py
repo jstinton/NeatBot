@@ -1,7 +1,8 @@
-"""Automatic holiday posts: Christmas morning, and fireworks at the stroke of the new year."""
+"""Automatic holiday posts, on Chicago time. Mods can check them with /holiday-preview."""
 import asyncio
 import json
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
@@ -99,10 +100,45 @@ def new_year_post(year: int):
     return f"🎆🎇🎆 **3… 2… 1… HAPPY {year}!** 🎆🎇🎆", [embed], "new-year.gif"
 
 
+def repeal_day_post(year: int):
+    embed = discord.Embed(
+        title="📰🥃 EXTRA! EXTRA! PROHIBITION IS OVER! 🥃📰",
+        description=(
+            f"On **December 5, 1933**, America admitted it had made a terrible mistake. That was "
+            f"**{year - 1933} years ago today**, and we've been making up for lost time ever since.\n\n"
+            "🚪 The secret knock is no longer required.\n"
+            "🛁 Please stop using the bathtub.\n"
+            "🕵️ You may now say \"bourbon\" at full volume.\n\n"
+            "Pour one for everybody who had to settle for \"medicinal purposes.\" **Happy Repeal Day!** 🎉"
+        ),
+        color=discord.Color.from_str("#C9973A"),
+    )
+    return "🔔 **Repeal Day!** 🔔", [embed], None
+
+
+def bourbon_day_post(year: int):
+    embed = discord.Embed(
+        title="🌽🥃 HAPPY NATIONAL BOURBON DAY! 🥃🌽",
+        description=(
+            "Today we honor America's native spirit: at least **51% corn**, new charred oak, and "
+            "**100% of your disposable income**.\n\n"
+            "**How to celebrate:**\n"
+            "1️⃣ Pour something you love.\n"
+            "2️⃣ Call exactly one person \"tater\" with affection.\n"
+            "3️⃣ Do not explain mash bills to anyone who didn't ask.\n\n"
+            "So… **what's in your glass?** 👇"
+        ),
+        color=discord.Color.from_str("#C9973A"),
+    )
+    return "🎉 **It's our day, taters!** 🎉", [embed], None
+
+
 # key: (month, day, hour in Chicago, how late a missed post may still go out, builder)
 HOLIDAYS = {
     "christmas": (12, 25, 8, timedelta(hours=12), christmas_post),
     "new-year": (1, 1, 0, timedelta(hours=2), new_year_post),
+    "repeal-day": (12, 5, 17, timedelta(hours=5), repeal_day_post),
+    "bourbon-day": (6, 14, 12, timedelta(hours=8), bourbon_day_post),
 }
 
 
@@ -123,6 +159,27 @@ def seconds_until_next(now: datetime):
     year = now.astimezone(CHICAGO).year
     upcoming = [due_time(key, y) for key in HOLIDAYS for y in (year, year + 1)]
     return min((when - now).total_seconds() for when in upcoming if when > now)
+
+
+def post_channel(guild: discord.Guild):
+    def usable(channel):
+        allowed = channel.permissions_for(guild.me)
+        return allowed.view_channel and allowed.send_messages and allowed.embed_links and allowed.attach_files
+
+    if HOLIDAY_CHANNEL_ID.isdigit():
+        channel = guild.get_channel(int(HOLIDAY_CHANNEL_ID))
+
+        if channel and usable(channel):
+            return channel
+
+    # Exactly "general" once emoji and punctuation are gone, so "💬general" fits but "general-barrel-picks" does not.
+    named = [channel for channel in guild.text_channels if re.sub(r"[^a-z0-9]", "", channel.name.lower()) == "general"]
+
+    for channel in [*named, guild.system_channel]:
+        if channel and usable(channel):
+            return channel
+
+    return None
 
 
 class HolidayCog(commands.Cog):
@@ -155,29 +212,15 @@ class HolidayCog(commands.Cog):
         if self.task:
             self.task.cancel()
 
-    def channel_for(self, guild: discord.Guild):
-        def usable(channel):
-            allowed = channel.permissions_for(guild.me)
-            return allowed.view_channel and allowed.send_messages and allowed.embed_links and allowed.attach_files
-
-        if HOLIDAY_CHANNEL_ID.isdigit():
-            channel = guild.get_channel(int(HOLIDAY_CHANNEL_ID))
-
-            if channel and usable(channel):
-                return channel
-
-        named = [channel for channel in guild.text_channels if "general" in channel.name.lower()]
-
-        for channel in [*named, guild.system_channel]:
-            if channel and usable(channel):
-                return channel
-
-        return None
-
     @staticmethod
     def message(key: str, year: int):
         content, embeds, image = HOLIDAYS[key][4](year)
-        return {"content": content, "embeds": embeds, "file": discord.File(ASSETS / image, filename=image)}
+        message = {"content": content, "embeds": embeds}
+
+        if image:
+            message["file"] = discord.File(ASSETS / image, filename=image)
+
+        return message
 
     async def post_due(self, now: datetime):
         """Post whatever is due. Returns False if something should be retried."""
@@ -190,7 +233,7 @@ class HolidayCog(commands.Cog):
                 if mark in self.posted:
                     continue
 
-                channel = self.channel_for(guild)
+                channel = post_channel(guild)
 
                 if not channel:
                     print(f"No channel for the {key} post in {guild.name}. Set HOLIDAY_CHANNEL_ID.")
@@ -212,7 +255,7 @@ class HolidayCog(commands.Cog):
         await self.bot.wait_until_ready()
 
         for guild in self.bot.guilds:
-            channel = self.channel_for(guild)
+            channel = post_channel(guild)
             print(f"Holiday posts in {guild.name} go to: {'#' + channel.name if channel else 'NOWHERE, set HOLIDAY_CHANNEL_ID'}")
 
         while not self.bot.is_closed():
@@ -230,6 +273,8 @@ class HolidayCog(commands.Cog):
     @app_commands.choices(holiday=[
         app_commands.Choice(name="Christmas", value="christmas"),
         app_commands.Choice(name="New Year fireworks", value="new-year"),
+        app_commands.Choice(name="Repeal Day", value="repeal-day"),
+        app_commands.Choice(name="National Bourbon Day", value="bourbon-day"),
     ])
     @app_commands.default_permissions(manage_guild=True)
     async def holiday_preview(self, interaction: discord.Interaction, holiday: str):
@@ -244,7 +289,7 @@ class HolidayCog(commands.Cog):
         if due_time(holiday, year) <= now:
             year += 1
 
-        channel = self.channel_for(interaction.guild)
+        channel = post_channel(interaction.guild)
         where = channel.mention if channel else "**nowhere yet (set `HOLIDAY_CHANNEL_ID`)**"
         await interaction.followup.send(**self.message(holiday, year), ephemeral=True)
         await interaction.followup.send(

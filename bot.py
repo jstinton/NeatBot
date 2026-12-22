@@ -4027,6 +4027,11 @@ async def handle_flip_helper_message(message: discord.Message):
         return
 
 
+def is_april_fools(now=None):
+    local = (now or discord.utils.utcnow()).astimezone(ALLOCATION_TIMEZONE)
+    return (local.month, local.day) == (4, 1)
+
+
 def bottle_embed(name: str, data: dict):
     embed = discord.Embed(
         title=f"🥃 {name}",
@@ -4045,6 +4050,10 @@ def bottle_embed(name: str, data: dict):
     )
 
     embed.set_footer(text="NeatBot bottle data is guidance only. Drink what you like.")
+
+    if is_april_fools():
+        embed.insert_field_at(0, name="🏅 Expert Verdict", value="**Mid.** They're all mid. Every single one.", inline=False)
+        embed.set_footer(text="Happy April Fools' Day. It's a lovely bottle. (It's mid.)")
 
     return embed
 
@@ -4712,6 +4721,7 @@ class AllocationConfirmButton(discord.ui.DynamicItem[discord.ui.Button], templat
             embed=None,
             view=AllocationLoggedView(year),
         )
+        bot.dispatch("allocation_logged", interaction.channel, interaction.user, pending["bottle_name"])
 
         target_channel = interaction.channel
 
@@ -5964,12 +5974,38 @@ def matching_chat_trigger_images(content: str):
     ]
 
 
+CHAT_TRIGGER_COOLDOWN_SECONDS = int(os.getenv("CHAT_TRIGGER_COOLDOWN_SECONDS", "60"))
+POUR_THEM_ALL_COOLDOWN_SECONDS = 600
+_chat_trigger_last_sent = {}
+
+
+def chat_trigger_ready(channel_id: int, trigger: str, seconds: int):
+    """True at most once per `seconds` for each trigger in each channel."""
+    now = time.monotonic()
+    last = _chat_trigger_last_sent.get((channel_id, trigger))
+
+    if last is not None and now - last < seconds:
+        return False
+
+    _chat_trigger_last_sent[(channel_id, trigger)] = now
+    return True
+
+
 async def maybe_send_chat_trigger_image(message: discord.Message):
     if not message.guild:
         return
 
     # Every trigger in the message posts its image, together in one message.
     matches = matching_chat_trigger_images(message.content or "")
+
+    if POUR_THEM_ALL_PATTERN.search(message.content or ""):
+        if not chat_trigger_ready(message.channel.id, "pour them all", POUR_THEM_ALL_COOLDOWN_SECONDS):
+            return
+    else:
+        matches = [
+            match for match in matches
+            if chat_trigger_ready(message.channel.id, match[1], CHAT_TRIGGER_COOLDOWN_SECONDS)
+        ]
 
     for batch in batch_chat_trigger_images(matches):
         try:
@@ -5999,6 +6035,11 @@ async def setup_hook():
     await bot.load_extension("referrals")
     await bot.load_extension("bears")
     await bot.load_extension("holiday_posts")
+    # Handed over here because bot.py runs as __main__, so an extension importing it would start a second bot.
+    bot.bottles = BOTTLES
+    bot.allocation_db_path = ALLOCATION_DB_PATH
+    bot.is_tracker_channel = is_allocation_tracker_channel
+    await bot.load_extension("easter_eggs")
 
     if not REFERRAL_TRACKING_ENABLED:
         print(
@@ -6292,6 +6333,7 @@ async def alloc_add(interaction: discord.Interaction, name: str):
         f"Logged **{bottle_name}** for {interaction.user.mention}.\n\n{allocation_sass(rank, user_row, leader)}",
         view=AllocationLoggedView(year),
     )
+    bot.dispatch("allocation_logged", interaction.channel, interaction.user, bottle_name)
 
     target_channel = interaction.channel
 

@@ -12,3 +12,5 @@ backups/
 trips.db
 *.db
 bears_last_game.json
+holiday_posts.json
+easter_eggs.json
