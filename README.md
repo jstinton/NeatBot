@@ -100,7 +100,7 @@ Secret phrases, Golden Pours, the Angel's Share, Tater Court (react 🥔 enough 
 
 ## Reactions
 
-NeatBot sometimes adds an emoji to a member's post (`auto_reactions.py`): 🔥 or 💀 when a post names one bottle and one price, an emoji for words like "Malört", ❌ on every "nawr", ✅ 👍 and Y-A-W-R in letter emojis on every "yawr", 🥃 on haul photos, the same emoji once three members have used it, and 👀 on about 1 post in 100. It stays off bad news, votes and raffles, the allocation tracker, and channels with a word from `REACTION_SKIP_WORDS` in their name (unless the name also has "test" or "testing"). It needs **Add Reactions** and **Read Message History**. Set `AUTO_REACTIONS=off` to stop it.
+NeatBot sometimes adds an emoji to a member's post (`auto_reactions.py`): 🔥 or 💀 when a post names one bottle and one price, an emoji for words like "Malört", ❌ 👎 or ✅ 👍 plus the word in letter emojis on every "nawr" or "yawr", 🥃 on haul photos, the same emoji once three members have used it, and 👀 on about 1 post in 100. It stays off bad news, votes and raffles, the allocation tracker, and channels with a word from `REACTION_SKIP_WORDS` in their name (unless the name also has "test" or "testing"). It needs **Add Reactions** and **Read Message History**. Set `AUTO_REACTIONS=off` to stop it.
 
 ## Tests
 
