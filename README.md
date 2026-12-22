@@ -35,7 +35,7 @@ If a bottle still is not recognized, add it to `ALLOCATION_EXTRA_ALIASES` — an
 `/alloc-add` in the meantime so the pickup is not lost.
 
 From January 2027 the board runs in **monthly seasons** (`allocation_seasons.py`). Everyone starts at zero on the 1st at midnight
-Chicago time, and at 10am a post in the general channel crowns last month's winner. Ties share the crown. Nothing is reset or
+Chicago time, and at 10am a dry office memo in the general channel names last month's winner. Ties share the crown. Nothing is reset or
 deleted: a season is a date range over the same records, and yearly totals keep counting. Mods can check the next post with
 `/season-preview`.
 

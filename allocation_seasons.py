@@ -1,4 +1,4 @@
-"""Monthly allocation seasons: a fresh leaderboard on the 1st, with a crown for last month's winner.
+"""Monthly allocation seasons: a fresh leaderboard on the 1st, and a very dry memo about last month's winner.
 
 Nothing is reset or deleted. A season is only a date range over the same allocation records.
 A period is a year (2026) or a month (202701).
@@ -20,8 +20,23 @@ FIRST_SEASON = 202701  # before this, the tracker runs on the yearly board alone
 POST_HOUR = 10
 LATEST_POST = timedelta(days=3)  # how late a missed post may still go out
 CHECK_SECONDS = 300
-GOLD = "#C9973A"
-MEDALS = ("🥇", "🥈", "🥉")
+GRAY = "#8A8D91"
+REVIEWS = ("Meets expectations.", "Approaching expectations.", "Has been spoken to.")
+# One per month, so nobody sees the same reward twice in a year.
+REWARDS = (
+    "A certificate has been printed. The printer was low on toner, so parts of it are implied.",
+    "They have been awarded the good parking spot. It is currently being used for storage.",
+    "Their photo will be displayed in the break room, facing the wall, until a frame arrives.",
+    "They may leave 15 minutes early on Friday, provided they arrive 15 minutes early on Friday.",
+    "There is a sheet cake in the conference room. It is left over from someone else's retirement.",
+    "They have been given a second monitor. It does not turn on, but it does show initiative.",
+    "A gift card was approved. It has a balance of $3.12 and we are told it still works.",
+    "They have been selected to lead a new committee. This is the reward.",
+    "Their chair will be replaced with a chair from the other conference room.",
+    "They will receive a branded lanyard. Previous winners are asked to return theirs.",
+    "A round of applause was scheduled, but the room was double-booked.",
+    "They have been added to an additional weekly meeting in recognition of their efforts.",
+)
 
 
 def is_season(period: int):
@@ -114,7 +129,15 @@ async def crowns(db_path, guild_id: int, user_id: int, now: Optional[datetime] =
     return won
 
 
-def podium(rows):
+def bottles(count: int):
+    return f"{count} bottle{'' if count == 1 else 's'}"
+
+
+def short_name(period: int):
+    return period_name(period).replace(" Season", "")
+
+
+def rankings(rows):
     lines = []
 
     for user_id, total in rows:
@@ -123,53 +146,80 @@ def podium(rows):
         if place > 2 or len(lines) == 10:
             break
 
-        lines.append(f"{MEDALS[place]} <@{user_id}> with **{total}**")
+        lines.append(f"{place + 1}. <@{user_id}>, {bottles(total)}. {REVIEWS[place]}")
 
     return "\n".join(lines)
 
 
+def recognition(rows, period: int):
+    """The award paragraph. It should read like nobody wanted to write it."""
+    when = short_name(period)
+
+    if not rows:
+        return (
+            f"No bottles were logged in {when}. The award therefore goes to the plant by the printer, "
+            "which also logged no bottles but had better attendance."
+        )
+
+    winners = champions(rows)
+    total = bottles(rows[0][1])
+
+    if len(winners) > 1:
+        names = ", ".join(f"<@{user_id}>" for user_id in winners[:5])
+        return (
+            f"The following hunters each logged {total} in {when}: {names}.\n\n"
+            "The budget allowed for one certificate. Please work out a schedule."
+        )
+
+    return (
+        f"Management would like to recognize <@{winners[0]}>, who logged {total} in {when}. "
+        f"This was sufficient.\n\n{REWARDS[period % 100 % len(REWARDS)]}"
+    )
+
+
 async def season_post(db_path, guild_id: int, season: int):
-    """The post that opens a season and crowns the winner of the one before."""
+    """The memo that names last month's winner and opens the new season."""
     last = previous_period(season)
     rows = await standings(db_path, guild_id, last)
-    embed = discord.Embed(color=discord.Color.from_str(GOLD))
+    award = "Hunter of the Month" if is_season(last) else "Hunter of the Year"
+    lines = [
+        "**TO:** All hunters",
+        "**FROM:** NeatBot, Allocation Performance Management",
+        f"**RE:** {award}, {short_name(last)}",
+        "",
+        recognition(rows, last),
+    ]
 
     if season == FIRST_SEASON:
-        embed.title = "🏁🥃 ALLOCATION SEASONS START TODAY! 🥃🏁"
-        intro = (
-            "The allocation tracker now runs in **monthly seasons**. Everybody starts at zero on the 1st, "
-            "and whoever logs the most bottles that month wears the crown. 👑\n\n"
-            "Yearly totals still count too, so no bottle goes to waste."
-        )
-    else:
-        embed.title = f"👑🥃 {period_name(season).upper()} IS OPEN! 🥃👑"
-        intro = "The board is wiped, the crown is up for grabs, and everybody's back to zero. **Go get it.**"
+        lines += [
+            "",
+            "Separately, the allocation tracker is moving to monthly reviews, effective today. Totals return to zero "
+            "on the 1st, and one hunter will be recognized each month. Yearly totals are still being kept. "
+            "There was a meeting about this. You were optional.",
+        ]
 
-    embed.description = intro
+    embed = discord.Embed(title=f"MEMO: {award}", description="\n".join(lines), color=discord.Color.from_str(GRAY))
 
     if rows:
-        winners = champions(rows)
-        crowned = " and ".join(f"<@{user_id}>" for user_id in winners[:5])
-        title = "champion" if len(winners) == 1 else "co-champions"
-        embed.add_field(
-            name=f"🏆 {period_name(last)} {title}",
-            value=f"{crowned}! Please bow, or at least offer a pour.\n\n{podium(rows)}",
-            inline=False,
-        )
-        total = sum(count for _, count in rows)
-        bottle = await top_bottle(db_path, guild_id, last)
-        embed.add_field(name="📦 Server haul", value=f"{total} bottle{'s' if total != 1 else ''}", inline=True)
-        embed.add_field(name="❤️ Most logged", value=f"{bottle[0]} ×{bottle[1]}", inline=True)
+        item, count = await top_bottle(db_path, guild_id, last)
+        embed.add_field(name="Performance rankings", value=rankings(rows), inline=False)
+        embed.add_field(name="Department output", value=bottles(sum(total for _, total in rows)), inline=True)
+        embed.add_field(name="Most processed item", value=f"{item} ({count})", inline=True)
 
     if season % 100 == 1 and season != FIRST_SEASON:
         year = season // 100 - 1
         year_rows = await standings(db_path, guild_id, year)
 
         if year_rows:
-            embed.add_field(name=f"🎖️ {year} yearly podium", value=podium(year_rows), inline=False)
+            embed.add_field(name=f"Annual review, {year}", value=rankings(year_rows), inline=False)
 
-    embed.set_footer(text="Post a bottle in the allocation tracker or use /alloc-add to get on the board.")
-    return {"content": f"🥃 **The {period_name(season)} is open!**", "embed": embed}
+    embed.add_field(
+        name="Next review period",
+        value=f"{short_name(season)} is now open. All totals are zero. This is not a reflection of your value.",
+        inline=False,
+    )
+    embed.set_footer(text="This memo was sent to everyone. Please do not reply all.")
+    return {"content": f"Please see the attached memo regarding {award}.", "embed": embed}
 
 
 class SeasonCog(commands.Cog):
