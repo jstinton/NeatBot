@@ -461,11 +461,15 @@ class EasterEggCog(commands.Cog):
 
     # ---------- scheduled posts ----------
 
+    def pour_list(self):
+        """Only bottles with details, since many bare names in the list may not be real releases."""
+        return [name for name, data in self.bot.bottles.items() if "proof" in data] or list(self.bot.bottles)
+
     def friday_pour(self):
         return discord.Embed(
             title="🍻 IT'S 5 O'CLOCK ON FRIDAY! 🍻",
             description=(
-                f"The Barrel of Destiny has spun, and tonight's pour is…\n\n🥃 **{random.choice(list(self.bot.bottles))}** 🥃\n\n"
+                f"The Barrel of Destiny has spun, and tonight's pour is…\n\n🥃 **{random.choice(self.pour_list())}** 🥃\n\n"
                 f"{random.choice(FRIDAY_DARES)}"
             ),
             color=GOLD,

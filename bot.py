@@ -561,6 +561,47 @@ def parse_tater_find_type(value: Optional[str]):
     return None
 
 
+async def record_shelf_price(
+    guild_id: Optional[int], bottle_name: str, price: float, store: Optional[str], find_type: Optional[str], message_id: int
+):
+    async with aiosqlite.connect(ALLOCATION_DB_PATH) as db:
+        await db.execute(
+            """
+            INSERT INTO shelf_prices (guild_id, bottle_name, price, store, find_type, message_id, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (str(guild_id), bottle_name, price, store, find_type, str(message_id), discord.utils.utcnow().isoformat())
+        )
+        await db.commit()
+
+
+async def shelf_price_summary(guild_id: Optional[int], bottle_names):
+    """The price range members reported with /taterfind in the last year, or None."""
+    names = [name for name in bottle_names if name]
+    since = (discord.utils.utcnow() - timedelta(days=365)).isoformat()
+
+    try:
+        async with aiosqlite.connect(ALLOCATION_DB_PATH) as db:
+            cursor = await db.execute(
+                f"""
+                SELECT MIN(price), MAX(price), COUNT(*), MAX(created_at) FROM shelf_prices
+                WHERE guild_id = ? AND created_at >= ? AND bottle_name IN ({','.join('?' * len(names))})
+                """,
+                (str(guild_id), since, *names)
+            )
+            low, high, count, latest = await cursor.fetchone()
+    except aiosqlite.Error as error:
+        print(f"Could not read shelf prices: {error}")
+        return None
+
+    if not count:
+        return None
+
+    prices = dollars(low) if low == high else f"{dollars(low)}–{dollars(high)}"
+    latest_day = discord.utils.format_dt(datetime.fromisoformat(latest), "D")
+    return f"**{prices}** in {count} report{'' if count == 1 else 's'} over the last year, latest {latest_day}"
+
+
 async def post_tater_find_alert(
     interaction: discord.Interaction,
     *,
@@ -646,6 +687,15 @@ async def post_tater_find_alert(
             ephemeral=True
         )
         return
+
+    # Store picks are left out because they cost more than the regular bottle, and only known bottles can be looked up.
+    known_bottle, _ = find_exact_bottle(bottle)
+
+    if price and known_bottle and not is_store_pick:
+        try:
+            await record_shelf_price(interaction.guild_id, known_bottle, price, store, find_type, post.id)
+        except aiosqlite.Error as error:
+            print(f"Could not save the shelf price: {error}")
 
     await interaction.followup.send(
         f"Tater find posted: {post.jump_url}",
@@ -841,6 +891,47 @@ def find_exact_bottle(query: str):
                 return name, data
 
     return None, None
+
+
+RELEASE_SUFFIX_PATTERN = re.compile(r"\s+(?:20\d\d(?:\s+release)?|[A-D]\d{2,3})$", re.IGNORECASE)
+
+
+def with_main_details(name: str, data: dict):
+    """Fill a bare dated or batch entry from the bottle's main entry: "Eagle Rare 17 Year 2014" from "Eagle Rare 17 Year".
+
+    Returns the details and the name of the main entry used, or None if the entry stands on its own.
+    """
+    if "proof" in data or not RELEASE_SUFFIX_PATTERN.search(name):
+        return data, None
+
+    main_name, main_data = find_exact_bottle(RELEASE_SUFFIX_PATTERN.sub("", name))
+
+    if not main_data or main_name == name or "proof" not in main_data:
+        return data, None
+
+    return {**main_data, **data}, main_name
+
+
+def main_details_note(name: str, main_name: str):
+    return f"I don't have details for **{name}** itself, so these are for **{main_name}**. Proof and price can differ by release."
+
+
+async def bottle_autocomplete(interaction: discord.Interaction, current: str):
+    typed = normalize(current)
+    words = typed.split()
+    ranked = []
+
+    for name, data in BOTTLES.items():
+        clean_name = normalize(name)
+        aliases = [normalize(alias) for alias in bottle_aliases(data)]
+
+        if len(name) > 100 or not all(any(word in text for text in (clean_name, *aliases)) for word in words):
+            continue
+
+        # Exact nicknames first, then bottles with real details, then names that start with what was typed.
+        ranked.append((typed not in (clean_name, *aliases), "proof" not in data, not clean_name.startswith(typed), clean_name, name))
+
+    return [app_commands.Choice(name=entry[-1], value=entry[-1]) for entry in sorted(ranked)[:25]]
 
 
 def bottle_search_text(name: str, data: dict):
@@ -1892,10 +1983,17 @@ def price_verdict(price: float, data: dict):
     fair_high = data.get("fair_price_high")
     secondary_high = data.get("secondary_high")
 
-    if any(value is None for value in [msrp, fair_low, fair_high, secondary_high]):
+    if msrp is None:
+        return "⚪ No price data yet", "I don't have a price for this bottle, so I can't judge this one. Check recent local prices."
+
+    if any(value is None for value in [fair_low, fair_high, secondary_high]):
+        if price <= msrp:
+            return "🟢 Buy", "At or below list price. Buy it if you actually want the bottle."
+        if price <= msrp * 1.15:
+            return "🟡 Fair but not exciting", "Close to list price."
         return (
-            "🟡 Fair but not exciting",
-            "NeatBot does not have enough pricing data for this bottle yet. Use recent local comps before buying."
+            "⚪ Over list price",
+            f"That's {price / msrp:.1f}× list. I don't have market prices for this bottle, so check recent local prices."
         )
 
     if price <= msrp:
@@ -1913,7 +2011,7 @@ def dollars(value):
     if value is None:
         return "Unknown"
 
-    return f"${value}"
+    return f"${value:,.2f}".removesuffix(".00") if isinstance(value, (int, float)) else f"${value}"
 
 
 def flip_taco_value(value: int):
@@ -2538,6 +2636,20 @@ async def init_allocation_db():
                 message_id TEXT NOT NULL,
                 created_at TEXT NOT NULL,
                 year INTEGER NOT NULL
+            )
+            """
+        )
+        await db.execute(
+            """
+            CREATE TABLE IF NOT EXISTS shelf_prices (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                guild_id TEXT NOT NULL,
+                bottle_name TEXT NOT NULL,
+                price REAL NOT NULL,
+                store TEXT,
+                find_type TEXT,
+                message_id TEXT NOT NULL,
+                created_at TEXT NOT NULL
             )
             """
         )
@@ -4033,6 +4145,7 @@ def is_april_fools(now=None):
 
 
 def bottle_embed(name: str, data: dict):
+    data, main_name = with_main_details(name, data)
     embed = discord.Embed(
         title=f"🥃 {name}",
         description=data.get("description", "No description yet."),
@@ -4042,14 +4155,21 @@ def bottle_embed(name: str, data: dict):
     embed.add_field(name="Proof", value=str(data.get("proof", "Unknown")), inline=True)
     embed.add_field(name="Style", value=data.get("style", "Unknown"), inline=True)
     embed.add_field(name="MSRP", value=dollars(data.get("msrp")), inline=True)
-    embed.add_field(name="Profile", value=data.get("profile", "Unknown"), inline=False)
-    embed.add_field(
-        name="Similar Bottles",
-        value=", ".join(data.get("similar", [])) or "None listed",
-        inline=False
-    )
 
-    embed.set_footer(text="NeatBot bottle data is guidance only. Drink what you like.")
+    if data.get("distillery"):
+        embed.add_field(name="Distillery", value=data["distillery"], inline=True)
+
+    if data.get("profile"):
+        embed.add_field(name="Profile", value=data["profile"], inline=False)
+
+    if data.get("similar"):
+        embed.add_field(name="Similar Bottles", value=", ".join(data["similar"]), inline=False)
+
+    if main_name:
+        embed.add_field(name="ℹ️ Note", value=main_details_note(name, main_name), inline=False)
+
+    source = f"Price: {data['msrp_source']}. " if data.get("msrp_source") else ""
+    embed.set_footer(text=f"{source}NeatBot bottle data is guidance only. Drink what you like.")
 
     if is_april_fools():
         embed.insert_field_at(0, name="🏅 Expert Verdict", value="**Mid.** They're all mid. Every single one.", inline=False)
@@ -6111,6 +6231,7 @@ async def on_message(message: discord.Message):
 
 @bot.tree.command(name="bottle", description="Look up bourbon info by bottle name.")
 @app_commands.describe(name="Example: Weller Antique 107")
+@app_commands.autocomplete(name=bottle_autocomplete)
 async def bottle(interaction: discord.Interaction, name: str):
     bottle_name, data = find_bottle(name)
 
@@ -6149,6 +6270,7 @@ async def bottlelist(
     name="Example: Weller Antique 107",
     price="Shelf price before tax, e.g. 89.99"
 )
+@app_commands.autocomplete(name=bottle_autocomplete)
 async def worth(interaction: discord.Interaction, name: str, price: float):
     bottle_name, data = find_bottle(name)
 
@@ -6159,7 +6281,9 @@ async def worth(interaction: discord.Interaction, name: str, price: float):
         )
         return
 
+    data, main_name = with_main_details(bottle_name, data)
     verdict, why = price_verdict(price, data)
+    seen = await shelf_price_summary(interaction.guild_id, [bottle_name, main_name])
 
     embed = discord.Embed(
         title=f"{verdict}: {bottle_name} at ${price:,.2f}",
@@ -6168,23 +6292,32 @@ async def worth(interaction: discord.Interaction, name: str, price: float):
     )
 
     embed.add_field(name="MSRP", value=dollars(data.get("msrp")), inline=True)
-    embed.add_field(
-        name="Fair Drinker Price",
-        value=f"{dollars(data.get('fair_price_low'))}–{dollars(data.get('fair_price_high'))}",
-        inline=True
-    )
-    embed.add_field(
-        name="Secondary-ish Range",
-        value=f"{dollars(data.get('secondary_low'))}–{dollars(data.get('secondary_high'))}",
-        inline=True
-    )
-    embed.add_field(
-        name="NeatBot Take",
-        value=data.get("verdict_notes", "No extra notes yet."),
-        inline=False
-    )
 
-    embed.set_footer(text="Pricing varies by state, store, timing, and chaos.")
+    if data.get("fair_price_low") is not None:
+        embed.add_field(
+            name="Fair Drinker Price",
+            value=f"{dollars(data['fair_price_low'])}–{dollars(data.get('fair_price_high'))}",
+            inline=True
+        )
+
+    if data.get("secondary_low") is not None:
+        embed.add_field(
+            name="Secondary-ish Range",
+            value=f"{dollars(data['secondary_low'])}–{dollars(data.get('secondary_high'))}",
+            inline=True
+        )
+
+    if seen:
+        embed.add_field(name="👀 Seen by members", value=seen, inline=False)
+
+    if data.get("verdict_notes"):
+        embed.add_field(name="NeatBot Take", value=data["verdict_notes"], inline=False)
+
+    if main_name:
+        embed.add_field(name="ℹ️ Note", value=main_details_note(bottle_name, main_name), inline=False)
+
+    source = f"MSRP: {data['msrp_source']}. " if data.get("msrp_source") else ""
+    embed.set_footer(text=f"{source}Pricing varies by state, store, timing, and chaos.")
 
     await interaction.response.send_message(embed=embed)
 
@@ -6294,6 +6427,7 @@ async def suggestbottleurl(
 
 @bot.tree.command(name="alloc-add", description="Log an allocation the tracker did not pick up.")
 @app_commands.describe(name="Bottle name, e.g. Weller 12 or Elmer T. Lee")
+@app_commands.autocomplete(name=bottle_autocomplete)
 async def alloc_add(interaction: discord.Interaction, name: str):
     if not interaction.guild:
         await interaction.response.send_message("This command only works in a server.", ephemeral=True)
@@ -6391,6 +6525,7 @@ async def alloc_stats(interaction: discord.Interaction, year: Optional[int] = No
     bottle_one="Example: Stagg",
     bottle_two="Example: Elijah Craig Barrel Proof"
 )
+@app_commands.autocomplete(bottle_one=bottle_autocomplete, bottle_two=bottle_autocomplete)
 async def compare(interaction: discord.Interaction, bottle_one: str, bottle_two: str):
     name1, data1 = find_bottle(bottle_one)
     name2, data2 = find_bottle(bottle_two)
@@ -6410,6 +6545,8 @@ async def compare(interaction: discord.Interaction, bottle_one: str, bottle_two:
         )
         return
 
+    data1, _ = with_main_details(name1, data1)
+    data2, _ = with_main_details(name2, data2)
     embed = discord.Embed(
         title=f"🥃 Compare: {name1} vs {name2}",
         description="Here’s the NeatBot side-by-side.",
@@ -6421,7 +6558,7 @@ async def compare(interaction: discord.Interaction, bottle_one: str, bottle_two:
         value=(
             f"**Proof:** {data1.get('proof', 'Unknown')}\n"
             f"**Style:** {data1.get('style', 'Unknown')}\n"
-            f"**MSRP:** ${data1.get('msrp', 'Unknown')}\n"
+            f"**MSRP:** {dollars(data1.get('msrp'))}\n"
             f"**Profile:** {data1.get('profile', 'Unknown')}"
         ),
         inline=True
@@ -6432,16 +6569,18 @@ async def compare(interaction: discord.Interaction, bottle_one: str, bottle_two:
         value=(
             f"**Proof:** {data2.get('proof', 'Unknown')}\n"
             f"**Style:** {data2.get('style', 'Unknown')}\n"
-            f"**MSRP:** ${data2.get('msrp', 'Unknown')}\n"
+            f"**MSRP:** {dollars(data2.get('msrp'))}\n"
             f"**Profile:** {data2.get('profile', 'Unknown')}"
         ),
         inline=True
     )
 
-    score1 = data1.get("community_score", 0)
-    score2 = data2.get("community_score", 0)
+    score1 = data1.get("community_score")
+    score2 = data2.get("community_score")
 
-    if score1 > score2:
+    if score1 is None or score2 is None:
+        pick = "**Pick:** Not enough data to call it. Choose based on your preferred profile."
+    elif score1 > score2:
         pick = f"**Pick:** {name1}, based on current NeatBot score."
     elif score2 > score1:
         pick = f"**Pick:** {name2}, based on current NeatBot score."
@@ -6566,6 +6705,7 @@ async def handybot(interaction: discord.Interaction):
 )
 @app_commands.choices(store=TATER_STORE_CHOICES)
 @app_commands.choices(find_type=TATER_FIND_TYPE_CHOICES)
+@app_commands.autocomplete(bottle=bottle_autocomplete)
 async def taterfind(
     interaction: discord.Interaction,
     bottle: str,
@@ -6796,6 +6936,7 @@ async def flipform(interaction: discord.Interaction):
 
 @bot.tree.command(name="boty", description="Start a Bottle of the Year rating with 1-10 buttons.")
 @app_commands.describe(name="Example: Weller Antique 107")
+@app_commands.autocomplete(name=bottle_autocomplete)
 async def boty(interaction: discord.Interaction, name: str):
     bottle_name, data = find_bottle(name)
 
@@ -6846,6 +6987,7 @@ async def boty(interaction: discord.Interaction, name: str):
     bottle_one="Example: Stagg",
     bottle_two="Example: Elijah Craig Barrel Proof"
 )
+@app_commands.autocomplete(bottle_one=bottle_autocomplete, bottle_two=bottle_autocomplete)
 async def battle(interaction: discord.Interaction, bottle_one: str, bottle_two: str):
     name1, data1 = find_bottle(bottle_one)
     name2, data2 = find_bottle(bottle_two)

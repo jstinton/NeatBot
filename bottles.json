@@ -29,7 +29,7 @@
     ],
     "proof": 125,
     "style": "Full proof bourbon",
-    "msrp": 50,
+    "msrp": 47.95,
     "fair_price_low": 60,
     "fair_price_high": 85,
     "secondary_low": 90,
@@ -42,7 +42,8 @@
     ],
     "description": "A high-proof Barton bourbon bottled at full proof.",
     "verdict_notes": "Strong value if you like heat and structure.",
-    "community_score": 87
+    "community_score": 87,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "1792 Small Batch": {
     "aliases": [
@@ -55,7 +56,7 @@
     ],
     "proof": 93.7,
     "style": "High-rye bourbon",
-    "msrp": 35,
+    "msrp": 29.95,
     "fair_price_low": 35,
     "fair_price_high": 45,
     "secondary_low": 50,
@@ -68,7 +69,8 @@
     ],
     "description": "A balanced high-rye bourbon from Barton.",
     "verdict_notes": "Good shelf bourbon when priced normally.",
-    "community_score": 80
+    "community_score": 80,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Angel's Envy Bourbon": {
     "aliases": [
@@ -79,7 +81,7 @@
     ],
     "proof": 86.6,
     "style": "Port-finished bourbon",
-    "msrp": 55,
+    "msrp": 49.95,
     "fair_price_low": 55,
     "fair_price_high": 70,
     "secondary_low": 75,
@@ -92,7 +94,8 @@
     ],
     "description": "A port wine barrel-finished bourbon.",
     "verdict_notes": "Great for people who like a sweeter finished profile.",
-    "community_score": 80
+    "community_score": 80,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Angel's Envy Cask Strength": {
     "aliases": [
@@ -102,7 +105,7 @@
     ],
     "proof": "Varies, usually 118-122",
     "style": "Cask strength finished bourbon",
-    "msrp": 230,
+    "msrp": 249.95,
     "fair_price_low": 275,
     "fair_price_high": 375,
     "secondary_low": 425,
@@ -115,7 +118,8 @@
     ],
     "description": "A limited cask strength version of Angel's Envy bourbon.",
     "verdict_notes": "Luxury bottle. Buy for the experience, not value math.",
-    "community_score": 90
+    "community_score": 90,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Baker's 7 Year": {
     "aliases": [
@@ -126,7 +130,7 @@
     ],
     "proof": 107,
     "style": "Single barrel bourbon",
-    "msrp": 70,
+    "msrp": 59.95,
     "fair_price_low": 70,
     "fair_price_high": 90,
     "secondary_low": 95,
@@ -139,7 +143,8 @@
     ],
     "description": "A 7-year single barrel bourbon from Jim Beam.",
     "verdict_notes": "Good if you like Beam character and want a polished single barrel.",
-    "community_score": 84
+    "community_score": 84,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Bardstown Bourbon Company Fusion Series": {
     "aliases": [
@@ -287,7 +292,7 @@
     ],
     "proof": 80,
     "style": "High-rye bourbon",
-    "msrp": 45,
+    "msrp": 39.95,
     "fair_price_low": 35,
     "fair_price_high": 45,
     "secondary_low": 50,
@@ -300,7 +305,8 @@
     ],
     "description": "A lighter high-rye bourbon from Jim Beam.",
     "verdict_notes": "Friendly and easy, but proof-sensitive drinkers may want more horsepower.",
-    "community_score": 74
+    "community_score": 74,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Benchmark Full Proof": {
     "aliases": [
@@ -310,7 +316,7 @@
     ],
     "proof": 125,
     "style": "Full proof bourbon",
-    "msrp": 25,
+    "msrp": 27.95,
     "fair_price_low": 25,
     "fair_price_high": 35,
     "secondary_low": 40,
@@ -323,7 +329,8 @@
     ],
     "description": "A budget full-proof bourbon from Buffalo Trace's Benchmark line.",
     "verdict_notes": "Very useful value bottle when expectations match the price.",
-    "community_score": 82
+    "community_score": 82,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Benchmark Single Barrel": {
     "aliases": [
@@ -332,7 +339,7 @@
     ],
     "proof": 95,
     "style": "Single barrel bourbon",
-    "msrp": 25,
+    "msrp": 29.95,
     "fair_price_low": 25,
     "fair_price_high": 35,
     "secondary_low": 40,
@@ -345,7 +352,8 @@
     ],
     "description": "A budget single barrel bourbon from the Benchmark lineup.",
     "verdict_notes": "Good low-cost experiment bottle, especially when priced correctly.",
-    "community_score": 78
+    "community_score": 78,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Blanton's Single Barrel": {
     "aliases": [
@@ -356,7 +364,7 @@
     ],
     "proof": 93,
     "style": "Single barrel bourbon",
-    "msrp": 75,
+    "msrp": 82.95,
     "fair_price_low": 90,
     "fair_price_high": 125,
     "secondary_low": 130,
@@ -369,7 +377,8 @@
     ],
     "description": "A classic single barrel bourbon with a polished, approachable profile.",
     "verdict_notes": "Great gift bottle and pretty reliable pour, but it gets overpriced quickly.",
-    "community_score": 84
+    "community_score": 84,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Blanton's Straight From The Barrel": {
     "aliases": [
@@ -386,7 +395,7 @@
     ],
     "proof": "Varies, usually 125-132",
     "style": "Barrel proof single barrel bourbon",
-    "msrp": 150,
+    "msrp": 179.95,
     "fair_price_low": 175,
     "fair_price_high": 250,
     "secondary_low": 275,
@@ -399,7 +408,8 @@
     ],
     "description": "A barrel proof version of Blanton's Single Barrel, bottled uncut and unfiltered with proof varying by barrel.",
     "verdict_notes": "A premium Blanton's bottle. Strong buy near MSRP, but pricing runs away quickly once collector hype kicks in.",
-    "community_score": 91
+    "community_score": 91,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Blue Note Juke Joint": {
     "aliases": [
@@ -454,7 +464,7 @@
     ],
     "proof": "Varies by batch, usually 120-130",
     "style": "Small batch barrel proof bourbon",
-    "msrp": 100,
+    "msrp": 89.95,
     "fair_price_low": 105,
     "fair_price_high": 130,
     "secondary_low": 135,
@@ -467,7 +477,8 @@
     ],
     "description": "A barrel-proof small batch bourbon from Jim Beam.",
     "verdict_notes": "Batch quality matters. Great when you want a big, nutty barrel-proof pour.",
-    "community_score": 87
+    "community_score": 87,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Booker’s Bourbon Batch 2026-01 “Big Easy Batch”": {
     "aliases": [
@@ -562,7 +573,7 @@
     ],
     "proof": 90,
     "style": "Kentucky straight bourbon",
-    "msrp": 30,
+    "msrp": 32.95,
     "fair_price_low": 35,
     "fair_price_high": 45,
     "secondary_low": 50,
@@ -575,7 +586,8 @@
     ],
     "description": "A balanced everyday bourbon from Buffalo Trace.",
     "verdict_notes": "Great daily pour at retail. Do not chase it too hard when shelves have good alternatives.",
-    "community_score": 82
+    "community_score": 82,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Bulleit Bourbon Mesquite Smoked Malt": {
     "aliases": [
@@ -706,7 +718,7 @@
     ],
     "proof": "Varies, usually 125-135",
     "style": "Barrel proof bourbon",
-    "msrp": 80,
+    "msrp": 84.95,
     "fair_price_low": 250,
     "fair_price_high": 400,
     "secondary_low": 450,
@@ -719,7 +731,8 @@
     ],
     "description": "A barrel-proof release in the E.H. Taylor lineup.",
     "verdict_notes": "Great bottle, but often priced like a trophy instead of a drinker.",
-    "community_score": 94
+    "community_score": 94,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "E.H. Taylor Single Barrel": {
     "aliases": [
@@ -729,7 +742,7 @@
     ],
     "proof": 100,
     "style": "Bottled-in-bond single barrel bourbon",
-    "msrp": 75,
+    "msrp": 79.95,
     "fair_price_low": 110,
     "fair_price_high": 160,
     "secondary_low": 175,
@@ -742,7 +755,8 @@
     ],
     "description": "A bottled-in-bond single barrel bourbon from Buffalo Trace.",
     "verdict_notes": "Can be excellent, but single barrel variance and markup matter.",
-    "community_score": 88
+    "community_score": 88,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "E.H. Taylor Small Batch": {
     "aliases": [
@@ -752,7 +766,7 @@
     ],
     "proof": 100,
     "style": "Bottled-in-bond bourbon",
-    "msrp": 45,
+    "msrp": 54.95,
     "fair_price_low": 60,
     "fair_price_high": 85,
     "secondary_low": 90,
@@ -765,7 +779,8 @@
     ],
     "description": "A bottled-in-bond bourbon from Buffalo Trace.",
     "verdict_notes": "Solid buy near retail; above fair pricing, do not ignore easier bottles.",
-    "community_score": 85
+    "community_score": 85,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "E.H. Taylor Bottled-in-Bond 2025": {
     "aliases": [
@@ -848,7 +863,7 @@
     ],
     "proof": 90,
     "style": "10 year bourbon",
-    "msrp": 45,
+    "msrp": 44.95,
     "fair_price_low": 55,
     "fair_price_high": 75,
     "secondary_low": 80,
@@ -861,7 +876,8 @@
     ],
     "description": "A 10-year bourbon from Buffalo Trace with an easygoing oak-and-caramel profile.",
     "verdict_notes": "Wonderful near MSRP. Above fair pricing, better shelf options start competing hard.",
-    "community_score": 86
+    "community_score": 86,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Eagle Rare 17 Year": {
     "aliases": [
@@ -871,7 +887,7 @@
     ],
     "proof": 101,
     "style": "17 year bourbon",
-    "msrp": 125,
+    "msrp": 154.95,
     "fair_price_low": 800,
     "fair_price_high": 1400,
     "secondary_low": 1600,
@@ -884,7 +900,8 @@
     ],
     "description": "A 17-year bourbon in Buffalo Trace Antique Collection.",
     "verdict_notes": "A beautiful bottle for mature oak fans, with market prices to match the legend.",
-    "community_score": 96
+    "community_score": 96,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Eagle Rare 17-Year Bourbon 2025": {
     "aliases": [
@@ -1039,7 +1056,7 @@
     ],
     "proof": "Varies by batch, usually 118-136",
     "style": "Barrel proof bourbon",
-    "msrp": 75,
+    "msrp": 74.95,
     "fair_price_low": 85,
     "fair_price_high": 110,
     "secondary_low": 115,
@@ -1052,7 +1069,8 @@
     ],
     "description": "A widely respected barrel-proof bourbon from Heaven Hill.",
     "verdict_notes": "One of the best regular barrel-proof buys when stores keep it close to retail.",
-    "community_score": 92
+    "community_score": 92,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Elijah Craig Small Batch": {
     "aliases": [
@@ -1064,7 +1082,7 @@
     ],
     "proof": 94,
     "style": "Small batch bourbon",
-    "msrp": 35,
+    "msrp": 34.95,
     "fair_price_low": 35,
     "fair_price_high": 45,
     "secondary_low": 50,
@@ -1077,7 +1095,8 @@
     ],
     "description": "A dependable small batch bourbon from Heaven Hill.",
     "verdict_notes": "A sturdy shelf bourbon that rarely needs hunting.",
-    "community_score": 82
+    "community_score": 82,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Evan Williams Bottled in Bond": {
     "aliases": [
@@ -1088,7 +1107,7 @@
     ],
     "proof": 100,
     "style": "Bottled-in-bond bourbon",
-    "msrp": 20,
+    "msrp": 21.95,
     "fair_price_low": 20,
     "fair_price_high": 30,
     "secondary_low": 35,
@@ -1101,7 +1120,8 @@
     ],
     "description": "A budget bottled-in-bond bourbon from Heaven Hill.",
     "verdict_notes": "One of the best inexpensive workhorse bourbons.",
-    "community_score": 81
+    "community_score": 81,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Evan Williams Single Barrel": {
     "aliases": [
@@ -1112,7 +1132,7 @@
     ],
     "proof": 86.6,
     "style": "Single barrel bourbon",
-    "msrp": 40,
+    "msrp": 39.95,
     "fair_price_low": 40,
     "fair_price_high": 55,
     "secondary_low": 60,
@@ -1125,7 +1145,8 @@
     ],
     "description": "A vintage-dated single barrel bourbon from Heaven Hill.",
     "verdict_notes": "Nice easy sipper when available at sane pricing.",
-    "community_score": 80
+    "community_score": 80,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Ezra Brooks Cask Strength": {
     "aliases": [
@@ -1189,7 +1210,14 @@
       "Four Roses 14-Year OBSQ",
       "Four Roses 14 Year OBSQ",
       "Four Roses OBSQ Tier 3"
-    ]
+    ],
+    "proof": 115.78,
+    "style": "14 year single barrel bourbon",
+    "distillery": "Four Roses",
+    "msrp": 139,
+    "msrp_source": "Distillery price, 2026",
+    "description": "A distillery release for Mother's Day 2026.",
+    "source_url": "https://wdrb.com/news/four-roses-distillery-releases-special-bourbon-selection-for-mothers-day-fathers-day/article_bc353c4c-6eda-4cf4-9fea-8578b305e328.html"
   },
   "Four Roses Father's Day 14-Year OBSV": {
     "name": "Four Roses Father's Day 14-Year OBSV",
@@ -1204,7 +1232,12 @@
       "Four Roses 14-Year OBSV",
       "Four Roses 14 Year OBSV",
       "Four Roses OBSV Tier 5"
-    ]
+    ],
+    "proof": 128.71,
+    "style": "14 year single barrel bourbon",
+    "distillery": "Four Roses",
+    "description": "A distillery release for Father's Day 2026.",
+    "source_url": "https://wdrb.com/news/four-roses-distillery-releases-special-bourbon-selection-for-mothers-day-fathers-day/article_bc353c4c-6eda-4cf4-9fea-8578b305e328.html"
   },
   "Four Roses Single Barrel": {
     "aliases": [
@@ -1217,7 +1250,7 @@
     ],
     "proof": 100,
     "style": "High-rye single barrel bourbon",
-    "msrp": 50,
+    "msrp": 47.95,
     "fair_price_low": 55,
     "fair_price_high": 70,
     "secondary_low": 75,
@@ -1230,7 +1263,8 @@
     ],
     "description": "A high-rye single barrel bourbon with great shelf availability in many markets.",
     "verdict_notes": "A reliable buy and one of the best non-hype bottles in the aisle.",
-    "community_score": 87
+    "community_score": 87,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Four Roses Small Batch": {
     "aliases": [
@@ -1242,7 +1276,7 @@
     ],
     "proof": 90,
     "style": "Small batch bourbon",
-    "msrp": 40,
+    "msrp": 36.95,
     "fair_price_low": 40,
     "fair_price_high": 50,
     "secondary_low": 55,
@@ -1255,7 +1289,8 @@
     ],
     "description": "A blend of Four Roses bourbon recipes with a balanced profile.",
     "verdict_notes": "Dependable shelf pick for fruit and spice.",
-    "community_score": 82
+    "community_score": 82,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Four Roses Small Batch Select": {
     "aliases": [
@@ -1266,7 +1301,7 @@
     ],
     "proof": 104,
     "style": "Small batch high-rye bourbon",
-    "msrp": 65,
+    "msrp": 54.95,
     "fair_price_low": 65,
     "fair_price_high": 80,
     "secondary_low": 85,
@@ -1279,7 +1314,8 @@
     ],
     "description": "A higher-proof Four Roses small batch expression.",
     "verdict_notes": "Very good bottle when you want fruit, spice, and proof without the chase.",
-    "community_score": 88
+    "community_score": 88,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "George Remus Bourbon": {
     "aliases": [
@@ -1311,7 +1347,7 @@
     ],
     "proof": "Varies, usually 125-145",
     "style": "Barrel proof bourbon",
-    "msrp": 125,
+    "msrp": 154.95,
     "fair_price_low": 850,
     "fair_price_high": 1400,
     "secondary_low": 1600,
@@ -1324,7 +1360,8 @@
     ],
     "description": "A barrel-proof Buffalo Trace Antique Collection bourbon.",
     "verdict_notes": "A benchmark high-proof bourbon, but never confuse MSRP value with market value.",
-    "community_score": 98
+    "community_score": 98,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "George T. Stagg 2024": {
     "aliases": [
@@ -2062,7 +2099,7 @@
     ],
     "proof": 100,
     "style": "Bottled-in-bond Tennessee whiskey",
-    "msrp": 35,
+    "msrp": 37.95,
     "fair_price_low": 35,
     "fair_price_high": 45,
     "secondary_low": 50,
@@ -2075,7 +2112,8 @@
     ],
     "description": "A 100-proof bonded Tennessee whiskey from Jack Daniel's.",
     "verdict_notes": "Strong value and much better than some expect.",
-    "community_score": 83
+    "community_score": 83,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Jack Daniel's Single Barrel Barrel Proof": {
     "aliases": [
@@ -2086,7 +2124,7 @@
     ],
     "proof": "Varies, usually 125-135",
     "style": "Tennessee whiskey",
-    "msrp": 70,
+    "msrp": 69.95,
     "fair_price_low": 70,
     "fair_price_high": 95,
     "secondary_low": 100,
@@ -2099,7 +2137,8 @@
     ],
     "description": "A barrel-proof single barrel Tennessee whiskey from Jack Daniel's.",
     "verdict_notes": "Often one of the best high-proof buys on the shelf.",
-    "community_score": 91
+    "community_score": 91,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Kentucky Peerless 10-Year-Old Bourbon": {
     "aliases": [
@@ -2365,7 +2404,7 @@
     ],
     "proof": 100,
     "style": "12 year bourbon",
-    "msrp": 75,
+    "msrp": 69.95,
     "fair_price_low": 80,
     "fair_price_high": 110,
     "secondary_low": 120,
@@ -2378,7 +2417,8 @@
     ],
     "description": "A 12-year bourbon from Knob Creek.",
     "verdict_notes": "Great mature Beam bottle when priced fairly.",
-    "community_score": 89
+    "community_score": 89,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Knob Creek 18 Year": {
     "aliases": [
@@ -2388,7 +2428,7 @@
     ],
     "proof": 100,
     "style": "18 year bourbon",
-    "msrp": 170,
+    "msrp": 169.95,
     "fair_price_low": 220,
     "fair_price_high": 325,
     "secondary_low": 350,
@@ -2401,7 +2441,8 @@
     ],
     "description": "An 18-year bourbon from Knob Creek.",
     "verdict_notes": "For oak lovers. Make sure mature oak is what you actually want.",
-    "community_score": 90
+    "community_score": 90,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Knob Creek 9 Year": {
     "aliases": [
@@ -2414,7 +2455,7 @@
     ],
     "proof": 100,
     "style": "Small batch bourbon",
-    "msrp": 40,
+    "msrp": 39.95,
     "fair_price_low": 40,
     "fair_price_high": 50,
     "secondary_low": 55,
@@ -2427,7 +2468,8 @@
     ],
     "description": "A 9-year small batch bourbon from Jim Beam.",
     "verdict_notes": "Reliable shelf bottle and a strong house pour.",
-    "community_score": 84
+    "community_score": 84,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Knob Creek Single Barrel Reserve": {
     "aliases": [
@@ -2440,7 +2482,7 @@
     ],
     "proof": 120,
     "style": "Single barrel bourbon",
-    "msrp": 60,
+    "msrp": 49.95,
     "fair_price_low": 60,
     "fair_price_high": 75,
     "secondary_low": 80,
@@ -2453,7 +2495,8 @@
     ],
     "description": "A 120-proof single barrel bourbon from Knob Creek.",
     "verdict_notes": "Often a great value for proof and age, especially store picks.",
-    "community_score": 89
+    "community_score": 89,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Larceny Barrel Proof": {
     "aliases": [
@@ -2464,7 +2507,7 @@
     ],
     "proof": "Varies by batch, usually 120-126",
     "style": "Barrel proof wheated bourbon",
-    "msrp": 65,
+    "msrp": 59.95,
     "fair_price_low": 75,
     "fair_price_high": 100,
     "secondary_low": 105,
@@ -2477,7 +2520,8 @@
     ],
     "description": "Heaven Hill's barrel-proof wheated bourbon release.",
     "verdict_notes": "Strong buy when the batch is good and the price stays near retail.",
-    "community_score": 89
+    "community_score": 89,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Larceny Small Batch": {
     "aliases": [
@@ -2488,7 +2532,7 @@
     ],
     "proof": 92,
     "style": "Wheated bourbon",
-    "msrp": 30,
+    "msrp": 29.95,
     "fair_price_low": 30,
     "fair_price_high": 40,
     "secondary_low": 45,
@@ -2501,7 +2545,8 @@
     ],
     "description": "A wheated bourbon from Heaven Hill.",
     "verdict_notes": "Good budget wheater, especially for cocktails and casual pours.",
-    "community_score": 78
+    "community_score": 78,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Maker's Mark": {
     "aliases": [
@@ -2512,7 +2557,7 @@
     ],
     "proof": 90,
     "style": "Wheated bourbon",
-    "msrp": 30,
+    "msrp": 33.95,
     "fair_price_low": 30,
     "fair_price_high": 40,
     "secondary_low": 45,
@@ -2525,7 +2570,8 @@
     ],
     "description": "A classic wheated bourbon with a soft, sweet profile.",
     "verdict_notes": "Reliable and easy to recommend at normal shelf pricing.",
-    "community_score": 80
+    "community_score": 80,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Maker's Mark 46": {
     "aliases": [
@@ -2535,7 +2581,7 @@
     ],
     "proof": 94,
     "style": "Wheated bourbon with stave finishing",
-    "msrp": 40,
+    "msrp": 39.95,
     "fair_price_low": 40,
     "fair_price_high": 50,
     "secondary_low": 55,
@@ -2548,7 +2594,8 @@
     ],
     "description": "A stave-finished Maker's Mark expression with extra oak and spice.",
     "verdict_notes": "Usually a smart step up from standard Maker's.",
-    "community_score": 84
+    "community_score": 84,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Maker's Mark 46 Cask Strength": {
     "aliases": [
@@ -2558,7 +2605,7 @@
     ],
     "proof": "Varies, usually 108-114",
     "style": "Cask strength wheated bourbon",
-    "msrp": 65,
+    "msrp": 54.95,
     "fair_price_low": 70,
     "fair_price_high": 90,
     "secondary_low": 95,
@@ -2571,7 +2618,8 @@
     ],
     "description": "A cask strength version of Maker's 46.",
     "verdict_notes": "Great wheated option that often beats hyped bottles on price.",
-    "community_score": 90
+    "community_score": 90,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Maker’s Mark Cellar Aged 2025 Release": {
     "aliases": [
@@ -2666,7 +2714,7 @@
     ],
     "proof": "Varies by batch, usually 108-114",
     "style": "Cask strength wheated bourbon",
-    "msrp": 45,
+    "msrp": 49.95,
     "fair_price_low": 50,
     "fair_price_high": 65,
     "secondary_low": 70,
@@ -2679,7 +2727,8 @@
     ],
     "description": "A cask strength version of Maker's Mark with more body and spice.",
     "verdict_notes": "Often the smarter wheated bourbon buy when allocated bottles are marked up.",
-    "community_score": 88
+    "community_score": 88,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Michter's 10 Year Bourbon": {
     "aliases": [
@@ -2689,7 +2738,7 @@
     ],
     "proof": 94.4,
     "style": "10 year single barrel bourbon",
-    "msrp": 185,
+    "msrp": 199.95,
     "fair_price_low": 350,
     "fair_price_high": 600,
     "secondary_low": 700,
@@ -2702,7 +2751,8 @@
     ],
     "description": "A limited 10-year single barrel bourbon from Michter's.",
     "verdict_notes": "Excellent bottle, but pricing is usually collector territory.",
-    "community_score": 94
+    "community_score": 94,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Michter's US*1 Bourbon": {
     "aliases": [
@@ -2712,7 +2762,7 @@
     ],
     "proof": 91.4,
     "style": "Small batch bourbon",
-    "msrp": 50,
+    "msrp": 45.95,
     "fair_price_low": 50,
     "fair_price_high": 65,
     "secondary_low": 70,
@@ -2725,7 +2775,8 @@
     ],
     "description": "A small batch bourbon from Michter's.",
     "verdict_notes": "Polished and accessible, though not always a value play.",
-    "community_score": 82
+    "community_score": 82,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "New Riff Bottled in Bond Bourbon": {
     "aliases": [
@@ -2735,7 +2786,7 @@
     ],
     "proof": 100,
     "style": "Bottled-in-bond bourbon",
-    "msrp": 45,
+    "msrp": 39.95,
     "fair_price_low": 45,
     "fair_price_high": 60,
     "secondary_low": 65,
@@ -2748,7 +2799,8 @@
     ],
     "description": "A bottled-in-bond high-rye bourbon from New Riff.",
     "verdict_notes": "Solid modern craft bourbon with honest proof and structure.",
-    "community_score": 84
+    "community_score": 84,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "New Riff Single Barrel Bourbon": {
     "aliases": [
@@ -2757,7 +2809,7 @@
     ],
     "proof": "Varies, usually 105-115",
     "style": "Single barrel bourbon",
-    "msrp": 60,
+    "msrp": 49.95,
     "fair_price_low": 60,
     "fair_price_high": 80,
     "secondary_low": 85,
@@ -2770,7 +2822,8 @@
     ],
     "description": "A single barrel bourbon from New Riff.",
     "verdict_notes": "Can be excellent if you like high-rye spice and barrel variation.",
-    "community_score": 87
+    "community_score": 87,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Old Elk Bourbon": {
     "aliases": [
@@ -2847,7 +2900,7 @@
     ],
     "proof": 100,
     "style": "Kentucky straight bourbon",
-    "msrp": 30,
+    "msrp": 29.95,
     "fair_price_low": 30,
     "fair_price_high": 40,
     "secondary_low": 45,
@@ -2860,7 +2913,8 @@
     ],
     "description": "A 100-proof Old Forester bourbon with classic Brown-Forman fruit and spice.",
     "verdict_notes": "Excellent value bottle with cocktail backbone.",
-    "community_score": 83
+    "community_score": 83,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Old Forester 1897 Bottled in Bond": {
     "aliases": [
@@ -2870,7 +2924,7 @@
     ],
     "proof": 100,
     "style": "Bottled-in-bond bourbon",
-    "msrp": 55,
+    "msrp": 49.95,
     "fair_price_low": 55,
     "fair_price_high": 70,
     "secondary_low": 75,
@@ -2883,7 +2937,8 @@
     ],
     "description": "The bottled-in-bond release from Old Forester's Whiskey Row lineup.",
     "verdict_notes": "Good bottle, though competition at the price is strong.",
-    "community_score": 83
+    "community_score": 83,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Old Forester 1910 Old Fine Whisky": {
     "aliases": [
@@ -2893,7 +2948,7 @@
     ],
     "proof": 93,
     "style": "Double-barreled bourbon",
-    "msrp": 60,
+    "msrp": 55.95,
     "fair_price_low": 60,
     "fair_price_high": 75,
     "secondary_low": 80,
@@ -2906,7 +2961,8 @@
     ],
     "description": "A heavily finished Old Forester bourbon with dessert-like oak sweetness.",
     "verdict_notes": "Great if you want sweet toasted oak; maybe too rich for some palates.",
-    "community_score": 87
+    "community_score": 87,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Old Forester 1920 Prohibition Style": {
     "aliases": [
@@ -2916,7 +2972,7 @@
     ],
     "proof": 115,
     "style": "High-proof bourbon",
-    "msrp": 65,
+    "msrp": 59.95,
     "fair_price_low": 65,
     "fair_price_high": 85,
     "secondary_low": 90,
@@ -2929,7 +2985,8 @@
     ],
     "description": "A high-proof Old Forester release inspired by Prohibition-era proofing.",
     "verdict_notes": "A beloved shelf bottle for proof and flavor density.",
-    "community_score": 90
+    "community_score": 90,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Old Forester 86 Proof": {
     "aliases": [
@@ -2940,7 +2997,7 @@
     ],
     "proof": 86,
     "style": "Kentucky straight bourbon",
-    "msrp": 25,
+    "msrp": 25.95,
     "fair_price_low": 25,
     "fair_price_high": 35,
     "secondary_low": 40,
@@ -2953,7 +3010,8 @@
     ],
     "description": "The standard Old Forester bourbon.",
     "verdict_notes": "Good mixer and casual pour; the 100 proof version is usually the better buy.",
-    "community_score": 77
+    "community_score": 77,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Old Forester Birthday Bourbon": {
     "aliases": [
@@ -2986,7 +3044,7 @@
     ],
     "proof": 114,
     "style": "High-rye bourbon",
-    "msrp": 35,
+    "msrp": 32.95,
     "fair_price_low": 35,
     "fair_price_high": 45,
     "secondary_low": 50,
@@ -2999,7 +3057,8 @@
     ],
     "description": "A bold 114-proof high-rye Beam bourbon.",
     "verdict_notes": "One of the classic budget proof plays.",
-    "community_score": 85
+    "community_score": 85,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Old Grand-Dad Bonded": {
     "aliases": [
@@ -3033,7 +3092,7 @@
     ],
     "proof": 107,
     "style": "Wheated bourbon",
-    "msrp": 110,
+    "msrp": 169.95,
     "fair_price_low": 450,
     "fair_price_high": 750,
     "secondary_low": 800,
@@ -3046,7 +3105,8 @@
     ],
     "description": "A 10-year wheated bourbon bottled at 107 proof.",
     "verdict_notes": "A dream at retail, but the market usually treats it like a trophy.",
-    "community_score": 94
+    "community_score": 94,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Pappy Van Winkle 15 Year": {
     "aliases": [
@@ -3056,7 +3116,7 @@
     ],
     "proof": 107,
     "style": "Wheated bourbon",
-    "msrp": 170,
+    "msrp": 299.95,
     "fair_price_low": 700,
     "fair_price_high": 1200,
     "secondary_low": 1400,
@@ -3069,7 +3129,8 @@
     ],
     "description": "A legendary 15-year wheated bourbon from the Van Winkle lineup.",
     "verdict_notes": "Fantastic bourbon, but almost never rational at collector pricing.",
-    "community_score": 98
+    "community_score": 98,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Peerless Double Oak Bourbon": {
     "aliases": [
@@ -3078,7 +3139,7 @@
     ],
     "proof": 108,
     "style": "Double-oaked bourbon",
-    "msrp": 95,
+    "msrp": 99.95,
     "fair_price_low": 95,
     "fair_price_high": 125,
     "secondary_low": 130,
@@ -3091,7 +3152,8 @@
     ],
     "description": "A double-oaked bourbon from Kentucky Peerless.",
     "verdict_notes": "Rich and expressive if you love toasted oak.",
-    "community_score": 88
+    "community_score": 88,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Peerless Small Batch Bourbon": {
     "aliases": [
@@ -3100,7 +3162,7 @@
     ],
     "proof": 108,
     "style": "Small batch bourbon",
-    "msrp": 80,
+    "msrp": 79.95,
     "fair_price_low": 80,
     "fair_price_high": 105,
     "secondary_low": 110,
@@ -3113,7 +3175,8 @@
     ],
     "description": "A sweet mash bourbon from Kentucky Peerless.",
     "verdict_notes": "Quality is there, but the price asks you to care.",
-    "community_score": 85
+    "community_score": 85,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Penelope Architect": {
     "aliases": [
@@ -3122,7 +3185,7 @@
     ],
     "proof": 104,
     "style": "Stave-finished bourbon",
-    "msrp": 65,
+    "msrp": 59.95,
     "fair_price_low": 65,
     "fair_price_high": 85,
     "secondary_low": 90,
@@ -3135,7 +3198,8 @@
     ],
     "description": "A French oak stave-finished bourbon from Penelope.",
     "verdict_notes": "Worth trying if you like oak-finished sweetness.",
-    "community_score": 85
+    "community_score": 85,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Penelope Barrel Strength": {
     "aliases": [
@@ -3237,7 +3301,7 @@
     ],
     "proof": 90,
     "style": "10 year bourbon",
-    "msrp": 45,
+    "msrp": 44.95,
     "fair_price_low": 45,
     "fair_price_high": 60,
     "secondary_low": 65,
@@ -3250,7 +3314,8 @@
     ],
     "description": "A 10-year bourbon from Wild Turkey's Russell's Reserve line.",
     "verdict_notes": "Good age-stated shelf bottle with calm proof.",
-    "community_score": 84
+    "community_score": 84,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Russell's Reserve 13 Year": {
     "aliases": [
@@ -3260,7 +3325,7 @@
     ],
     "proof": 114.8,
     "style": "13 year bourbon",
-    "msrp": 150,
+    "msrp": 199.95,
     "fair_price_low": 250,
     "fair_price_high": 400,
     "secondary_low": 450,
@@ -3273,7 +3338,8 @@
     ],
     "description": "A limited 13-year Russell's Reserve bourbon.",
     "verdict_notes": "Outstanding mature Turkey profile, but the market knows it.",
-    "community_score": 94
+    "community_score": 94,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Russell’s Reserve 15 Year Bourbon (2024)": {
     "aliases": [
@@ -3376,7 +3442,7 @@
     ],
     "proof": 110,
     "style": "Single barrel bourbon",
-    "msrp": 70,
+    "msrp": 64.95,
     "fair_price_low": 75,
     "fair_price_high": 95,
     "secondary_low": 100,
@@ -3389,7 +3455,8 @@
     ],
     "description": "A robust Wild Turkey single barrel bourbon with proof and depth.",
     "verdict_notes": "Usually a great drinker's bottle, especially store picks.",
-    "community_score": 90
+    "community_score": 90,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Rye Fidelity Bottled in Bond": {
     "aliases": [
@@ -3520,7 +3587,7 @@
     ],
     "proof": "Varies by batch, usually 125-135",
     "style": "Barrel proof bourbon",
-    "msrp": 70,
+    "msrp": 64.95,
     "fair_price_low": 120,
     "fair_price_high": 180,
     "secondary_low": 200,
@@ -3533,7 +3600,8 @@
     ],
     "description": "A bold barrel-proof Buffalo Trace bourbon with heavy flavor and serious heat.",
     "verdict_notes": "A monster pour when priced fairly. Secondary numbers can get silly fast.",
-    "community_score": 94
+    "community_score": 94,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Weller 12 Year": {
     "aliases": [
@@ -3543,7 +3611,7 @@
     ],
     "proof": 90,
     "style": "Wheated bourbon",
-    "msrp": 50,
+    "msrp": 49.95,
     "fair_price_low": 150,
     "fair_price_high": 230,
     "secondary_low": 250,
@@ -3556,7 +3624,8 @@
     ],
     "description": "A 12-year wheated bourbon from Buffalo Trace.",
     "verdict_notes": "Lovely pour, but proof and hype often make the shelf price hard to justify.",
-    "community_score": 88
+    "community_score": 88,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Weller Antique 107": {
     "aliases": [
@@ -3569,7 +3638,7 @@
     ],
     "proof": 107,
     "style": "Wheated bourbon",
-    "msrp": 55,
+    "msrp": 59.95,
     "fair_price_low": 75,
     "fair_price_high": 110,
     "secondary_low": 120,
@@ -3582,7 +3651,8 @@
     ],
     "description": "A high-proof wheated bourbon from Buffalo Trace with a big sweet-spice profile.",
     "verdict_notes": "Excellent pour near MSRP. Past fair drinker pricing, the hype starts doing a lot of the work.",
-    "community_score": 91
+    "community_score": 91,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Weller Full Proof": {
     "aliases": [
@@ -3600,7 +3670,7 @@
     ],
     "proof": 114,
     "style": "Wheated bourbon",
-    "msrp": 60,
+    "msrp": 64.95,
     "fair_price_low": 140,
     "fair_price_high": 220,
     "secondary_low": 250,
@@ -3613,7 +3683,8 @@
     ],
     "description": "A non-chill-filtered wheated bourbon bottled at entry proof.",
     "verdict_notes": "Excellent if you land it fairly; quickly becomes collector-priced.",
-    "community_score": 92
+    "community_score": 92,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Weller Single Barrel": {
     "aliases": [
@@ -3624,7 +3695,7 @@
     ],
     "proof": 97,
     "style": "Wheated bourbon",
-    "msrp": 50,
+    "msrp": 59.95,
     "fair_price_low": 250,
     "fair_price_high": 400,
     "secondary_low": 450,
@@ -3637,7 +3708,8 @@
     ],
     "description": "A single barrel wheated bourbon from Buffalo Trace bottled at 97 proof.",
     "verdict_notes": "A rare Weller variant where allocation scarcity usually drives the conversation more than drinker value.",
-    "community_score": 89
+    "community_score": 89,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Wild Turkey 101": {
     "aliases": [
@@ -3648,7 +3720,7 @@
     ],
     "proof": 101,
     "style": "High-rye bourbon",
-    "msrp": 28,
+    "msrp": 27.95,
     "fair_price_low": 28,
     "fair_price_high": 38,
     "secondary_low": 40,
@@ -3661,7 +3733,8 @@
     ],
     "description": "A classic 101-proof bourbon with punch and value.",
     "verdict_notes": "A forever recommendation for a house bottle.",
-    "community_score": 85
+    "community_score": 85,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Wild Turkey Master’s Keep Beacon": {
     "aliases": [
@@ -3762,7 +3835,7 @@
     ],
     "proof": 116.8,
     "style": "Barrel proof bourbon",
-    "msrp": 60,
+    "msrp": 54.95,
     "fair_price_low": 65,
     "fair_price_high": 80,
     "secondary_low": 85,
@@ -3775,7 +3848,8 @@
     ],
     "description": "A non-chill-filtered barrel proof bourbon that is widely loved for value.",
     "verdict_notes": "One of the easiest recommendations in bourbon if you like proof.",
-    "community_score": 91
+    "community_score": 91,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "William Larue Weller": {
     "aliases": [
@@ -3785,7 +3859,7 @@
     ],
     "proof": "Varies, usually 120-135",
     "style": "Barrel proof wheated bourbon",
-    "msrp": 125,
+    "msrp": 154.95,
     "fair_price_low": 900,
     "fair_price_high": 1600,
     "secondary_low": 1800,
@@ -3798,7 +3872,8 @@
     ],
     "description": "The barrel-proof wheated bourbon in Buffalo Trace Antique Collection.",
     "verdict_notes": "World-class bottle; judge the price with your heart safely locked away.",
-    "community_score": 99
+    "community_score": 99,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "William Larue Weller 2025": {
     "aliases": [
@@ -3879,7 +3954,7 @@
     ],
     "proof": 90.4,
     "style": "Kentucky straight bourbon",
-    "msrp": 38,
+    "msrp": 39.95,
     "fair_price_low": 38,
     "fair_price_high": 48,
     "secondary_low": 50,
@@ -3892,7 +3967,8 @@
     ],
     "description": "A polished Kentucky bourbon from Brown-Forman.",
     "verdict_notes": "Reliable and approachable, especially for mixed company.",
-    "community_score": 80
+    "community_score": 80,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Woodford Reserve Double Oaked": {
     "aliases": [
@@ -3903,7 +3979,7 @@
     ],
     "proof": 90.4,
     "style": "Double-barreled bourbon",
-    "msrp": 60,
+    "msrp": 64.95,
     "fair_price_low": 60,
     "fair_price_high": 75,
     "secondary_low": 80,
@@ -3916,7 +3992,8 @@
     ],
     "description": "A twice-barreled Woodford Reserve with a sweet toasted profile.",
     "verdict_notes": "Great dessert pour if the price stays grounded.",
-    "community_score": 87
+    "community_score": 87,
+    "msrp_source": "NC state price list, Aug 2026"
   },
   "Yellowstone Recollection Bourbon": {
     "aliases": [
@@ -4163,20 +4240,41 @@
       "1792 Single Barrel",
       "1792 2016",
       "1792 Single"
-    ]
+    ],
+    "proof": 98.6,
+    "style": "Single barrel bourbon",
+    "distillery": "Barton 1792",
+    "msrp": 41.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A single barrel version of 1792.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/175257"
   },
   "1792 Sweet Wheat": {
     "name": "1792 Sweet Wheat",
     "aliases": [
       "1792 SW"
-    ]
+    ],
+    "proof": 91.2,
+    "style": "Wheated bourbon",
+    "distillery": "Barton 1792",
+    "msrp": 41.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The wheated release in the 1792 line.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178374"
   },
   "1792 12 Year": {
     "name": "1792 12 Year",
     "aliases": [
       "1792 12",
       "1792 12 Year"
-    ]
+    ],
+    "proof": 96.6,
+    "style": "12 year bourbon",
+    "distillery": "Barton 1792",
+    "msrp": 52.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The 12-year age-stated release in the 1792 line.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/176376"
   },
   "1792 Port Finish": {
     "name": "1792 Port Finish",
@@ -4189,13 +4287,25 @@
     "aliases": [
       "AA",
       "Ancient Age"
-    ]
+    ],
+    "proof": 80,
+    "style": "Kentucky straight bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 12.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A budget bourbon from Buffalo Trace.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/152711"
   },
   "Ancient Ancient Age 10 Star": {
     "name": "Ancient Ancient Age 10 Star",
     "aliases": [
       "AAA 10 Star"
-    ]
+    ],
+    "proof": 90,
+    "style": "Kentucky straight bourbon",
+    "distillery": "Buffalo Trace",
+    "description": "A budget bourbon that can be hard to find.",
+    "source_url": "https://thebourbonculture.com/whiskey-reviews/ancient-ancient-age-10-star-kentucky-straight-bourbon-whiskey-review/"
   },
   "Ancient Ancient Age 10 Year": {
     "name": "Ancient Ancient Age 10 Year",
@@ -4219,19 +4329,40 @@
     "name": "Baker's 13 Year Single Barrel",
     "aliases": [
       "Bakers 13"
-    ]
+    ],
+    "proof": 107,
+    "style": "13 year single barrel bourbon",
+    "distillery": "Jim Beam",
+    "msrp": 149.99,
+    "msrp_source": "Suggested retail, 2025",
+    "description": "An older, limited version of Baker's.",
+    "source_url": "https://thedailypour.com/?p=154429"
   },
   "Bardstown Bourbon Company Origin Series Bottled in Bond": {
     "name": "Bardstown Bourbon Company Origin Series Bottled in Bond",
     "aliases": [
       "BBC BiB"
-    ]
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond bourbon",
+    "distillery": "Bardstown Bourbon Company",
+    "msrp": 49.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 6-year bottled-in-bond bourbon.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/182150"
   },
   "Bardstown Bourbon Company Discovery Series": {
     "name": "Bardstown Bourbon Company Discovery Series",
     "aliases": [
       "BBC Discovery"
-    ]
+    ],
+    "proof": "Varies by release",
+    "style": "Blended bourbon",
+    "distillery": "Bardstown Bourbon Company",
+    "msrp": 139.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A yearly blend that changes with each release. Price is for the 2026 release.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/185134"
   },
   "Bardstown Bourbon Company Château de Laubade": {
     "name": "Bardstown Bourbon Company Château de Laubade",
@@ -4255,67 +4386,142 @@
     "name": "Basil Hayden 10 Year Bourbon",
     "aliases": [
       "BH 10"
-    ]
+    ],
+    "proof": 80,
+    "style": "10 year bourbon",
+    "distillery": "Jim Beam",
+    "msrp": 84.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The 10-year version of Basil Hayden.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/186911"
   },
   "Basil Hayden Toast": {
     "name": "Basil Hayden Toast",
     "aliases": [
       "BH Toast"
-    ]
+    ],
+    "proof": 80,
+    "style": "Toasted barrel bourbon",
+    "distillery": "Jim Beam",
+    "msrp": 49.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "Basil Hayden finished in toasted barrels.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/171508"
   },
   "Benchmark Old No. 8 Bourbon": {
     "name": "Benchmark Old No. 8 Bourbon",
     "aliases": [
       "Benchmark 8"
-    ]
+    ],
+    "proof": 80,
+    "style": "Kentucky straight bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 10.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The entry-level Benchmark.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/168982"
   },
   "Benchmark Small Batch Bourbon": {
     "name": "Benchmark Small Batch Bourbon",
     "aliases": [
       "Benchmark SB"
-    ]
+    ],
+    "proof": 90,
+    "style": "Small batch bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 22.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The small batch Benchmark.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178266"
   },
   "Benchmark Bonded Bourbon": {
     "name": "Benchmark Bonded Bourbon",
     "aliases": [
       "Benchmark BiB"
-    ]
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 24.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The bottled-in-bond Benchmark.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178262"
   },
   "Benchmark Top Floor Bourbon": {
     "name": "Benchmark Top Floor Bourbon",
     "aliases": [
       "Benchmark Top Floor"
-    ]
+    ],
+    "proof": 86,
+    "style": "Kentucky straight bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 19.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "Benchmark drawn from barrels aged on upper warehouse floors.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178268"
   },
   "Ben Holladay Bottled in Bond Bourbon": {
     "name": "Ben Holladay Bottled in Bond Bourbon",
     "aliases": [
       "Holladay BiB"
-    ]
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond bourbon",
+    "distillery": "Holladay",
+    "msrp": 60,
+    "msrp_source": "Review list price, 2023",
+    "description": "A 6-year Missouri bourbon.",
+    "source_url": "https://www.drinkhacker.com/2023/02/24/review-ben-holladay-missouri-bourbon-bottled-in-bond/"
   },
   "Ben Holladay Soft Red Wheat Bourbon": {
     "name": "Ben Holladay Soft Red Wheat Bourbon",
     "aliases": [
       "Soft Red Wheat"
-    ]
+    ],
+    "proof": 100,
+    "style": "Wheated bottled-in-bond bourbon",
+    "distillery": "Holladay",
+    "msrp": 59.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The 6-year wheated Missouri bourbon from Holladay.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/182750"
   },
   "Bib & Tucker Small Batch Bourbon": {
     "name": "Bib & Tucker Small Batch Bourbon",
     "aliases": [
       "Bib Tucker"
-    ]
+    ],
+    "proof": 95,
+    "style": "Small batch bourbon",
+    "msrp": 49.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 6-year small batch bourbon.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/186095"
   },
   "Blade and Bow Bourbon": {
     "name": "Blade and Bow Bourbon",
     "aliases": [
       "Blade & Bow"
-    ]
+    ],
+    "proof": 91,
+    "style": "Kentucky straight bourbon",
+    "msrp": 49.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A solera-style bourbon from the Stitzel-Weller brand family.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/155362"
   },
   "Blanton's Gold Edition": {
     "name": "Blanton's Gold Edition",
     "aliases": [
       "Blantons Gold"
-    ]
+    ],
+    "proof": 103,
+    "style": "Single barrel bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 149.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A higher-proof Blanton's.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/170889"
   },
   "Blanton's Special Reserve": {
     "name": "Blanton's Special Reserve",
@@ -4327,19 +4533,38 @@
     "name": "Blood Oath Pact No. 1",
     "aliases": [
       "Blood Oath 1"
-    ]
+    ],
+    "proof": 98.6,
+    "style": "Blended bourbon",
+    "distillery": "Lux Row",
+    "msrp": 89.99,
+    "msrp_source": "Suggested retail at launch",
+    "description": "The first Blood Oath release.",
+    "source_url": "https://luxco.com/introducing-blood-oath-pact-no-1"
   },
   "Bomberger's Declaration Bourbon": {
     "name": "Bomberger's Declaration Bourbon",
     "aliases": [
       "Bombergers"
-    ]
+    ],
+    "proof": 108,
+    "style": "Small batch bourbon",
+    "distillery": "Michter's",
+    "description": "A yearly limited release from Michter's.",
+    "source_url": "https://woodencork.com/products/bomberger-s-declaration-2026-release"
   },
   "Bowman Brothers Small Batch Bourbon": {
     "name": "Bowman Brothers Small Batch Bourbon",
     "aliases": [
       "Bowman Bros"
-    ]
+    ],
+    "proof": 90,
+    "style": "Small batch bourbon",
+    "distillery": "A. Smith Bowman",
+    "msrp": 29.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A Virginia bourbon.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178725"
   },
   "Casey Jones Wheated Bourbon": {
     "name": "Casey Jones Wheated Bourbon",
@@ -4376,19 +4601,34 @@
     "name": "Buckner's 10 Year Single Barrel Bourbon",
     "aliases": [
       "Buckners 10"
-    ]
+    ],
+    "proof": "Varies by barrel",
+    "style": "10 year single barrel bourbon",
+    "distillery": "Augusta Distillery",
+    "description": "A cask strength single barrel.",
+    "source_url": "https://woodencork.com/collections/augusta-distillery"
   },
   "Buckner's 13 Year Single Barrel Bourbon": {
     "name": "Buckner's 13 Year Single Barrel Bourbon",
     "aliases": [
       "Buckners 13"
-    ]
+    ],
+    "proof": "Varies by barrel",
+    "style": "13 year single barrel bourbon",
+    "distillery": "Augusta Distillery",
+    "description": "A cask strength single barrel.",
+    "source_url": "https://woodencork.com/collections/augusta-distillery"
   },
   "Buckner's 15 Year Single Barrel Bourbon": {
     "name": "Buckner's 15 Year Single Barrel Bourbon",
     "aliases": [
       "Buckners 15"
-    ]
+    ],
+    "proof": "Varies by barrel",
+    "style": "15 year single barrel bourbon",
+    "distillery": "Augusta Distillery",
+    "description": "A cask strength single barrel.",
+    "source_url": "https://woodencork.com/collections/augusta-distillery"
   },
   "Buckner's 17 Year Single Barrel Bourbon": {
     "name": "Buckner's 17 Year Single Barrel Bourbon",
@@ -4412,67 +4652,127 @@
     "name": "Brothers Bond Original Cask Strength Bourbon",
     "aliases": [
       "Brothers Bond Cask Strength"
-    ]
+    ],
+    "proof": "Varies by batch, about 114-116",
+    "style": "Cask strength bourbon",
+    "msrp": 85,
+    "msrp_source": "NC state price list",
+    "description": "The cask strength Brother's Bond.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/141033"
   },
   "Brother's Bond Bourbon": {
     "name": "Brother's Bond Bourbon",
     "aliases": [
       "Brothers Bond"
-    ]
+    ],
+    "proof": 80,
+    "style": "Straight bourbon",
+    "msrp": 40,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A blend of straight bourbons.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/182817"
   },
   "Bulleit Bourbon": {
     "name": "Bulleit Bourbon",
     "aliases": [
       "Bulleit"
-    ]
+    ],
+    "proof": 90,
+    "style": "High-rye bourbon",
+    "distillery": "Bulleit",
+    "msrp": 33.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The standard Bulleit.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/179364"
   },
   "Bulleit 10 Year Bourbon": {
     "name": "Bulleit 10 Year Bourbon",
     "aliases": [
       "Bulleit 10"
-    ]
+    ],
+    "proof": 91.2,
+    "style": "10 year high-rye bourbon",
+    "distillery": "Bulleit",
+    "msrp": 46.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The 10-year Bulleit.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/182078"
   },
   "Calumet Farm Bourbon": {
     "name": "Calumet Farm Bourbon",
     "aliases": [
       "Calumet"
-    ]
+    ],
+    "proof": 86,
+    "style": "Small batch bourbon",
+    "msrp": 59.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The standard Calumet Farm.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/185730"
   },
   "Calumet Farm 8 Year Bourbon": {
     "name": "Calumet Farm 8 Year Bourbon",
     "aliases": [
       "Calumet 8"
-    ]
+    ],
+    "proof": 90,
+    "style": "8 year bourbon",
+    "msrp": 49.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "An 8-year Calumet Farm.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/185731"
   },
   "Calumet Farm 10 Year Bourbon": {
     "name": "Calumet Farm 10 Year Bourbon",
     "aliases": [
       "Calumet 10"
-    ]
+    ],
+    "proof": 92,
+    "style": "10 year single rack bourbon",
+    "description": "The 10-year Single Rack Black.",
+    "source_url": "https://distiller.com/spirits/calumet-farm-10-year-single-rack-black-bourbon"
   },
   "Calumet Farm 12 Year Bourbon": {
     "name": "Calumet Farm 12 Year Bourbon",
     "aliases": [
       "Calumet 12"
-    ]
+    ],
+    "proof": 102,
+    "style": "12 year single rack bourbon",
+    "msrp": 119.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The 12-year Single Rack.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/185726"
   },
   "Calumet Farm 14 Year Bourbon": {
     "name": "Calumet Farm 14 Year Bourbon",
     "aliases": [
       "Calumet 14"
-    ]
+    ],
+    "proof": 96.2,
+    "style": "14 year single rack bourbon",
+    "description": "The 14-year Single Rack Black.",
+    "source_url": "https://flaviar.com/calumet-farm/calumet-farm-14-year-old-single-rack-black"
   },
   "Calumet Farm 15 Year Bourbon": {
     "name": "Calumet Farm 15 Year Bourbon",
     "aliases": [
       "Calumet 15"
-    ]
+    ],
+    "proof": 105,
+    "style": "15 year single rack bourbon",
+    "description": "The 15-year Single Rack Black.",
+    "source_url": "https://www.totalwine.com/theme/calumet-bourbon"
   },
   "Calumet Farm 16 Year Bourbon": {
     "name": "Calumet Farm 16 Year Bourbon",
     "aliases": [
       "Calumet 16"
-    ]
+    ],
+    "proof": 106,
+    "style": "16 year single rack bourbon",
+    "description": "The 16-year Single Rack Black.",
+    "source_url": "https://www.taphunter.com/beverage/company/calumet-farm/5414058428071936"
   },
   "Casey Jones Distillery Wheated Bourbon": {
     "name": "Casey Jones Distillery Wheated Bourbon",
@@ -5985,7 +6285,14 @@
     "name": "Woodford Reserve Batch Proof Bourbon",
     "aliases": [
       "Woodford Reserve Batch Proof"
-    ]
+    ],
+    "proof": "Varies by release",
+    "style": "Batch proof bourbon",
+    "distillery": "Woodford Reserve",
+    "msrp": 124.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A yearly high-proof Woodford.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/183105"
   },
   "Woodford Reserve Heritage Bourbon": {
     "name": "Woodford Reserve Heritage Bourbon",
@@ -6970,7 +7277,14 @@
       "Old Forester Single Barrel",
       "Old Forester 2016",
       "Old Single"
-    ]
+    ],
+    "proof": 100,
+    "style": "Single barrel bourbon",
+    "distillery": "Brown-Forman",
+    "msrp": 69.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 100-proof single barrel Old Forester.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/175070"
   },
   "Old Forester Barrel Proof Bourbon": {
     "name": "Old Forester Barrel Proof Bourbon",
@@ -7267,7 +7581,14 @@
     "name": "Elijah Craig Toasted Barrel Bourbon",
     "aliases": [
       "Elijah Craig Toasted Barrel"
-    ]
+    ],
+    "proof": 94,
+    "style": "Toasted barrel bourbon",
+    "distillery": "Heaven Hill",
+    "msrp": 44.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "Elijah Craig finished in a toasted barrel.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/177613"
   },
   "Elijah Craig Double Oaked Bourbon": {
     "name": "Elijah Craig Double Oaked Bourbon",
@@ -10156,7 +10477,12 @@
       "Dettling Barrel Proof",
       "Dettling BP",
       "Dettling CS Bourbon"
-    ]
+    ],
+    "proof": "Varies by barrel, usually around 110",
+    "style": "Cask strength bourbon",
+    "distillery": "Dettling",
+    "description": "A cask strength single barrel from Alabama.",
+    "source_url": "https://distiller.com/spirits/dettling-cask-strength-single-barrel-straight-bourbon"
   },
   "Dettling Bottled in Bond Bourbon": {
     "name": "Dettling Bottled in Bond Bourbon",
@@ -10165,7 +10491,12 @@
       "Dettling Bottled in Bond",
       "Dettling Bonded Bourbon",
       "Dettling BIB Bourbon"
-    ]
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond bourbon",
+    "distillery": "Dettling",
+    "description": "An Alabama bottled-in-bond bourbon.",
+    "source_url": "https://seelbachs.com/products/dettling-1867-bottle-in-bond-straight-bourbon-whiskey"
   },
   "Dettling Reserve Bourbon": {
     "name": "Dettling Reserve Bourbon",
@@ -10291,7 +10622,12 @@
       "Fortaleza Blanco",
       "Fort Blanco",
       "Fortaleza"
-    ]
+    ],
+    "proof": 80,
+    "style": "Blanco tequila",
+    "distillery": "Fortaleza",
+    "description": "A tahona-crushed blanco tequila.",
+    "source_url": "https://flaviar.com/products/fortaleza-tequila-blanco-750"
   },
   "Fortaleza Still Strength Blanco Tequila": {
     "name": "Fortaleza Still Strength Blanco Tequila",
@@ -10306,7 +10642,12 @@
     "aliases": [
       "Fortaleza Repo",
       "Fort Repo"
-    ]
+    ],
+    "proof": 80,
+    "style": "Reposado tequila",
+    "distillery": "Fortaleza",
+    "description": "A tahona-crushed reposado tequila.",
+    "source_url": "https://www.totalwine.com/spirits/tequila/reposado/fortaleza-reposado-tequila/p/109702750"
   },
   "Fortaleza Añejo Tequila": {
     "name": "Fortaleza Añejo Tequila",
@@ -10378,52 +10719,108 @@
     "aliases": [
       "THH",
       "Thomas Handy"
-    ]
+    ],
+    "proof": "Varies by year, 130 in 2026",
+    "style": "Barrel proof rye",
+    "distillery": "Buffalo Trace",
+    "msrp": 154.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "The barrel-proof rye in the Antique Collection.",
+    "source_url": "https://thebourbonculture.com/whiskey-news/buffalo-trace-antique-collection-2026/"
   },
   "Michter's 10 Year Rye": {
     "name": "Michter's 10 Year Rye",
     "aliases": [
       "M10R",
       "M10 Rye"
-    ]
+    ],
+    "proof": 92.8,
+    "style": "10 year single barrel rye",
+    "distillery": "Michter's",
+    "msrp": 209.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A limited yearly single barrel rye.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/185747"
   },
   "Wild Turkey Rare Breed Rye": {
     "name": "Wild Turkey Rare Breed Rye",
     "aliases": [
       "Rare Breed Rye",
       "RBR"
-    ]
+    ],
+    "proof": 112.2,
+    "style": "Barrel proof rye",
+    "distillery": "Wild Turkey",
+    "msrp": 59.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The rye version of Rare Breed.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/162149"
   },
   "Sagamore Spirit Double Oak Rye": {
     "name": "Sagamore Spirit Double Oak Rye",
     "aliases": [
       "Sagamore DO Rye"
-    ]
+    ],
+    "proof": 96.6,
+    "style": "Double oaked rye",
+    "distillery": "Sagamore Spirit",
+    "msrp": 59,
+    "msrp_source": "Review list price, 2026",
+    "description": "A rye finished in toasted wave-stave barrels.",
+    "source_url": "https://breakingbourbon.com/review/sagamore-rye-double-oak-batch-9a"
   },
   "Found North Hell Diver Rye": {
     "name": "Found North Hell Diver Rye",
     "aliases": [
       "Hell Diver Rye"
-    ]
+    ],
+    "proof": "Varies by release: 119 (2024), 112.4 (2025)",
+    "style": "Cask strength Canadian whisky, mostly corn",
+    "distillery": "Found North",
+    "msrp": 169.99,
+    "msrp_source": "Suggested retail, 2025",
+    "description": "A limited blend. Despite the name in this list, it is mostly corn whisky.",
+    "source_url": "https://onemoredram.com/2025/06/24/found-north-launches-hell-diver-2025/"
   },
   "Jack Daniel's Single Barrel Barrel Proof Rye": {
     "name": "Jack Daniel's Single Barrel Barrel Proof Rye",
     "aliases": [
       "JDSBBPR",
       "JD BP Rye"
-    ]
+    ],
+    "proof": "Varies by barrel",
+    "style": "Barrel proof rye",
+    "distillery": "Jack Daniel's",
+    "msrp": 69.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A barrel-proof single barrel rye.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/175938"
   },
   "Appleton Estate 21 Year Rum": {
     "name": "Appleton Estate 21 Year Rum",
     "aliases": [
       "Appleton 21"
-    ]
+    ],
+    "proof": 86,
+    "style": "21 year Jamaican rum",
+    "distillery": "Appleton Estate",
+    "msrp": 150,
+    "msrp_source": "Review list price",
+    "description": "A 21-year Jamaican rum.",
+    "source_url": "https://vinepair.com/review/appleton-estate-21-year-old-nassau-valley-casks"
   },
   "Foursquare Exceptional Cask Selection": {
     "name": "Foursquare Exceptional Cask Selection",
     "aliases": [
       "Foursquare ECS"
-    ]
+    ],
+    "proof": "Varies by release",
+    "style": "Barbados rum",
+    "distillery": "Foursquare",
+    "msrp": 119.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A changing series of limited rums.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/175721"
   },
   "Hampden Estate Great House Rum": {
     "name": "Hampden Estate Great House Rum",
@@ -10447,7 +10844,14 @@
     "name": "G4 Blanco Tequila",
     "aliases": [
       "G4 Blanco"
-    ]
+    ],
+    "proof": 80,
+    "style": "Blanco tequila",
+    "distillery": "G4",
+    "msrp": 49.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A blanco tequila.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178450"
   },
   "Buffalo Trace Single Barrel 2016": {
     "name": "Buffalo Trace Single Barrel 2016",
@@ -12724,7 +13128,13 @@
       "Seelbach's 15yr Batch 004",
       "Seelbach's 15 Year Last Call",
       "Last Call 004"
-    ]
+    ],
+    "proof": 117.5,
+    "style": "15 year bourbon",
+    "msrp": 299.99,
+    "msrp_source": "Seelbach's price",
+    "description": "A Kentucky bourbon bottled for Seelbach's.",
+    "source_url": "https://seelbachs.com/blogs/news/day-12-grand-finale-seelbachs-15-year-last-call-batch-004"
   },
   "Buffalo Trace Single Oak Rye Bourbon 2026 Release": {
     "name": "Buffalo Trace Single Oak Rye Bourbon 2026 Release",
@@ -12756,7 +13166,14 @@
       "EHT BP 14",
       "Batch 14a",
       "Batch 14b"
-    ]
+    ],
+    "proof": 127.4,
+    "style": "Barrel proof bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 84.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 2025 batch of E.H. Taylor Barrel Proof.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/170895"
   },
   "E.H. Taylor Four Grain Bourbon 2017 Release": {
     "name": "E.H. Taylor Four Grain Bourbon 2017 Release",
@@ -12850,7 +13267,14 @@
       "Hardin's Creek 211 Month",
       "HC Batch 2",
       "JW Batch 2"
-    ]
+    ],
+    "proof": 109,
+    "style": "17 year bourbon",
+    "distillery": "Jim Beam",
+    "msrp": 169.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A blend of older bourbons.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/155818"
   },
   "Wild Turkey Austin Nichols Archives Gold Foil Edition 2026 Release": {
     "name": "Wild Turkey Austin Nichols Archives Gold Foil Edition 2026 Release",
@@ -12883,7 +13307,14 @@
       "ETL",
       "Elmer T. Lee Sour Mash",
       "Elmer T Lee Single Barrel"
-    ]
+    ],
+    "proof": 90,
+    "style": "Single barrel bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 89.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A single barrel bourbon from the higher-rye mash bill used for Blanton's.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/170897"
   },
   "Weller Special Reserve": {
     "name": "Weller Special Reserve",
@@ -12895,7 +13326,14 @@
       "Weller Green Label",
       "W.L. Weller Special Reserve",
       "Old Weller Special Reserve"
-    ]
+    ],
+    "proof": 90,
+    "style": "Wheated bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 33.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The entry-level Weller.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178275"
   },
   "Rock Hill Farms Single Barrel": {
     "name": "Rock Hill Farms Single Barrel",
@@ -12903,7 +13341,14 @@
       "Rock Hill Farms",
       "Rock Hill",
       "RHF"
-    ]
+    ],
+    "proof": 100,
+    "style": "Single barrel bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 89.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A single barrel bourbon from the higher-rye mash bill used for Blanton's.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178056"
   },
   "Hancock's President's Reserve": {
     "name": "Hancock's President's Reserve",
@@ -12912,7 +13357,12 @@
       "Hancock's",
       "Hancock's Reserve",
       "HPR"
-    ]
+    ],
+    "proof": 88.9,
+    "style": "Single barrel bourbon",
+    "distillery": "Buffalo Trace",
+    "description": "A single barrel bourbon from the higher-rye mash bill used for Blanton's.",
+    "source_url": "https://breakingbourbon.com/review/hancocks-presidents-reserve-single-barrel-bourbon"
   },
   "Old Fitzgerald Bottled-in-Bond": {
     "name": "Old Fitzgerald Bottled-in-Bond",
@@ -12924,7 +13374,14 @@
       "Old Fitz",
       "OFBIB",
       "Old Fitzgerald Decanter"
-    ]
+    ],
+    "proof": 100,
+    "style": "Wheated bottled-in-bond bourbon",
+    "distillery": "Heaven Hill",
+    "msrp": 149.99,
+    "msrp_source": "Suggested retail, Spring 2026",
+    "description": "The decanter series. Age changes with each release; Spring 2026 is 10 years.",
+    "source_url": "https://bevnet.com/pr/2026/06/24/heaven-hill-distillery-announces-spring-2026-edition-of-the-old-fitzgerald-bottledinbond-decanter-series"
   },
   "Van Winkle Special Reserve 12 Year": {
     "name": "Van Winkle Special Reserve 12 Year",
@@ -12936,7 +13393,14 @@
       "Van Winkle 12",
       "Old Rip Van Winkle 12",
       "Pappy 12"
-    ]
+    ],
+    "proof": 90.4,
+    "style": "12 year wheated bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 199.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "Also known as Lot B.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178081"
   },
   "Pappy Van Winkle 20 Year": {
     "name": "Pappy Van Winkle 20 Year",
@@ -12945,7 +13409,14 @@
       "Pappy Van Winkle 20",
       "PVW20",
       "Van Winkle 20"
-    ]
+    ],
+    "proof": 90.4,
+    "style": "20 year wheated bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 399.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The 20-year Family Reserve.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178055"
   },
   "Pappy Van Winkle 23 Year": {
     "name": "Pappy Van Winkle 23 Year",
@@ -12954,7 +13425,14 @@
       "Pappy Van Winkle 23",
       "PVW23",
       "Van Winkle 23"
-    ]
+    ],
+    "proof": 95.6,
+    "style": "23 year wheated bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 499.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The 23-year Family Reserve.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/166918"
   },
   "Very Old Barton Bottled-in-Bond": {
     "name": "Very Old Barton Bottled-in-Bond",
@@ -12964,7 +13442,12 @@
       "VOB",
       "VOB BIB",
       "Very Old Barton 100"
-    ]
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond bourbon",
+    "distillery": "Barton 1792",
+    "description": "A budget classic. The bottled-in-bond label appears to be discontinued.",
+    "source_url": "https://thebourbonculture.com/whiskey-reviews/very-old-barton-100-proof-bourbon-review/"
   },
   "Little Book": {
     "name": "Little Book",
@@ -12972,7 +13455,14 @@
       "Little Book Chapter",
       "Freddie Noe Little Book",
       "Little Book Whiskey"
-    ]
+    ],
+    "proof": "Varies by chapter",
+    "style": "Blended whiskey",
+    "distillery": "Jim Beam",
+    "msrp": 159.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A yearly blend that changes with each chapter. Price is for Chapter 10.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/175254"
   },
   "Jack Daniel's Coy Hill High Proof": {
     "name": "Jack Daniel's Coy Hill High Proof",
@@ -12981,7 +13471,14 @@
       "Coy Hill High Proof",
       "JD Coy Hill",
       "Jack Daniels Coy Hill"
-    ]
+    ],
+    "proof": "Varies by barrel, 137.4-148.3",
+    "style": "High proof Tennessee whiskey",
+    "distillery": "Jack Daniel's",
+    "msrp": 70,
+    "msrp_source": "Suggested retail, 2021",
+    "description": "The 2021 single barrel special release.",
+    "source_url": "https://pressroom.jackdaniels.com/jack-daniel-distillery-announces-2021-single-barrel-special-release-coy-hill-high-proof/"
   },
   "Widow Jane 10 Year": {
     "name": "Widow Jane 10 Year",
@@ -12989,7 +13486,14 @@
       "Widow Jane",
       "Widow Jane 10",
       "WJ10"
-    ]
+    ],
+    "proof": 91,
+    "style": "10 year bourbon",
+    "distillery": "Widow Jane",
+    "msrp": 69.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 10-year bourbon.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/177642"
   },
   "Redwood Empire Pipe Dream Bourbon": {
     "name": "Redwood Empire Pipe Dream Bourbon",
@@ -12997,7 +13501,14 @@
       "Redwood Empire",
       "Pipe Dream",
       "Redwood Empire Pipe Dream"
-    ]
+    ],
+    "proof": 90,
+    "style": "Bourbon",
+    "distillery": "Redwood Empire",
+    "msrp": 34.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A California blend of bourbons.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/182226"
   },
   "Michter's 20 Year Bourbon": {
     "name": "Michter's 20 Year Bourbon",
@@ -13005,7 +13516,14 @@
       "Michter's 20",
       "M20",
       "Michter's 20 Year"
-    ]
+    ],
+    "proof": "Varies by release, 114.2 in 2025",
+    "style": "20 year bourbon",
+    "distillery": "Michter's",
+    "msrp": 1199.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A very limited release.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/185752"
   },
   "Michter's 25 Year Bourbon": {
     "name": "Michter's 25 Year Bourbon",
@@ -13013,6 +13531,314 @@
       "Michter's 25",
       "M25",
       "Michter's 25 Year"
-    ]
+    ],
+    "proof": 116.2,
+    "style": "25 year bourbon",
+    "distillery": "Michter's",
+    "msrp": 1499.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A very limited release.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/185749"
+  },
+  "Eagle Rare 12 Year": {
+    "name": "Eagle Rare 12 Year",
+    "aliases": [
+      "eagle rare 12 year"
+    ],
+    "proof": 95,
+    "style": "12 year bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 49.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 12-year Eagle Rare.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/183103"
+  },
+  "Wild Turkey 101 8 Year": {
+    "name": "Wild Turkey 101 8 Year",
+    "aliases": [
+      "wild turkey 101 8 year"
+    ],
+    "proof": 101,
+    "style": "8 year bourbon",
+    "distillery": "Wild Turkey",
+    "msrp": 44.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "An age-stated Wild Turkey 101.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/186075"
+  },
+  "Weller C.Y.P.B.": {
+    "name": "Weller C.Y.P.B.",
+    "aliases": [
+      "weller c.y.p.b.",
+      "cypb",
+      "weller cypb"
+    ],
+    "proof": 95,
+    "style": "Wheated bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 64.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The \"Craft Your Perfect Bourbon\" Weller.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/162071"
+  },
+  "Heaven Hill 7 Year Bottled-in-Bond": {
+    "name": "Heaven Hill 7 Year Bottled-in-Bond",
+    "aliases": [
+      "heaven hill 7 year bottled-in-bond"
+    ],
+    "proof": 100,
+    "style": "7 year bottled-in-bond bourbon",
+    "distillery": "Heaven Hill",
+    "msrp": 44.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 7-year bottled-in-bond bourbon.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/182355"
+  },
+  "Old Forester 1924": {
+    "name": "Old Forester 1924",
+    "aliases": [
+      "old forester 1924"
+    ],
+    "proof": 100,
+    "style": "10 year bourbon",
+    "distillery": "Brown-Forman",
+    "msrp": 114.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 10-year Whiskey Row release.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/177682"
+  },
+  "Maker's Mark 101": {
+    "name": "Maker's Mark 101",
+    "aliases": [
+      "maker's mark 101"
+    ],
+    "proof": 101,
+    "style": "Wheated bourbon",
+    "distillery": "Maker's Mark",
+    "msrp": 39.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 101-proof Maker's Mark.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/186914"
+  },
+  "Old Fitzgerald 7 Year Bottled-in-Bond": {
+    "name": "Old Fitzgerald 7 Year Bottled-in-Bond",
+    "aliases": [
+      "old fitzgerald 7 year bottled-in-bond"
+    ],
+    "proof": 100,
+    "style": "7 year wheated bottled-in-bond bourbon",
+    "distillery": "Heaven Hill",
+    "msrp": 59.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The 7-year version, sold outside the decanter series.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/186613"
+  },
+  "Knob Creek 15 Year": {
+    "name": "Knob Creek 15 Year",
+    "aliases": [
+      "knob creek 15 year"
+    ],
+    "proof": 100,
+    "style": "15 year bourbon",
+    "distillery": "Jim Beam",
+    "msrp": 119.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 15-year Knob Creek.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/157147"
+  },
+  "Knob Creek 21 Year": {
+    "name": "Knob Creek 21 Year",
+    "aliases": [
+      "knob creek 21 year"
+    ],
+    "proof": 100,
+    "style": "21 year bourbon",
+    "distillery": "Jim Beam",
+    "msrp": 249.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 21-year Knob Creek.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/170341"
+  },
+  "Elijah Craig 18 Year": {
+    "name": "Elijah Craig 18 Year",
+    "aliases": [
+      "elijah craig 18 year"
+    ],
+    "proof": 90,
+    "style": "18 year single barrel bourbon",
+    "distillery": "Heaven Hill",
+    "msrp": 172.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "An 18-year Elijah Craig.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/182941"
+  },
+  "Evan Williams 1783 Small Batch": {
+    "name": "Evan Williams 1783 Small Batch",
+    "aliases": [
+      "evan williams 1783 small batch"
+    ],
+    "proof": 90,
+    "style": "Small batch bourbon",
+    "distillery": "Heaven Hill",
+    "msrp": 23.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A small batch Evan Williams.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/175408"
+  },
+  "Wild Turkey Kentucky Spirit": {
+    "name": "Wild Turkey Kentucky Spirit",
+    "aliases": [
+      "wild turkey kentucky spirit"
+    ],
+    "proof": 101,
+    "style": "Single barrel bourbon",
+    "distillery": "Wild Turkey",
+    "msrp": 64.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A single barrel Wild Turkey.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/176255"
+  },
+  "Sazerac 18 Year": {
+    "name": "Sazerac 18 Year",
+    "aliases": [
+      "sazerac 18 year"
+    ],
+    "proof": 90,
+    "style": "18 year rye",
+    "distillery": "Buffalo Trace",
+    "msrp": 154.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The 18-year rye in the Antique Collection.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178063"
+  },
+  "Sazerac Rye": {
+    "name": "Sazerac Rye",
+    "aliases": [
+      "sazerac rye"
+    ],
+    "proof": 90,
+    "style": "Rye",
+    "distillery": "Buffalo Trace",
+    "msrp": 30.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The standard Sazerac Rye.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/161669"
+  },
+  "E.H. Taylor Straight Rye": {
+    "name": "E.H. Taylor Straight Rye",
+    "aliases": [
+      "e.h. taylor straight rye"
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond rye",
+    "distillery": "Buffalo Trace",
+    "msrp": 89.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The rye in the E.H. Taylor line.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/170896"
+  },
+  "Michter's US*1 Rye": {
+    "name": "Michter's US*1 Rye",
+    "aliases": [
+      "michter's us*1 rye"
+    ],
+    "proof": 84.8,
+    "style": "Single barrel rye",
+    "distillery": "Michter's",
+    "msrp": 45.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The standard Michter's rye.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178296"
+  },
+  "Old Forester Statesman": {
+    "name": "Old Forester Statesman",
+    "aliases": [
+      "old forester statesman"
+    ],
+    "proof": 95,
+    "style": "Kentucky straight bourbon",
+    "distillery": "Brown-Forman",
+    "msrp": 55.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 95-proof Old Forester.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/175934"
+  },
+  "Wild Turkey 101 Rye": {
+    "name": "Wild Turkey 101 Rye",
+    "aliases": [
+      "wild turkey 101 rye"
+    ],
+    "proof": 101,
+    "style": "Rye",
+    "distillery": "Wild Turkey",
+    "msrp": 27.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 101-proof rye.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/176253"
+  },
+  "Knob Creek Rye": {
+    "name": "Knob Creek Rye",
+    "aliases": [
+      "knob creek rye"
+    ],
+    "proof": 100,
+    "style": "7 year rye",
+    "distillery": "Jim Beam",
+    "msrp": 39.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 7-year rye.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/179153"
+  },
+  "Willett Pot Still Reserve": {
+    "name": "Willett Pot Still Reserve",
+    "aliases": [
+      "willett pot still reserve"
+    ],
+    "proof": 94,
+    "style": "Bourbon",
+    "distillery": "Willett",
+    "msrp": 59.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The bourbon in the pot-still-shaped bottle.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/157372"
+  },
+  "Isaac Bowman Port Barrel Finished": {
+    "name": "Isaac Bowman Port Barrel Finished",
+    "aliases": [
+      "isaac bowman port barrel finished"
+    ],
+    "proof": 92,
+    "style": "Port-finished bourbon",
+    "distillery": "A. Smith Bowman",
+    "msrp": 43.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A port-finished Virginia bourbon.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/182839"
+  },
+  "John J. Bowman Single Barrel": {
+    "name": "John J. Bowman Single Barrel",
+    "aliases": [
+      "john j. bowman single barrel"
+    ],
+    "proof": 100,
+    "style": "10 year single barrel bourbon",
+    "distillery": "A. Smith Bowman",
+    "msrp": 59.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 10-year Virginia single barrel.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/182838"
+  },
+  "Jefferson's Ocean Aged at Sea": {
+    "name": "Jefferson's Ocean Aged at Sea",
+    "aliases": [
+      "jefferson's ocean aged at sea"
+    ],
+    "proof": 90,
+    "style": "Bourbon",
+    "distillery": "Jefferson's",
+    "msrp": 79.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A bourbon aged partly aboard ships.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178649"
   }
 }
