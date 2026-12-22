@@ -78,6 +78,10 @@ recorded on startup and listed in the log channel so a mod can credit them with 
 
 On Chicago time, NeatBot posts for Christmas (Dec 25, 8am), New Year (midnight as Jan 1 begins), National Bourbon Day (June 14, noon) and Repeal Day (Dec 5, 5pm). It also posts a Friday 5pm pour and a NeatBot Wrapped recap (Dec 30, noon). They go to `HOLIDAY_CHANNEL_ID`, or else the channel named "general" (emoji are ignored), or else the server's system channel. Mods can check the holiday ones with `/holiday-preview`.
 
+## Bar Games
+
+`/guess-bottle` (clues appear one at a time) and `/duel` (best of three against another member) both pay into `/tater-points`. They live in `bar_games.py`, and scores are saved in `/data/bar_games.json`.
+
 ## Easter Eggs
 
 Secret phrases, Golden Pours, the Angel's Share, Tater Court (react 🥔 enough times) and `/wrapped` live in `easter_eggs.py`. `TATER_COURT_VOTES` sets how many potatoes start a trial. `CHAT_TRIGGER_COOLDOWN_SECONDS` sets how often each chat image can repeat in a channel.

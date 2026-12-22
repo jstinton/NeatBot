@@ -6159,7 +6159,9 @@ async def setup_hook():
     bot.bottles = BOTTLES
     bot.allocation_db_path = ALLOCATION_DB_PATH
     bot.is_tracker_channel = is_allocation_tracker_channel
+    bot.find_exact_bottle = find_exact_bottle
     await bot.load_extension("easter_eggs")
+    await bot.load_extension("bar_games")
 
     if not REFERRAL_TRACKING_ENABLED:
         print(
