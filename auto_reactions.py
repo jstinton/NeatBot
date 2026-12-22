@@ -1,6 +1,6 @@
 """NeatBot adds an emoji to members' posts now and then: a price verdict, a word it knows, a haul photo, a pile-on, or no reason at all.
 
-Apart from a nawr or a yawr, it never adds more than one of its own choosing to a post. It never reacts with the Tater Court potato, and keeps no messages.
+Apart from a nawr, a yawr or a Blanton's, it never adds more than one of its own choosing to a post. It keeps no messages.
 """
 import os
 import random
@@ -20,7 +20,7 @@ SKIP_WORDS = {
     if word.strip()
 }
 TEST_WORDS = {"test", "testing"}  # "admin-bot-testing" is for trying the bot, so it reacts there
-POTATO = "🥔"  # Tater Court counts these, so the bot must not add one
+POTATO = "🥔"  # Tater Court skips bots' potatoes, so the one on a Blanton's isn't a vote
 STARE = "👀"
 STARE_ODDS = 100  # one message in this many
 PILE_ON_AT = 3
@@ -42,6 +42,8 @@ YAWR = re.compile(r"\by+a+[wu]+r+\b", re.IGNORECASE)
 # Each ends in letter blocks (N A W R, Y A W R), added in this order so they read as a word.
 NOPE = ("❌", "👎", "\U0001F1F3", "\U0001F1E6", "\U0001F1FC", "\U0001F1F7")
 YEP = ("✅", "👍", "\U0001F1FE", "\U0001F1E6", "\U0001F1FC", "\U0001F1F7")
+BLANTONS = re.compile(r"\bblanton'?s?\b", re.IGNORECASE)
+HORSE_AND_TATER = ("🐴", POTATO)
 HAUL = re.compile(r"\b(?:haul|pick(?:ed)? ?up|pickups?|scored?|snagged|grabbed|landed|found|new bottles?|mail ?day|store pick)\b", re.IGNORECASE)
 
 # Bad news gets no jokes, not even a random one.
@@ -156,14 +158,15 @@ class AutoReactionCog(commands.Cog):
         if SOMBER.search(text) or BALLOT.search(text):
             return None
 
-        if NAWR.search(text):
-            return NOPE
-
-        if YAWR.search(text):
-            return YEP
-
         found = self.bottles_in(text)
         verdict = self.verdict(text, found)
+        always = NOPE if NAWR.search(text) else YEP if YAWR.search(text) else ()
+
+        if BLANTONS.search(text):
+            always += HORSE_AND_TATER + ((verdict,) if verdict else ())
+
+        if always:
+            return always
 
         if verdict:
             return verdict
@@ -188,8 +191,8 @@ class AutoReactionCog(commands.Cog):
 
         emoji = self.choose(message)
 
-        # Every nawr and yawr gets its full set. Everything else is paced.
-        if emoji in (NOPE, YEP):
+        # Every nawr, yawr and Blanton's gets its full set. Everything else is paced.
+        if isinstance(emoji, tuple):
             for letter in emoji:
                 if not await self.react(message, letter):
                     break  # don't leave a word with holes in it

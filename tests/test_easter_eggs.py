@@ -121,12 +121,15 @@ def test_angels_share_gives_everything_back(monkeypatch):
     assert "restored: **10**" in message.channel.send.return_value.edit.call_args.kwargs["content"]
 
 
+BOT_ID = 1000
+
+
 def react(cog, message, voters, message_id):
     reaction = MagicMock(count=len(voters), emoji="🥔")
 
     async def users():
         for voter in voters:
-            yield MagicMock(id=voter, bot=False)
+            yield MagicMock(id=voter, bot=voter == BOT_ID)
 
     reaction.users = users
     message.reactions = [reaction]
@@ -140,6 +143,7 @@ def test_tater_court():
     fresh = discord.utils.time_snowflake(datetime.now(UTC))
     react(cog, message, [1, 2, 3, 4], fresh)
     react(cog, message, [1, 2, 3, 4, 7], fresh)  # the author's own potato does not count
+    react(cog, message, [1, 2, 3, 4, BOT_ID], fresh)  # nor does the bot's, from a Blanton's
     message.reply.assert_not_called()
     react(cog, message, [1, 2, 3, 4, 5], fresh)
     react(cog, message, [1, 2, 3, 4, 5, 6], fresh)
