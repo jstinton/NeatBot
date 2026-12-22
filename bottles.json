@@ -16326,5 +16326,333 @@
     "description": "The September 2023 batch, aged 13 years and 7 months.",
     "source_url": "https://www.bourbonbanter.com/elijah-craig-barrel-proof-c923/",
     "release_year": 2023
+  },
+  "Barrell Bourbon New Year 2027": {
+    "name": "Barrell Bourbon New Year 2027",
+    "aliases": [
+      "barrell new year 2027",
+      "barrell new year 27"
+    ],
+    "proof": 116.6,
+    "style": "Cask strength bourbon",
+    "distillery": "Barrell Craft Spirits",
+    "msrp": 84.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A limited blend of straight bourbons from seven states.",
+    "source_url": "https://www.bevnet.com/pr/2026/11/09/barrell-craft-spirits-announces-barrell-bourbon-new-year-2027",
+    "release_year": 2026
+  },
+  "Milam & Greene Holiday Cask Strength Port Finished Rye 2026": {
+    "name": "Milam & Greene Holiday Cask Strength Port Finished Rye 2026",
+    "aliases": [
+      "milam & greene holiday rye",
+      "milam greene port rye 2026",
+      "milam and greene cask strength rye"
+    ],
+    "proof": 114.5,
+    "style": "Cask strength port-finished rye",
+    "distillery": "Milam & Greene",
+    "msrp": 79.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 468-bottle holiday release of rye finished in port casks.",
+    "source_url": "https://thewhiskeywash.com/whiskey-news/milam-greene-port-finished-rye-holiday-2026-release/",
+    "release_year": 2026
+  },
+  "High West Yippee Ki-Yay 2026": {
+    "name": "High West Yippee Ki-Yay 2026",
+    "aliases": [
+      "yippee ki-yay",
+      "yippee ki yay",
+      "high west yippee"
+    ],
+    "proof": 92,
+    "style": "Finished rye blend",
+    "distillery": "High West",
+    "msrp": 124.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A vermouth and Syrah cask finished rye blend, brought back for High West's 20th anniversary and sold in Utah.",
+    "source_url": "https://thebourbonculture.com/whiskey-news/high-west-yippee-ki-yay-returns/",
+    "release_year": 2026
+  },
+  "Still Austin Monster Mash 2026": {
+    "name": "Still Austin Monster Mash 2026",
+    "aliases": [
+      "still austin monster mash 2026",
+      "monster mash 2026"
+    ],
+    "proof": 116.5,
+    "style": "Whiskey",
+    "distillery": "Still Austin",
+    "msrp": 125,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "The 2026 release of Monster Mash.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "MGP Chapter One: Out of the Shadows": {
+    "name": "MGP Chapter One: Out of the Shadows",
+    "aliases": [
+      "mgp chapter one: out of the shadows",
+      "mgp chapter one",
+      "mgp out of the shadows"
+    ],
+    "proof": 111,
+    "style": "Straight bourbon",
+    "distillery": "MGP",
+    "msrp": 69.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 10 year old bourbon and the first whiskey released under the MGP name.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Templeton Rye Hidden Stash Collection No. 2": {
+    "name": "Templeton Rye Hidden Stash Collection No. 2",
+    "aliases": [
+      "templeton rye hidden stash collection no. 2",
+      "templeton hidden stash 15",
+      "templeton 15"
+    ],
+    "proof": 111,
+    "style": "Straight rye",
+    "distillery": "Templeton",
+    "msrp": 190,
+    "msrp_source": "NC state price list, Dec 2026",
+    "description": "A limited 15 year old rye, the second Hidden Stash release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Frey Ranch Harvester Series Third Harvest": {
+    "name": "Frey Ranch Harvester Series Third Harvest",
+    "aliases": [
+      "frey ranch harvester series third harvest",
+      "frey ranch third harvest"
+    ],
+    "proof": 123.4,
+    "style": "Whiskey",
+    "distillery": "Frey Ranch",
+    "msrp": 300,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "The third Harvester Series release, aged 5 to 8 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Woodinville 10 Year Bourbon": {
+    "name": "Woodinville 10 Year Bourbon",
+    "aliases": [
+      "woodinville 10 year bourbon",
+      "woodinville 10"
+    ],
+    "proof": 100,
+    "style": "Straight bourbon",
+    "distillery": "Woodinville",
+    "msrp": 130,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A limited 10 year old bourbon from Washington state.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Woodinville Bottled in Bond Bourbon": {
+    "name": "Woodinville Bottled in Bond Bourbon",
+    "aliases": [
+      "woodinville bottled in bond bourbon",
+      "woodinville bib",
+      "woodinville bottled in bond"
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond bourbon",
+    "distillery": "Woodinville",
+    "msrp": 70,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 6 year old bottled-in-bond bourbon.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Westland Garryana 11th Edition": {
+    "name": "Westland Garryana 11th Edition",
+    "aliases": [
+      "westland garryana 11th edition",
+      "westland garryana",
+      "garryana 11"
+    ],
+    "proof": 113.6,
+    "style": "American single malt",
+    "distillery": "Westland",
+    "msrp": 150,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 10 year old single malt, the 11th Garryana edition.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Town Branch Archive Series Volume 3 17 Year": {
+    "name": "Town Branch Archive Series Volume 3 17 Year",
+    "aliases": [
+      "town branch archive series volume 3 17 year",
+      "town branch 17",
+      "town branch archive volume 3"
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond American single malt",
+    "distillery": "Town Branch",
+    "msrp": 400,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 17 year old bottled-in-bond single malt.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Wyoming Whiskey Queen of the Tetons Second Edition": {
+    "name": "Wyoming Whiskey Queen of the Tetons Second Edition",
+    "aliases": [
+      "wyoming whiskey queen of the tetons second edition",
+      "queen of the tetons"
+    ],
+    "proof": 99,
+    "style": "Bourbon",
+    "distillery": "Wyoming Whiskey",
+    "msrp": 80,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A limited bourbon honoring Grizzly 399.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Wyoming Whiskey Saddle Up Santa": {
+    "name": "Wyoming Whiskey Saddle Up Santa",
+    "aliases": [
+      "wyoming whiskey saddle up santa",
+      "saddle up santa"
+    ],
+    "proof": 99,
+    "style": "Finished bourbon",
+    "distillery": "Wyoming Whiskey",
+    "msrp": 100,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 6 year old holiday bourbon release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Garrison Brothers Duck Camp Single Barrel": {
+    "name": "Garrison Brothers Duck Camp Single Barrel",
+    "aliases": [
+      "garrison brothers duck camp single barrel",
+      "garrison duck camp",
+      "garrison brothers duck camp"
+    ],
+    "proof": 94,
+    "style": "Single barrel bourbon",
+    "distillery": "Garrison Brothers",
+    "msrp": 110,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A limited single barrel made with the outdoor brand Duck Camp.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Milam & Greene Desert Marigold Bourbon": {
+    "name": "Milam & Greene Desert Marigold Bourbon",
+    "aliases": [
+      "milam & greene desert marigold bourbon",
+      "desert marigold",
+      "milam & greene desert marigold"
+    ],
+    "proof": 124.2,
+    "style": "Straight bourbon",
+    "distillery": "Milam & Greene",
+    "msrp": 150,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A limited 7 to 8 year old bourbon in the Wildlife Collection.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Barrell Bourbon 22 Year Toasted Single Barrel": {
+    "name": "Barrell Bourbon 22 Year Toasted Single Barrel",
+    "aliases": [
+      "barrell bourbon 22 year toasted single barrel",
+      "barrell 22",
+      "barrell 22 year toasted"
+    ],
+    "proof": 107.42,
+    "style": "Toasted single barrel bourbon",
+    "distillery": "Barrell Craft Spirits",
+    "msrp": 229.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 22 year old toasted single barrel limited to 165 bottles.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Frank August Case Study 08 Winter Wheated Reserve": {
+    "name": "Frank August Case Study 08 Winter Wheated Reserve",
+    "aliases": [
+      "frank august case study 08 winter wheated reserve",
+      "frank august case study 08",
+      "frank august winter wheated"
+    ],
+    "proof": 108.8,
+    "style": "Wheated bourbon",
+    "distillery": "Frank August",
+    "msrp": 134.95,
+    "msrp_source": "NC state price list, Dec 2026",
+    "description": "An 8 year old wheated bourbon release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "15 Stars First West Cigar Blend": {
+    "name": "15 Stars First West Cigar Blend",
+    "aliases": [
+      "15 stars first west cigar blend",
+      "15 stars cigar blend",
+      "15 stars first west"
+    ],
+    "proof": 106,
+    "style": "Finished bourbon",
+    "distillery": "15 Stars",
+    "msrp": 80,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A blend of 11 and 15 year old bourbons finished in Cognac and fortified wine casks.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Stranahan's Mountain Angel 14 Year": {
+    "name": "Stranahan's Mountain Angel 14 Year",
+    "aliases": [
+      "stranahan's mountain angel 14 year",
+      "stranahan's mountain angel",
+      "mountain angel"
+    ],
+    "proof": 94.6,
+    "style": "American single malt",
+    "distillery": "Stranahan's",
+    "description": "A 14 year old single malt finished in Tokaji casks.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Chattanooga Whiskey Bad Chattanoogan Side A": {
+    "name": "Chattanooga Whiskey Bad Chattanoogan Side A",
+    "aliases": [
+      "chattanooga whiskey bad chattanoogan side a",
+      "bad chattanoogan",
+      "chattanooga side a"
+    ],
+    "proof": 100,
+    "style": "Tennessee whiskey",
+    "distillery": "Chattanooga Whiskey",
+    "msrp": 65,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 4 year old blend, the Side A release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Chattanooga Whiskey City I Love Side B": {
+    "name": "Chattanooga Whiskey City I Love Side B",
+    "aliases": [
+      "chattanooga whiskey city i love side b",
+      "city i love",
+      "chattanooga side b"
+    ],
+    "proof": 100,
+    "style": "Tennessee whiskey",
+    "distillery": "Chattanooga Whiskey",
+    "msrp": 65,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 4 year old blend, the Side B release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
   }
 }
