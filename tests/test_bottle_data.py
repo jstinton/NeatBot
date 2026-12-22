@@ -113,3 +113,29 @@ def test_compare_does_not_pick_a_winner_without_scores():
 
 def test_dollars():
     assert [bot.dollars(v) for v in (None, 60, 33.95, 1499.95)] == ["Unknown", "$60", "$33.95", "$1,499.95"]
+
+
+@pytest.mark.parametrize("typed, expected", [
+    ("Old Forester Tribute", "Old Forester Tribute Series 2026"),
+    ("of presidents choice", "Old Forester President's Choice Bourbon"),
+    ("knob creek 12 cask strength", "Knob Creek 12 Year Cask Strength"),
+    ("1792 XV", "1792 XV"),
+    ("jack daniels", "Jack Daniel's Old No. 7"),
+    ("knob creek 12", "Knob Creek 12 Year"),
+    ("four roses single barrel", "Four Roses Single Barrel"),
+])
+def test_recent_releases_are_found_by_their_usual_names(typed, expected):
+    name, data = bot.find_exact_bottle(typed)
+    assert name == expected
+    assert data["proof"] and data["msrp"]
+
+
+def test_no_nickname_points_to_two_detailed_bottles():
+    owners = {}
+
+    for name, data in DATA.items():
+        if "proof" in data:
+            for label in {bot.normalize(label) for label in (name, *bot.bottle_aliases(data))}:
+                owners.setdefault(label, []).append(name)
+
+    assert {label: names for label, names in owners.items() if len(names) > 1} == {}
