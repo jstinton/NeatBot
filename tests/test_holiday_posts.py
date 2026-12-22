@@ -66,10 +66,24 @@ def test_posts_fit_discord_limits(key):
     assert len(message["content"]) <= 2000
     assert sum(len(embed) for embed in message["embeds"]) <= 6000
     assert all(len(embed.title) <= 256 and len(embed.description) <= 4096 for embed in message["embeds"])
-    assert (hp.ASSETS / message["file"].filename).stat().st_size < 9 * 1024 * 1024
+
+    if "file" in message:
+        assert (hp.ASSETS / message["file"].filename).stat().st_size < 9 * 1024 * 1024
 
 
 def test_docker_image_includes_every_module():
     root = Path(hp.__file__).parent
     dockerfile = (root / "Dockerfile").read_text()
     assert all(path.name in dockerfile for path in root.glob("*.py"))
+
+
+def named_channel(name):
+    channel = MagicMock()
+    channel.name = name
+    return channel
+
+
+def test_posts_go_to_general_not_general_barrel_picks():
+    picks, general, system = map(named_channel, ["🛢general-barrel-picks", "💬general", "welcome"])
+    assert hp.post_channel(MagicMock(text_channels=[picks, general], system_channel=system)) is general
+    assert hp.post_channel(MagicMock(text_channels=[picks], system_channel=system)) is system
