@@ -4566,7 +4566,9 @@
     "style": "Small batch bourbon",
     "distillery": "Michter's",
     "description": "A yearly limited release from Michter's.",
-    "source_url": "https://woodencork.com/products/bomberger-s-declaration-2026-release"
+    "source_url": "https://woodencork.com/products/bomberger-s-declaration-2026-release",
+    "msrp": 110,
+    "msrp_source": "Suggested retail, 2026"
   },
   "Bowman Brothers Small Batch Bourbon": {
     "name": "Bowman Brothers Small Batch Bourbon",
@@ -10371,64 +10373,131 @@
     "name": "George T. Stagg 2026",
     "aliases": [
       "GTS 2026"
-    ]
+    ],
+    "proof": 130.9,
+    "style": "Barrel proof bourbon",
+    "msrp": 154.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "The 2026 Antique Collection release, 15 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/"
   },
   "William Larue Weller 2026": {
     "name": "William Larue Weller 2026",
     "aliases": [
       "WLW 2026"
-    ]
+    ],
+    "proof": 121.9,
+    "style": "Barrel proof wheated bourbon",
+    "msrp": 154.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "The 2026 Antique Collection release, aged 12 to 14 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/"
   },
   "Eagle Rare 17 Year 2026": {
     "name": "Eagle Rare 17 Year 2026",
     "aliases": [
       "ER17 2026"
-    ]
+    ],
+    "proof": 101,
+    "style": "17 year bourbon",
+    "msrp": 154.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "The 2026 Antique Collection release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/"
   },
   "Sazerac 18 Year 2026": {
     "name": "Sazerac 18 Year 2026",
     "aliases": [
       "Saz18 2026"
-    ]
+    ],
+    "proof": 90,
+    "style": "18 year rye",
+    "msrp": 154.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "The 2026 Antique Collection release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/"
   },
   "Thomas H. Handy Sazerac 2026": {
     "name": "Thomas H. Handy Sazerac 2026",
     "aliases": [
       "THH 2026"
-    ]
+    ],
+    "proof": 130,
+    "style": "Barrel proof rye",
+    "msrp": 154.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "The 2026 Antique Collection release, the first aged at least 12 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/"
   },
   "Four Roses Limited Edition Small Batch 2026": {
     "name": "Four Roses Limited Edition Small Batch 2026",
     "aliases": [
       "FRLE 2026",
       "Four Roses LE 2026"
-    ]
+    ],
+    "proof": 109.2,
+    "style": "Barrel strength bourbon",
+    "msrp": 249,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "The 2026 release, a blend aged 14 to 23 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/"
   },
   "Old Forester Birthday Bourbon 2026": {
     "name": "Old Forester Birthday Bourbon 2026",
     "aliases": [
       "OFBirthday 2026",
       "OFB 2026"
-    ]
+    ],
+    "proof": 97,
+    "style": "Limited release bourbon",
+    "msrp": 199.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "The 2026 release, 11 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/"
   },
   "Parker's Heritage Collection 2026": {
     "name": "Parker's Heritage Collection 2026",
     "aliases": [
       "PHC 2026",
       "Parker's Heritage 2026"
-    ]
+    ],
+    "proof": 118,
+    "style": "Limited release whiskey",
+    "msrp": 199.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "The 2026 release, the 20th in the series.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/186833",
+    "distillery": "Heaven Hill"
   },
   "Yellowstone Limited Edition 2026": {
     "name": "Yellowstone Limited Edition 2026",
     "aliases": [
       "Yellowstone LE 2026"
-    ]
+    ],
+    "proof": 101,
+    "style": "Port cask-finished bourbon",
+    "msrp": 99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "The 2026 release, finished in ruby and tawny port casks.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/"
   },
   "Maker's Mark Wood Finishing Series 2026": {
     "name": "Maker's Mark Wood Finishing Series 2026",
     "aliases": [
-      "MM WFS 2026"
-    ]
+      "MM WFS 2026",
+      "maker's mark wood finishing series 2026",
+      "makers stewards release",
+      "stewards release",
+      "makers mark the stewards release"
+    ],
+    "proof": 109.8,
+    "style": "Wood-finished wheated bourbon",
+    "distillery": "Maker's Mark",
+    "msrp": 75,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
   },
   "Wild Turkey Master's Keep 2026": {
     "name": "Wild Turkey Master's Keep 2026",
@@ -11275,9 +11344,7 @@
   "Michter's Toasted Barrel 2022": {
     "name": "Michter's Toasted Barrel 2022",
     "aliases": [
-      "Michter's Toasted Barrel",
-      "Michter's 2022",
-      "Michter's Toasted"
+      "Michter's 2022"
     ]
   },
   "Michter's Double Oaked 2023": {
@@ -13162,8 +13229,17 @@
       "Buffalo Trace Rye Bourbon 2026",
       "Single Oak Rye Bourbon",
       "BT Single Oak",
-      "SOR 2026"
-    ]
+      "SOR 2026",
+      "buffalo trace single oak rye bourbon 2026 release"
+    ],
+    "proof": 90,
+    "style": "Bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 75,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 8 years old. Sold in 375ml half bottles, and the price is for that size.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
   },
   "E.H. Taylor Barrel Proof Batch 14": {
     "name": "E.H. Taylor Barrel Proof Batch 14",
@@ -13219,8 +13295,17 @@
       "EH Taylor Four Grain 2026",
       "Taylor Four Grain 2026",
       "Buffalo Trace Four Grain 2026",
-      "Four Grain 2026"
-    ]
+      "Four Grain 2026",
+      "e.h. taylor four grain bourbon 2026 release"
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 80,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
   },
   "Maker's Mark Star Hill Farm Whisky 2026 Release": {
     "name": "Maker's Mark Star Hill Farm Whisky 2026 Release",
@@ -13234,8 +13319,17 @@
       "Maker's Wheat Whisky 2026",
       "Maker's Star Hill",
       "Star Hill Whisky",
-      "Star Hill Farm Wheat Whisky 2026"
-    ]
+      "Star Hill Farm Wheat Whisky 2026",
+      "star hill farm"
+    ],
+    "proof": 114.7,
+    "style": "Wheat whisky",
+    "distillery": "Maker's Mark",
+    "msrp": 100,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
   },
   "Rare Perfection 10 Year Bourbon Vintage 2016": {
     "name": "Rare Perfection 10 Year Bourbon Vintage 2016",
@@ -13311,7 +13405,15 @@
       "Wild Turkey Austin Nichols Archives",
       "Gold Foil WT",
       "AN Archives Gold Foil"
-    ]
+    ],
+    "proof": 120,
+    "style": "Bourbon",
+    "distillery": "Wild Turkey",
+    "msrp": 400,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 16 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
   },
   "Elmer T. Lee Single Barrel": {
     "name": "Elmer T. Lee Single Barrel",
@@ -13855,5 +13957,1976 @@
     "msrp_source": "NC state price list, Aug 2026",
     "description": "A bourbon aged partly aboard ships.",
     "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178649"
+  },
+  "Old Forester Tribute Series 2026": {
+    "name": "Old Forester Tribute Series 2026",
+    "aliases": [
+      "old forester tribute series 2026",
+      "old forester tribute",
+      "old forester tribute series",
+      "old forester tribute decanter",
+      "of tribute"
+    ],
+    "proof": 115,
+    "style": "Bourbon",
+    "distillery": "Brown-Forman",
+    "msrp": 299.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 12 years old.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Old Forester President's Choice Bourbon": {
+    "name": "Old Forester President's Choice Bourbon",
+    "aliases": [
+      "old forester president's choice bourbon",
+      "old forester presidents choice",
+      "of presidents choice"
+    ],
+    "proof": "Varies by barrel, 110-125",
+    "style": "Single barrel bourbon",
+    "distillery": "Brown-Forman",
+    "msrp": 225,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 7-9 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Old Forester President's Choice Rye": {
+    "name": "Old Forester President's Choice Rye",
+    "aliases": [
+      "old forester president's choice rye"
+    ],
+    "proof": "Varies by barrel, 110-125",
+    "style": "Single barrel rye",
+    "distillery": "Brown-Forman",
+    "msrp": 225,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 7-9 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Old Forester 117 Series Warehouse L": {
+    "name": "Old Forester 117 Series Warehouse L",
+    "aliases": [
+      "old forester 117 series warehouse l",
+      "117 series warehouse l",
+      "old forester warehouse l"
+    ],
+    "proof": 95,
+    "style": "Bourbon",
+    "distillery": "Brown-Forman",
+    "msrp": 64.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release. Sold in 375ml half bottles, and the price is for that size.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Old Forester 117 Series Triple Char": {
+    "name": "Old Forester 117 Series Triple Char",
+    "aliases": [
+      "old forester 117 series triple char",
+      "117 series triple char"
+    ],
+    "proof": 115,
+    "style": "Bourbon",
+    "distillery": "Brown-Forman",
+    "msrp": 65,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release. Sold in 375ml half bottles, and the price is for that size.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Old Forester 117 Series High Angels' Share Rye": {
+    "name": "Old Forester 117 Series High Angels' Share Rye",
+    "aliases": [
+      "old forester 117 series high angels' share rye",
+      "117 series high angels share rye"
+    ],
+    "proof": 110,
+    "style": "Rye",
+    "distillery": "Brown-Forman",
+    "msrp": 65,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release. Sold in 375ml half bottles, and the price is for that size.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Angel's Envy Cask Strength 2026": {
+    "name": "Angel's Envy Cask Strength 2026",
+    "aliases": [
+      "angel's envy cask strength 2026",
+      "angels envy cask strength bourbon 2026"
+    ],
+    "proof": 117.8,
+    "style": "Port-finished cask strength bourbon",
+    "distillery": "Angel's Envy",
+    "msrp": 249,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Angel's Envy Cask Strength Rye 2026": {
+    "name": "Angel's Envy Cask Strength Rye 2026",
+    "aliases": [
+      "angel's envy cask strength rye 2026",
+      "angels envy cask strength rye"
+    ],
+    "proof": 111.6,
+    "style": "Rum-finished cask strength rye",
+    "distillery": "Angel's Envy",
+    "msrp": 269,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Angel's Envy Cellar Collection Vol. 6": {
+    "name": "Angel's Envy Cellar Collection Vol. 6",
+    "aliases": [
+      "angel's envy cellar collection vol. 6",
+      "angels envy peach brandy"
+    ],
+    "proof": 106.4,
+    "style": "Rye finished in peach brandy and toasted oak",
+    "distillery": "Angel's Envy",
+    "msrp": 230,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Booker's Milkshake Batch 2026-02": {
+    "name": "Booker's Milkshake Batch 2026-02",
+    "aliases": [
+      "booker's milkshake batch 2026-02",
+      "bookers milkshake",
+      "bookers 2026-02"
+    ],
+    "proof": 124.4,
+    "style": "Barrel proof bourbon",
+    "distillery": "Jim Beam",
+    "msrp": 100,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 7 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Booker's Southern Thunder Batch 2026-03": {
+    "name": "Booker's Southern Thunder Batch 2026-03",
+    "aliases": [
+      "booker's southern thunder batch 2026-03",
+      "bookers southern thunder",
+      "bookers 2026-03"
+    ],
+    "proof": 127.3,
+    "style": "Barrel proof bourbon",
+    "distillery": "Jim Beam",
+    "msrp": 100,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 7 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Booker's Roundtable Batch 2026-04": {
+    "name": "Booker's Roundtable Batch 2026-04",
+    "aliases": [
+      "booker's roundtable batch 2026-04",
+      "bookers roundtable",
+      "bookers 2026-04"
+    ],
+    "proof": 124,
+    "style": "Barrel proof bourbon",
+    "distillery": "Jim Beam",
+    "msrp": 99.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 7 years old.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Booker's The Reserves 2026": {
+    "name": "Booker's The Reserves 2026",
+    "aliases": [
+      "booker's the reserves 2026",
+      "bookers reserves",
+      "bookers the reserves"
+    ],
+    "proof": 125.1,
+    "style": "Limited release",
+    "distillery": "Jim Beam",
+    "msrp": 130,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Little Book Chapter 10": {
+    "name": "Little Book Chapter 10",
+    "aliases": [
+      "little book chapter 10",
+      "little book 10",
+      "little book all the wiser"
+    ],
+    "proof": 122.6,
+    "style": "Blend of straight bourbons",
+    "distillery": "Jim Beam",
+    "msrp": 160,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 4-14 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Little Book The Infinite Edition III": {
+    "name": "Little Book The Infinite Edition III",
+    "aliases": [
+      "little book the infinite edition iii",
+      "little book infinite iii",
+      "little book infinite 3"
+    ],
+    "proof": 118.3,
+    "style": "Blended whiskey",
+    "distillery": "Jim Beam",
+    "msrp": 200,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 9-23 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Knob Creek 12 Year Cask Strength": {
+    "name": "Knob Creek 12 Year Cask Strength",
+    "aliases": [
+      "knob creek 12 year cask strength",
+      "knob creek 12 cask strength",
+      "kc12 cask strength"
+    ],
+    "proof": 121.2,
+    "style": "Cask strength bourbon",
+    "distillery": "Jim Beam",
+    "msrp": 89.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 12 years old.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Basil Hayden Cognac Cask Reserve": {
+    "name": "Basil Hayden Cognac Cask Reserve",
+    "aliases": [
+      "basil hayden cognac cask reserve",
+      "basil hayden cognac"
+    ],
+    "proof": 80,
+    "style": "Cognac-finished bourbon",
+    "distillery": "Jim Beam",
+    "msrp": 50,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Basil Hayden Ice Wine Cask Reserve": {
+    "name": "Basil Hayden Ice Wine Cask Reserve",
+    "aliases": [
+      "basil hayden ice wine cask reserve",
+      "basil hayden ice wine"
+    ],
+    "proof": 80,
+    "style": "Ice wine-finished bourbon",
+    "distillery": "Jim Beam",
+    "msrp": 50,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Old Grand-Dad 7 Year Bottled in Bond": {
+    "name": "Old Grand-Dad 7 Year Bottled in Bond",
+    "aliases": [
+      "old grand-dad 7 year bottled in bond",
+      "ogd 7",
+      "old grand dad 7",
+      "old granddad 7 year"
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond bourbon",
+    "distillery": "Jim Beam",
+    "msrp": 40,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 7 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Elijah Craig 21 Year Single Barrel": {
+    "name": "Elijah Craig 21 Year Single Barrel",
+    "aliases": [
+      "elijah craig 21 year single barrel",
+      "elijah craig 21",
+      "ec21"
+    ],
+    "proof": 94,
+    "style": "Single barrel bourbon",
+    "distillery": "Heaven Hill",
+    "msrp": 300,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 21 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Elijah Craig Barrel Proof H-40": {
+    "name": "Elijah Craig Barrel Proof H-40",
+    "aliases": [
+      "elijah craig barrel proof h-40",
+      "ecbp h-40",
+      "ecbp h40",
+      "elijah craig barrel proof h40"
+    ],
+    "proof": 124.4,
+    "style": "Barrel proof bourbon",
+    "distillery": "Heaven Hill",
+    "msrp": 75,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 12 years old.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Elijah Craig Barrel Proof Rye H-04": {
+    "name": "Elijah Craig Barrel Proof Rye H-04",
+    "aliases": [
+      "elijah craig barrel proof rye h-04",
+      "ecbp rye h-04",
+      "elijah craig barrel proof rye h04"
+    ],
+    "proof": 124.4,
+    "style": "Barrel proof rye",
+    "distillery": "Heaven Hill",
+    "msrp": 75,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Heaven Hill Phoenix": {
+    "name": "Heaven Hill Phoenix",
+    "aliases": [
+      "heaven hill phoenix",
+      "hh phoenix"
+    ],
+    "proof": 107,
+    "style": "Blended bourbon",
+    "distillery": "Heaven Hill",
+    "msrp": 325,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 18-30 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Heaven Hill Deatsville": {
+    "name": "Heaven Hill Deatsville",
+    "aliases": [
+      "heaven hill deatsville",
+      "deatsville"
+    ],
+    "proof": 109,
+    "style": "Bourbon",
+    "distillery": "Heaven Hill",
+    "msrp": 200,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 13 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Heaven Hill Bottled-in-Bond Double Mash": {
+    "name": "Heaven Hill Bottled-in-Bond Double Mash",
+    "aliases": [
+      "heaven hill bottled-in-bond double mash",
+      "heaven hill double mash"
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond bourbon",
+    "distillery": "Heaven Hill",
+    "msrp": 50,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 4 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Heaven Hill Grain to Glass Wheated 3rd Edition": {
+    "name": "Heaven Hill Grain to Glass Wheated 3rd Edition",
+    "aliases": [
+      "heaven hill grain to glass wheated 3rd edition",
+      "grain to glass wheated",
+      "heaven hill grain to glass wheated"
+    ],
+    "proof": 107.8,
+    "style": "Wheated bourbon",
+    "distillery": "Heaven Hill",
+    "msrp": 100,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 6 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Bernheim 20th Anniversary Wheat Whiskey": {
+    "name": "Bernheim 20th Anniversary Wheat Whiskey",
+    "aliases": [
+      "bernheim 20th anniversary wheat whiskey",
+      "bernheim 20th anniversary"
+    ],
+    "proof": 115,
+    "style": "Wheat whiskey",
+    "distillery": "Heaven Hill",
+    "msrp": 85,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Rittenhouse 250th Anniversary": {
+    "name": "Rittenhouse 250th Anniversary",
+    "aliases": [
+      "rittenhouse 250th anniversary",
+      "rittenhouse 250th"
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond rye",
+    "distillery": "Heaven Hill",
+    "msrp": 100,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Four Roses Anthology Chapter One": {
+    "name": "Four Roses Anthology Chapter One",
+    "aliases": [
+      "four roses anthology chapter one",
+      "four roses anthology"
+    ],
+    "proof": 124.9,
+    "style": "Bourbon",
+    "distillery": "Four Roses",
+    "msrp": 500,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 21 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Four Roses Experimental Series No. 001": {
+    "name": "Four Roses Experimental Series No. 001",
+    "aliases": [
+      "four roses experimental series no. 001",
+      "four roses experimental 001"
+    ],
+    "proof": 104,
+    "style": "Bourbon",
+    "distillery": "Four Roses",
+    "msrp": 55,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 6 years old. Sold in 375ml half bottles, and the price is for that size.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Four Roses Experimental Series No. 002 Honey Cask": {
+    "name": "Four Roses Experimental Series No. 002 Honey Cask",
+    "aliases": [
+      "four roses experimental series no. 002 honey cask",
+      "four roses experimental 002",
+      "four roses honey cask finish"
+    ],
+    "proof": 104,
+    "style": "Honey cask-finished bourbon",
+    "distillery": "Four Roses",
+    "msrp": 55,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 6-8 years. Sold in 375ml half bottles, and the price is for that size.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Four Roses Experimental Series No. 003 Chestnut": {
+    "name": "Four Roses Experimental Series No. 003 Chestnut",
+    "aliases": [
+      "four roses experimental series no. 003 chestnut",
+      "four roses experimental 003",
+      "four roses chestnut"
+    ],
+    "proof": 104,
+    "style": "Chestnut-finished bourbon",
+    "distillery": "Four Roses",
+    "msrp": 55,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 6 years old. Sold in 375ml half bottles, and the price is for that size. Sold only at the distillery.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Russell's Reserve Single Rickhouse Camp Nelson D 2026": {
+    "name": "Russell's Reserve Single Rickhouse Camp Nelson D 2026",
+    "aliases": [
+      "russell's reserve single rickhouse camp nelson d 2026",
+      "single rickhouse camp nelson d",
+      "camp nelson d",
+      "rrsr camp nelson d"
+    ],
+    "proof": 120.8,
+    "style": "Bourbon",
+    "distillery": "Wild Turkey",
+    "msrp": 300,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Maker's Mark Cellar Aged 2026": {
+    "name": "Maker's Mark Cellar Aged 2026",
+    "aliases": [
+      "maker's mark cellar aged 2026",
+      "makers cellar aged 2026",
+      "makers mark cellar aged 2026 release"
+    ],
+    "proof": 112,
+    "style": "Wheated bourbon",
+    "distillery": "Maker's Mark",
+    "msrp": 175,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 11-14 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Maker's Mark World Wood Collection Expedition 01": {
+    "name": "Maker's Mark World Wood Collection Expedition 01",
+    "aliases": [
+      "maker's mark world wood collection expedition 01",
+      "makers world wood",
+      "world wood expedition 01"
+    ],
+    "proof": 95,
+    "style": "Wood-finished wheated bourbon",
+    "distillery": "Maker's Mark",
+    "msrp": 85,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Woodford Reserve Double Double Oaked 2026": {
+    "name": "Woodford Reserve Double Double Oaked 2026",
+    "aliases": [
+      "woodford reserve double double oaked 2026",
+      "woodford double double",
+      "double double oaked"
+    ],
+    "proof": 90.4,
+    "style": "Double oaked bourbon",
+    "distillery": "Woodford Reserve",
+    "msrp": 200,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Woodford Reserve Master's Collection Super Seasoned Oak": {
+    "name": "Woodford Reserve Master's Collection Super Seasoned Oak",
+    "aliases": [
+      "woodford reserve master's collection super seasoned oak",
+      "woodford super seasoned",
+      "super seasoned oak"
+    ],
+    "proof": 100.4,
+    "style": "Bourbon",
+    "distillery": "Woodford Reserve",
+    "msrp": 179,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Woodford Reserve Double Oaked Rye": {
+    "name": "Woodford Reserve Double Oaked Rye",
+    "aliases": [
+      "woodford reserve double oaked rye",
+      "woodford double oaked rye"
+    ],
+    "proof": 90.4,
+    "style": "Double oaked rye",
+    "distillery": "Woodford Reserve",
+    "msrp": 64.95,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Jack Daniel's Coy Hill Rye 2026": {
+    "name": "Jack Daniel's Coy Hill Rye 2026",
+    "aliases": [
+      "jack daniel's coy hill rye 2026",
+      "jack daniels coy hill rye",
+      "coy hill rye"
+    ],
+    "proof": "Varies by barrel, 128.7-148.5",
+    "style": "Barrel proof single barrel rye",
+    "distillery": "Jack Daniel's",
+    "msrp": 90,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Jack Daniel's Special Release Small Batch Rye": {
+    "name": "Jack Daniel's Special Release Small Batch Rye",
+    "aliases": [
+      "jack daniel's special release small batch rye",
+      "jack daniels small batch rye"
+    ],
+    "proof": "Varies, 142.7-146.1",
+    "style": "Barrel proof rye",
+    "distillery": "Jack Daniel's",
+    "msrp": 65,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 8-10 years. Sold in 375ml half bottles, and the price is for that size.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Jack Daniel's Distillery Series 17 High Angel's Share": {
+    "name": "Jack Daniel's Distillery Series 17 High Angel's Share",
+    "aliases": [
+      "jack daniel's distillery series 17 high angel's share",
+      "jack daniels distillery series 17"
+    ],
+    "proof": 138.4,
+    "style": "Tennessee whiskey",
+    "distillery": "Jack Daniel's",
+    "msrp": 45,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release. Sold in 375ml half bottles, and the price is for that size.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "E.H. Taylor Cured Oak 2026": {
+    "name": "E.H. Taylor Cured Oak 2026",
+    "aliases": [
+      "e.h. taylor cured oak 2026",
+      "eh taylor cured oak",
+      "eht cured oak",
+      "cured oak"
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 80,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "E.H. Taylor Bottled-in-Bond 2026": {
+    "name": "E.H. Taylor Bottled-in-Bond 2026",
+    "aliases": [
+      "e.h. taylor bottled-in-bond 2026",
+      "eht btac 2026",
+      "btac 2026 eh taylor"
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond bourbon in the Antique Collection",
+    "distillery": "Buffalo Trace",
+    "msrp": 154.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 15 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Eagle Rare 30 Year": {
+    "name": "Eagle Rare 30 Year",
+    "aliases": [
+      "eagle rare 30 year",
+      "eagle rare 30",
+      "er30"
+    ],
+    "proof": 101,
+    "style": "Bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 12500,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 30 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Daniel Weller Spelt Wheat": {
+    "name": "Daniel Weller Spelt Wheat",
+    "aliases": [
+      "daniel weller spelt wheat",
+      "daniel weller",
+      "daniel weller spelt"
+    ],
+    "proof": 94,
+    "style": "Wheated bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 550,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Buffalo Trace Experimental Collection Low Entry Proof Wheated": {
+    "name": "Buffalo Trace Experimental Collection Low Entry Proof Wheated",
+    "aliases": [
+      "buffalo trace experimental collection low entry proof wheated",
+      "low entry proof wheated"
+    ],
+    "proof": 107,
+    "style": "Wheated bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 35,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 15 years old. Sold in 375ml half bottles, and the price is for that size.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Traveller Full Proof": {
+    "name": "Traveller Full Proof",
+    "aliases": [
+      "traveller full proof",
+      "traveller full proof whiskey"
+    ],
+    "proof": 121,
+    "style": "Blended whiskey",
+    "distillery": "Buffalo Trace",
+    "msrp": 39,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Three Feathers 2026": {
+    "name": "Three Feathers 2026",
+    "aliases": [
+      "three feathers 2026",
+      "three feathers"
+    ],
+    "proof": 100,
+    "style": "Blend of bourbons and rye",
+    "distillery": "Buffalo Trace",
+    "msrp": 49.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old. Sold only at the distillery.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Old Fashioned Mountain Corn 2026": {
+    "name": "Old Fashioned Mountain Corn 2026",
+    "aliases": [
+      "old fashioned mountain corn 2026",
+      "mountain corn",
+      "old fashioned mountain corn"
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond corn whiskey",
+    "distillery": "Buffalo Trace",
+    "msrp": 34.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old. Sold only at the distillery.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "1792 XV": {
+    "name": "1792 XV",
+    "aliases": [
+      "1792 xv",
+      "1792 15 year",
+      "1792 15"
+    ],
+    "proof": 124.2,
+    "style": "Bourbon",
+    "distillery": "Barton 1792",
+    "msrp": 250,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 15 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "1792 Kentucky Straight Rye": {
+    "name": "1792 Kentucky Straight Rye",
+    "aliases": [
+      "1792 kentucky straight rye",
+      "1792 rye"
+    ],
+    "proof": 100,
+    "style": "Rye",
+    "distillery": "Barton 1792",
+    "msrp": 40,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "1792 Wheated Full Proof": {
+    "name": "1792 Wheated Full Proof",
+    "aliases": [
+      "1792 wheated full proof",
+      "1792 full proof wheated",
+      "1792 wheated full proof bourbon"
+    ],
+    "proof": 125,
+    "style": "Wheated bourbon",
+    "distillery": "Barton 1792",
+    "msrp": 39.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release. Sold in 375ml half bottles, and the price is for that size.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "A. Smith Bowman Cask Strength 2026": {
+    "name": "A. Smith Bowman Cask Strength 2026",
+    "aliases": [
+      "a. smith bowman cask strength 2026",
+      "bowman cask strength",
+      "a smith bowman cask strength"
+    ],
+    "proof": 137.6,
+    "style": "Cask strength bourbon",
+    "distillery": "A. Smith Bowman",
+    "msrp": 100,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Abraham Bowman Special Release No. 28": {
+    "name": "Abraham Bowman Special Release No. 28",
+    "aliases": [
+      "abraham bowman special release no. 28",
+      "abraham bowman 28",
+      "abraham bowman sherry"
+    ],
+    "proof": 118,
+    "style": "Sherry-finished whiskey",
+    "distillery": "A. Smith Bowman",
+    "msrp": 79.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 12-14 years. Sold only at the distillery.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Michter's US*1 Toasted Barrel Finish Rye 2026": {
+    "name": "Michter's US*1 Toasted Barrel Finish Rye 2026",
+    "aliases": [
+      "michter's us*1 toasted barrel finish rye 2026",
+      "michters toasted rye",
+      "michters toasted barrel rye"
+    ],
+    "proof": 109.1,
+    "style": "Toasted barrel-finished rye",
+    "distillery": "Michter's",
+    "msrp": 120,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Michter's US*1 Barrel Strength Sour Mash": {
+    "name": "Michter's US*1 Barrel Strength Sour Mash",
+    "aliases": [
+      "michter's us*1 barrel strength sour mash",
+      "michters barrel strength sour mash"
+    ],
+    "proof": "Varies by barrel, 110.4-112.6",
+    "style": "Sour mash whiskey",
+    "distillery": "Michter's",
+    "msrp": 120,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Shenk's Homestead 2026": {
+    "name": "Shenk's Homestead 2026",
+    "aliases": [
+      "shenk's homestead 2026",
+      "shenks",
+      "shenks homestead"
+    ],
+    "proof": 91.2,
+    "style": "Sour mash whiskey",
+    "distillery": "Michter's",
+    "msrp": 110,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Blood Oath Pact No. 12": {
+    "name": "Blood Oath Pact No. 12",
+    "aliases": [
+      "blood oath pact no. 12",
+      "blood oath 12",
+      "blood oath pact 12"
+    ],
+    "proof": 98.6,
+    "style": "Wine cask-finished bourbon",
+    "distillery": "Lux Row",
+    "msrp": 130,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 7-12 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Blade and Bow 22 Year": {
+    "name": "Blade and Bow 22 Year",
+    "aliases": [
+      "blade and bow 22 year",
+      "blade and bow 22",
+      "blade & bow 22"
+    ],
+    "proof": 92,
+    "style": "Bourbon",
+    "msrp": 1100,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 22 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Blade and Bow Solera Reserve 12 Year": {
+    "name": "Blade and Bow Solera Reserve 12 Year",
+    "aliases": [
+      "blade and bow solera reserve 12 year",
+      "blade and bow solera reserve",
+      "blade & bow solera reserve"
+    ],
+    "proof": 104,
+    "style": "Bourbon",
+    "msrp": 65,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 12 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Blade and Bow 30 Year Cask Strength": {
+    "name": "Blade and Bow 30 Year Cask Strength",
+    "aliases": [
+      "blade and bow 30 year cask strength",
+      "blade and bow 30",
+      "blade & bow 30"
+    ],
+    "proof": 164.2,
+    "style": "Cask strength bourbon",
+    "msrp": 2500,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 30 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Bulleit 95 Rye Cask Strength 20 Year": {
+    "name": "Bulleit 95 Rye Cask Strength 20 Year",
+    "aliases": [
+      "bulleit 95 rye cask strength 20 year",
+      "bulleit 20 year rye"
+    ],
+    "proof": 137,
+    "style": "Cask strength rye",
+    "distillery": "Bulleit",
+    "msrp": 300,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 20 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Ben Holladay 10 Year": {
+    "name": "Ben Holladay 10 Year",
+    "aliases": [
+      "ben holladay 10 year",
+      "holladay 10 year"
+    ],
+    "proof": 111,
+    "style": "Bourbon",
+    "distillery": "Holladay",
+    "msrp": 125,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Bardstown Bourbon Company Isle of Jura Finish": {
+    "name": "Bardstown Bourbon Company Isle of Jura Finish",
+    "aliases": [
+      "bardstown bourbon company isle of jura finish",
+      "bardstown jura",
+      "bardstown loch of jura",
+      "bardstown lochs of jura"
+    ],
+    "proof": 104,
+    "style": "Scotch cask-finished bourbon",
+    "distillery": "Bardstown Bourbon Company",
+    "msrp": 139.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 10-12 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Bardstown Bourbon Company Victoria Pineapple Finish": {
+    "name": "Bardstown Bourbon Company Victoria Pineapple Finish",
+    "aliases": [
+      "bardstown bourbon company victoria pineapple finish",
+      "bardstown pineapple",
+      "bbc pineapple"
+    ],
+    "proof": 106,
+    "style": "Pineapple barrel-finished bourbon",
+    "distillery": "Bardstown Bourbon Company",
+    "msrp": 140,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 10-11 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Bardstown Bourbon Company Discovery Series 2026": {
+    "name": "Bardstown Bourbon Company Discovery Series 2026",
+    "aliases": [
+      "bardstown bourbon company discovery series 2026",
+      "bardstown discovery 2026"
+    ],
+    "proof": 112.8,
+    "style": "Blended bourbon",
+    "distillery": "Bardstown Bourbon Company",
+    "msrp": 139.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 7-11 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Barrell Bourbon Batch 038": {
+    "name": "Barrell Bourbon Batch 038",
+    "aliases": [
+      "barrell bourbon batch 038",
+      "barrell batch 38",
+      "barrell 038"
+    ],
+    "proof": 116.96,
+    "style": "Cask strength bourbon",
+    "distillery": "Barrell Craft Spirits",
+    "msrp": 85,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 8-15 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Barrell French Toast(ed) Bourbon": {
+    "name": "Barrell French Toast(ed) Bourbon",
+    "aliases": [
+      "barrell french toast(ed) bourbon",
+      "barrell french toast"
+    ],
+    "proof": 107.24,
+    "style": "Finished bourbon",
+    "distillery": "Barrell Craft Spirits",
+    "msrp": 160,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 12 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Blue Note 17 Year": {
+    "name": "Blue Note 17 Year",
+    "aliases": [
+      "blue note 17 year",
+      "blue note 17"
+    ],
+    "proof": 119,
+    "style": "Barrel proof bourbon",
+    "distillery": "B.R. Distilling",
+    "msrp": 174.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 17 years old.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Remus Repeal Reserve Series X": {
+    "name": "Remus Repeal Reserve Series X",
+    "aliases": [
+      "remus repeal reserve series x",
+      "remus repeal reserve x",
+      "remus series x",
+      "repeal reserve x"
+    ],
+    "proof": 107,
+    "style": "Bourbon",
+    "distillery": "MGP",
+    "msrp": 79.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 9-18 years.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Remus Repeal Reserve Rye": {
+    "name": "Remus Repeal Reserve Rye",
+    "aliases": [
+      "remus repeal reserve rye",
+      "repeal reserve rye"
+    ],
+    "proof": 111,
+    "style": "Rye",
+    "distillery": "MGP",
+    "msrp": 79.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "New Riff High Note 10 Year Bourbon": {
+    "name": "New Riff High Note 10 Year Bourbon",
+    "aliases": [
+      "new riff high note 10 year bourbon",
+      "new riff high note",
+      "new riff high note bourbon"
+    ],
+    "proof": 116.9,
+    "style": "Bourbon",
+    "distillery": "New Riff",
+    "msrp": 90,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "New Riff High Note 10 Year Rye": {
+    "name": "New Riff High Note 10 Year Rye",
+    "aliases": [
+      "new riff high note 10 year rye",
+      "new riff high note rye"
+    ],
+    "proof": 118.8,
+    "style": "Rye",
+    "distillery": "New Riff",
+    "msrp": 90,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "New Riff Winter Whiskey 2026": {
+    "name": "New Riff Winter Whiskey 2026",
+    "aliases": [
+      "new riff winter whiskey 2026",
+      "new riff winter whiskey"
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond bourbon",
+    "distillery": "New Riff",
+    "msrp": 59.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 4 years old.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Old Elk 10 Year Bourbon": {
+    "name": "Old Elk 10 Year Bourbon",
+    "aliases": [
+      "old elk 10 year bourbon",
+      "old elk 10"
+    ],
+    "proof": 105,
+    "style": "Bourbon",
+    "distillery": "Old Elk",
+    "msrp": 70,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Old Elk 10 Year Wheated Bourbon": {
+    "name": "Old Elk 10 Year Wheated Bourbon",
+    "aliases": [
+      "old elk 10 year wheated bourbon",
+      "old elk 10 wheated"
+    ],
+    "proof": 105,
+    "style": "Wheated bourbon",
+    "distillery": "Old Elk",
+    "msrp": 70,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Penelope Cooper Series Madagascar": {
+    "name": "Penelope Cooper Series Madagascar",
+    "aliases": [
+      "penelope cooper series madagascar",
+      "penelope madagascar"
+    ],
+    "proof": 99,
+    "style": "Cognac cask-finished bourbon",
+    "distillery": "Penelope",
+    "msrp": 79.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Penelope Riviera": {
+    "name": "Penelope Riviera",
+    "aliases": [
+      "penelope riviera",
+      "penelope riviera 2026"
+    ],
+    "proof": 94,
+    "style": "Rosé cask-finished light whiskey and bourbon",
+    "distillery": "Penelope",
+    "msrp": 79,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 8 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Penelope Cigar Sessions Chapter 2": {
+    "name": "Penelope Cigar Sessions Chapter 2",
+    "aliases": [
+      "penelope cigar sessions chapter 2",
+      "penelope cigar sessions"
+    ],
+    "proof": 117.4,
+    "style": "Blended whiskey",
+    "distillery": "Penelope",
+    "msrp": 80,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 6 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Garrison Brothers Cowboy Bourbon 2026": {
+    "name": "Garrison Brothers Cowboy Bourbon 2026",
+    "aliases": [
+      "garrison brothers cowboy bourbon 2026",
+      "cowboy bourbon",
+      "garrison brothers cowboy",
+      "garrison cowboy"
+    ],
+    "proof": 141,
+    "style": "Barrel proof bourbon",
+    "distillery": "Garrison Brothers",
+    "msrp": 250,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 8 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Garrison Brothers Laguna Madre 2026": {
+    "name": "Garrison Brothers Laguna Madre 2026",
+    "aliases": [
+      "garrison brothers laguna madre 2026",
+      "laguna madre",
+      "garrison laguna madre"
+    ],
+    "proof": 101,
+    "style": "Bourbon",
+    "distillery": "Garrison Brothers",
+    "msrp": 350,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Wilderness Trail Symphony of Disruption": {
+    "name": "Wilderness Trail Symphony of Disruption",
+    "aliases": [
+      "wilderness trail symphony of disruption",
+      "symphony of disruption"
+    ],
+    "proof": 122.9,
+    "style": "Bourbon",
+    "distillery": "Wilderness Trail",
+    "msrp": 190,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 10 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Widow Jane Black Opal 2026": {
+    "name": "Widow Jane Black Opal 2026",
+    "aliases": [
+      "widow jane black opal 2026",
+      "widow jane black opal",
+      "black opal"
+    ],
+    "proof": 99,
+    "style": "Bourbon",
+    "distillery": "Widow Jane",
+    "msrp": 500,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 20 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "High West A Midwinter Night's Dram Act 14": {
+    "name": "High West A Midwinter Night's Dram Act 14",
+    "aliases": [
+      "high west a midwinter night's dram act 14",
+      "midwinter nights dram",
+      "midwinter night",
+      "mwnd"
+    ],
+    "proof": 98.6,
+    "style": "Finished rye",
+    "distillery": "High West",
+    "msrp": 124.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 4-10 years.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "High West Bourye 2026": {
+    "name": "High West Bourye 2026",
+    "aliases": [
+      "high west bourye 2026",
+      "high west bourye",
+      "bourye"
+    ],
+    "proof": 101,
+    "style": "Blend of bourbon and rye",
+    "distillery": "High West",
+    "msrp": 125,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 10+ years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "High West The Prisoner's Share": {
+    "name": "High West The Prisoner's Share",
+    "aliases": [
+      "high west the prisoner's share",
+      "prisoners share"
+    ],
+    "proof": 102,
+    "style": "Blended whiskey",
+    "distillery": "High West",
+    "msrp": 175,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, aged 4-12 years.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "WhistlePig Boss Hog XIII The Golden Pharaoh": {
+    "name": "WhistlePig Boss Hog XIII The Golden Pharaoh",
+    "aliases": [
+      "whistlepig boss hog xiii the golden pharaoh",
+      "boss hog 13",
+      "boss hog xiii",
+      "golden pharaoh"
+    ],
+    "proof": "Varies by barrel, 102.6-105.6",
+    "style": "Honey barrel-finished rye",
+    "distillery": "WhistlePig",
+    "msrp": 600,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "WhistlePig 12 Year Maple Crème Brûlée": {
+    "name": "WhistlePig 12 Year Maple Crème Brûlée",
+    "aliases": [
+      "whistlepig 12 year maple crème brûlée",
+      "whistlepig creme brulee",
+      "whistlepig maple creme brulee"
+    ],
+    "proof": 86,
+    "style": "Maple barrel-finished rye",
+    "distillery": "WhistlePig",
+    "msrp": 124.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 12 years old.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Pinhook Vertical Series 11 Year Bourbon": {
+    "name": "Pinhook Vertical Series 11 Year Bourbon",
+    "aliases": [
+      "pinhook vertical series 11 year bourbon",
+      "pinhook 11",
+      "pinhook vertical 11"
+    ],
+    "proof": 114.4,
+    "style": "Bourbon",
+    "distillery": "Pinhook",
+    "msrp": 110,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 11 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Still Austin Tanager Cigar Blend 2026": {
+    "name": "Still Austin Tanager Cigar Blend 2026",
+    "aliases": [
+      "still austin tanager cigar blend 2026",
+      "still austin tanager",
+      "tanager cigar blend"
+    ],
+    "proof": 105.3,
+    "style": "Bourbon",
+    "distillery": "Still Austin",
+    "msrp": 150,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 2026 release, 7 years old.",
+    "source_url": "https://bourbonbossman.com/2026-bourbon-release-calendar/",
+    "release_year": 2026
+  },
+  "Old Bardstown Bottled-in-Bond": {
+    "name": "Old Bardstown Bottled-in-Bond",
+    "aliases": [
+      "old bardstown bottled-in-bond",
+      "old bardstown bib"
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond bourbon",
+    "distillery": "Willett",
+    "msrp": 25,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A bottled-in-bond bourbon long sold only in Kentucky. Willett plans to sell it nationally in 2027.",
+    "source_url": "https://thebourbonculture.com/bourbon-release-calendar/"
+  },
+  "Old Forester 1870 Original Batch": {
+    "name": "Old Forester 1870 Original Batch",
+    "aliases": [
+      "old forester 1870 original batch",
+      "old forester 1870",
+      "of 1870"
+    ],
+    "proof": 90,
+    "style": "Bourbon",
+    "distillery": "Brown-Forman",
+    "msrp": 45.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A bourbon from Brown-Forman.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/177676"
+  },
+  "Old Forester Rye": {
+    "name": "Old Forester Rye",
+    "aliases": [
+      "old forester rye"
+    ],
+    "proof": 100,
+    "style": "Rye",
+    "distillery": "Brown-Forman",
+    "msrp": 28.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A rye from Brown-Forman.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/177690"
+  },
+  "Old Forester King Ranch": {
+    "name": "Old Forester King Ranch",
+    "aliases": [
+      "old forester king ranch",
+      "king ranch"
+    ],
+    "proof": 105,
+    "style": "Bourbon",
+    "distillery": "Brown-Forman",
+    "msrp": 79.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A bourbon from Brown-Forman.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/183158"
+  },
+  "Old Forester Single Barrel Barrel Proof": {
+    "name": "Old Forester Single Barrel Barrel Proof",
+    "aliases": [
+      "old forester single barrel barrel proof",
+      "old forester sbbp",
+      "old forester barrel proof single barrel"
+    ],
+    "proof": "Varies by barrel",
+    "style": "Single barrel barrel proof bourbon",
+    "distillery": "Brown-Forman",
+    "msrp": 89.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A single barrel barrel proof bourbon from Brown-Forman.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178244"
+  },
+  "Old Forester Single Barrel Barrel Proof Rye": {
+    "name": "Old Forester Single Barrel Barrel Proof Rye",
+    "aliases": [
+      "old forester single barrel barrel proof rye"
+    ],
+    "proof": "Varies by barrel",
+    "style": "Single barrel barrel proof rye",
+    "distillery": "Brown-Forman",
+    "msrp": 89.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A single barrel barrel proof rye from Brown-Forman.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/183104"
+  },
+  "Knob Creek Rye Single Barrel Cask Strength": {
+    "name": "Knob Creek Rye Single Barrel Cask Strength",
+    "aliases": [
+      "knob creek rye single barrel cask strength"
+    ],
+    "proof": "Varies by barrel",
+    "style": "Single barrel rye",
+    "distillery": "Jim Beam",
+    "msrp": 59.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A single barrel rye from Jim Beam.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/182508"
+  },
+  "Jim Beam Black 7 Year": {
+    "name": "Jim Beam Black 7 Year",
+    "aliases": [
+      "jim beam black 7 year",
+      "jim beam black"
+    ],
+    "proof": 90,
+    "style": "Bourbon",
+    "distillery": "Jim Beam",
+    "msrp": 22.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 7-year bourbon from Jim Beam.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/182453"
+  },
+  "Old Grand-Dad 16 Year": {
+    "name": "Old Grand-Dad 16 Year",
+    "aliases": [
+      "old grand-dad 16 year",
+      "ogd 16",
+      "old grand dad 16"
+    ],
+    "proof": 100,
+    "style": "Bourbon",
+    "distillery": "Jim Beam",
+    "msrp": 194.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 16-year bourbon from Jim Beam.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/161002"
+  },
+  "Russell's Reserve 6 Year Rye": {
+    "name": "Russell's Reserve 6 Year Rye",
+    "aliases": [
+      "russell's reserve 6 year rye",
+      "russells reserve rye",
+      "russells 6 rye"
+    ],
+    "proof": 90,
+    "style": "Rye",
+    "distillery": "Wild Turkey",
+    "msrp": 44.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A rye from Wild Turkey.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/186077"
+  },
+  "Wild Turkey 81": {
+    "name": "Wild Turkey 81",
+    "aliases": [
+      "wild turkey 81"
+    ],
+    "proof": 81,
+    "style": "Bourbon",
+    "distillery": "Wild Turkey",
+    "msrp": 22.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A bourbon from Wild Turkey.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/177662"
+  },
+  "Elijah Craig Straight Rye": {
+    "name": "Elijah Craig Straight Rye",
+    "aliases": [
+      "elijah craig straight rye",
+      "elijah craig rye"
+    ],
+    "proof": 94,
+    "style": "Rye",
+    "distillery": "Heaven Hill",
+    "msrp": 34.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A rye from Heaven Hill.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/175394"
+  },
+  "Elijah Craig Toasted Rye": {
+    "name": "Elijah Craig Toasted Rye",
+    "aliases": [
+      "elijah craig toasted rye"
+    ],
+    "proof": 94,
+    "style": "Toasted barrel rye",
+    "distillery": "Heaven Hill",
+    "msrp": 44.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A toasted barrel rye from Heaven Hill.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/182351"
+  },
+  "Rittenhouse Rye": {
+    "name": "Rittenhouse Rye",
+    "aliases": [
+      "rittenhouse rye",
+      "rittenhouse"
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond rye",
+    "distillery": "Heaven Hill",
+    "msrp": 25.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A bottled-in-bond rye from Heaven Hill.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/182361"
+  },
+  "Pikesville Rye": {
+    "name": "Pikesville Rye",
+    "aliases": [
+      "pikesville rye",
+      "pikesville"
+    ],
+    "proof": 110,
+    "style": "Rye",
+    "distillery": "Heaven Hill",
+    "msrp": 59.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A rye from Heaven Hill.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/185792"
+  },
+  "Bernheim Original Wheat Whiskey": {
+    "name": "Bernheim Original Wheat Whiskey",
+    "aliases": [
+      "bernheim original wheat whiskey",
+      "bernheim",
+      "bernheim original"
+    ],
+    "proof": 90,
+    "style": "Wheat whiskey",
+    "distillery": "Heaven Hill",
+    "msrp": 34.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A wheat whiskey from Heaven Hill.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/175428"
+  },
+  "Four Roses Bourbon": {
+    "name": "Four Roses Bourbon",
+    "aliases": [
+      "four roses bourbon",
+      "four roses yellow label"
+    ],
+    "proof": 80,
+    "style": "Bourbon",
+    "distillery": "Four Roses",
+    "msrp": 22.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A bourbon from Four Roses.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/185956"
+  },
+  "Four Roses 100 Proof": {
+    "name": "Four Roses 100 Proof",
+    "aliases": [
+      "four roses 100 proof",
+      "four roses 100"
+    ],
+    "proof": 100,
+    "style": "Bourbon",
+    "distillery": "Four Roses",
+    "msrp": 29.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A bourbon from Four Roses.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/185958"
+  },
+  "Michter's US*1 Sour Mash": {
+    "name": "Michter's US*1 Sour Mash",
+    "aliases": [
+      "michter's us*1 sour mash",
+      "michters sour mash"
+    ],
+    "proof": 86,
+    "style": "Sour mash whiskey",
+    "distillery": "Michter's",
+    "msrp": 45.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A sour mash whiskey from Michter's.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178295"
+  },
+  "Michter's US*1 Unblended American Whiskey": {
+    "name": "Michter's US*1 Unblended American Whiskey",
+    "aliases": [
+      "michter's us*1 unblended american whiskey",
+      "michters american",
+      "michters american whiskey"
+    ],
+    "proof": 83.4,
+    "style": "American whiskey",
+    "distillery": "Michter's",
+    "msrp": 45.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "An American whiskey from Michter's.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178294"
+  },
+  "Michter's US*1 Toasted Barrel Finish Bourbon": {
+    "name": "Michter's US*1 Toasted Barrel Finish Bourbon",
+    "aliases": [
+      "michter's us*1 toasted barrel finish bourbon",
+      "michters toasted",
+      "michters toasted barrel",
+      "michters toasted bourbon"
+    ],
+    "proof": 91.4,
+    "style": "Toasted barrel-finished bourbon",
+    "distillery": "Michter's",
+    "msrp": 119.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A toasted barrel-finished bourbon from Michter's.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/185750"
+  },
+  "Angel's Envy Rye": {
+    "name": "Angel's Envy Rye",
+    "aliases": [
+      "angel's envy rye",
+      "angels envy rum finish rye"
+    ],
+    "proof": 100,
+    "style": "Rum-finished rye",
+    "distillery": "Angel's Envy",
+    "msrp": 79.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A rum-finished rye from Angel's Envy.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/168130"
+  },
+  "Angel's Envy Triple Oak": {
+    "name": "Angel's Envy Triple Oak",
+    "aliases": [
+      "angel's envy triple oak"
+    ],
+    "proof": 80,
+    "style": "Bourbon",
+    "distillery": "Angel's Envy",
+    "msrp": 69.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A bourbon from Angel's Envy.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/163848"
+  },
+  "Woodford Reserve Rye": {
+    "name": "Woodford Reserve Rye",
+    "aliases": [
+      "woodford reserve rye"
+    ],
+    "proof": 90.4,
+    "style": "Rye",
+    "distillery": "Woodford Reserve",
+    "msrp": 39.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A rye from Woodford Reserve.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/175930"
+  },
+  "Woodford Reserve Wheat": {
+    "name": "Woodford Reserve Wheat",
+    "aliases": [
+      "woodford reserve wheat"
+    ],
+    "proof": 90.4,
+    "style": "Wheat whiskey",
+    "distillery": "Woodford Reserve",
+    "msrp": 39.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A wheat whiskey from Woodford Reserve.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/175943"
+  },
+  "Jack Daniel's Single Barrel Select": {
+    "name": "Jack Daniel's Single Barrel Select",
+    "aliases": [
+      "jack daniel's single barrel select",
+      "jack daniels single barrel"
+    ],
+    "proof": 94,
+    "style": "Single barrel Tennessee whiskey",
+    "distillery": "Jack Daniel's",
+    "msrp": 54.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A single barrel Tennessee whiskey from Jack Daniel's.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/179499"
+  },
+  "Jack Daniel's Bonded Triple Mash": {
+    "name": "Jack Daniel's Bonded Triple Mash",
+    "aliases": [
+      "jack daniel's bonded triple mash",
+      "jack daniels triple mash"
+    ],
+    "proof": 100,
+    "style": "Blended straight whiskey",
+    "distillery": "Jack Daniel's",
+    "msrp": 39.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A blended straight whiskey from Jack Daniel's.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/177657"
+  },
+  "Jack Daniel's Old No. 7": {
+    "name": "Jack Daniel's Old No. 7",
+    "aliases": [
+      "jack daniel's old no. 7",
+      "jack daniels",
+      "jack daniels black label"
+    ],
+    "proof": 80,
+    "style": "Tennessee whiskey",
+    "distillery": "Jack Daniel's",
+    "msrp": 28.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A Tennessee whiskey from Jack Daniel's.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/187641"
+  },
+  "Eagle Rare 25 Year": {
+    "name": "Eagle Rare 25 Year",
+    "aliases": [
+      "eagle rare 25 year",
+      "eagle rare 25",
+      "er25"
+    ],
+    "proof": 101,
+    "style": "Bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 9999.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A 25-year bourbon from Buffalo Trace.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/176395"
+  },
+  "Double Eagle Very Rare": {
+    "name": "Double Eagle Very Rare",
+    "aliases": [
+      "double eagle very rare",
+      "devr"
+    ],
+    "proof": 90,
+    "style": "Bourbon",
+    "distillery": "Buffalo Trace",
+    "msrp": 2999.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A bourbon from Buffalo Trace.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/174516"
+  },
+  "Van Winkle Family Reserve Rye 13 Year": {
+    "name": "Van Winkle Family Reserve Rye 13 Year",
+    "aliases": [
+      "van winkle family reserve rye 13 year",
+      "van winkle rye",
+      "pappy rye"
+    ],
+    "proof": 95.6,
+    "style": "Rye",
+    "distillery": "Buffalo Trace",
+    "msrp": 299.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A rye from Buffalo Trace.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178079"
+  },
+  "Sazerac Rye Full Proof": {
+    "name": "Sazerac Rye Full Proof",
+    "aliases": [
+      "sazerac rye full proof",
+      "sazerac full proof"
+    ],
+    "proof": 125,
+    "style": "Full proof rye",
+    "distillery": "Buffalo Trace",
+    "msrp": 39.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A full proof rye from Buffalo Trace.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/186789"
+  },
+  "Penelope Four Grain": {
+    "name": "Penelope Four Grain",
+    "aliases": [
+      "penelope four grain",
+      "penelope bourbon"
+    ],
+    "proof": 80,
+    "style": "Four grain bourbon",
+    "distillery": "Penelope",
+    "msrp": 34.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A four grain bourbon from Penelope.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/180677"
+  },
+  "Penelope Toasted": {
+    "name": "Penelope Toasted",
+    "aliases": [
+      "penelope toasted",
+      "penelope toasted series"
+    ],
+    "proof": 100,
+    "style": "Toasted barrel-finished bourbon",
+    "distillery": "Penelope",
+    "msrp": 59.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A toasted barrel-finished bourbon from Penelope.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/180675"
+  },
+  "Penelope Wheated": {
+    "name": "Penelope Wheated",
+    "aliases": [
+      "penelope wheated"
+    ],
+    "proof": 95,
+    "style": "Wheated bourbon",
+    "distillery": "Penelope",
+    "msrp": 39.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A wheated bourbon from Penelope.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/180683"
+  },
+  "Willett Wheated 8 Year": {
+    "name": "Willett Wheated 8 Year",
+    "aliases": [
+      "willett wheated 8 year",
+      "willett wheated"
+    ],
+    "proof": 108,
+    "style": "Wheated bourbon",
+    "distillery": "Willett",
+    "msrp": 265.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "An 8-year wheated bourbon from Willett.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/168422"
+  },
+  "Jefferson's Reserve": {
+    "name": "Jefferson's Reserve",
+    "aliases": [
+      "jefferson's reserve"
+    ],
+    "proof": 96,
+    "style": "Bourbon",
+    "distillery": "Jefferson's",
+    "msrp": 59.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "An 8-year bourbon from Jefferson's.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/186944"
+  },
+  "Jefferson's Very Small Batch": {
+    "name": "Jefferson's Very Small Batch",
+    "aliases": [
+      "jefferson's very small batch",
+      "jeffersons",
+      "jeffersons small batch"
+    ],
+    "proof": 82.3,
+    "style": "Bourbon",
+    "distillery": "Jefferson's",
+    "msrp": 39.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A bourbon from Jefferson's.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/178660"
+  },
+  "Barrell Bourbon Cigar Blend": {
+    "name": "Barrell Bourbon Cigar Blend",
+    "aliases": [
+      "barrell bourbon cigar blend",
+      "barrell cigar blend"
+    ],
+    "proof": 111.2,
+    "style": "Cask strength bourbon",
+    "distillery": "Barrell Craft Spirits",
+    "msrp": 79.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A cask strength bourbon from Barrell Craft Spirits.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/187576"
+  },
+  "Heaven Hill Heritage Collection 19 Year": {
+    "name": "Heaven Hill Heritage Collection 19 Year",
+    "aliases": [
+      "heaven hill heritage collection 19 year",
+      "heaven hill heritage 19"
+    ],
+    "proof": 100,
+    "style": "Bourbon",
+    "distillery": "Heaven Hill",
+    "msrp": 299.95,
+    "msrp_source": "NC state price list, Aug 2026",
+    "description": "A bourbon from Heaven Hill.",
+    "source_url": "https://abc2.nc.gov/Pricing/ViewItemDetails/175340"
   }
 }
