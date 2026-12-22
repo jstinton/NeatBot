@@ -91,28 +91,42 @@ def test_ties_share_the_crown_and_the_current_season_has_none(db):
     assert asyncio.run(s.crowns(db, 9, 3, march)) == []
 
 
-def test_podium_ties():
-    assert s.podium([("1", 5), ("2", 5), ("3", 4), ("4", 1)]).splitlines() == [
-        "🥇 <@1> with **5**", "🥇 <@2> with **5**", "🥉 <@3> with **4**",
+def test_ranking_ties():
+    assert s.rankings([("1", 5), ("2", 5), ("3", 4), ("4", 1)]).splitlines() == [
+        "1. <@1>, 5 bottles. Meets expectations.", "1. <@2>, 5 bottles. Meets expectations.",
+        "3. <@3>, 4 bottles. Has been spoken to.",
     ]
 
 
-def test_opening_post_crowns_the_last_period(db):
+def memo(db, season):
+    embed = asyncio.run(s.season_post(db, 9, season))["embed"]
+    assert len(embed) < 6000 and all(len(field.value) <= 1024 for field in embed.fields)
+    return embed.title, embed.description, {field.name: field.value for field in embed.fields}
+
+
+def test_memo_recognizes_the_last_period(db):
     log(db, ("1", JAN - SECOND), ("2", JAN), ("2", JAN, "Weller 12 Year"), ("2", JAN, "Weller 12 Year"), ("3", JAN, "Weller 12 Year"))
-    first = asyncio.run(s.season_post(db, 9, 202701))
-    assert "SEASONS START" in first["embed"].title and "<@1>" in first["embed"].fields[0].value
-    assert first["embed"].fields[0].name == "🏆 2026 champion"
+    title, text, _ = memo(db, 202701)
+    assert title == "MEMO: Hunter of the Year" and "<@1>, who logged 1 bottle in 2026" in text and "monthly reviews" in text
 
-    second = asyncio.run(s.season_post(db, 9, 202702))["embed"]
-    assert "FEBRUARY 2027" in second.title and "<@2>" in second.fields[0].value
-    assert second.fields[1].value == "4 bottles" and second.fields[2].value == "Weller 12 Year ×3"
+    title, text, fields = memo(db, 202702)
+    assert title == "MEMO: Hunter of the Month" and "<@2>, who logged 3 bottles in January 2027" in text
+    assert "monthly reviews" not in text
+    assert fields["Department output"] == "4 bottles" and fields["Most processed item"] == "Weller 12 Year (3)"
+    assert fields["Next review period"].startswith("February 2027 is now open")
 
 
-def test_a_quiet_month_and_a_new_year(db):
-    log(db, ("1", JAN), ("2", datetime(2027, 12, 5, tzinfo=UTC)))
-    assert not asyncio.run(s.season_post(db, 9, 202704))["embed"].fields
-    names = [field.name for field in asyncio.run(s.season_post(db, 9, 202801))["embed"].fields]
-    assert names[0] == "🏆 December 2027 Season champion" and names[-1] == "🎖️ 2027 yearly podium"
+def test_memo_for_a_tie_a_quiet_month_and_a_new_year(db):
+    log(db, ("1", JAN), ("4", JAN), ("2", datetime(2027, 12, 5, tzinfo=UTC)))
+    assert "<@1>, <@4>" in memo(db, 202702)[1]
+    assert "plant by the printer" in memo(db, 202704)[1]
+    _, text, fields = memo(db, 202801)
+    assert "<@2>" in text and "Annual review, 2027" in fields
+
+
+def test_every_month_has_its_own_reward():
+    assert len({s.recognition([("1", 3)], 202700 + month) for month in range(1, 13)}) == 12
+    assert len({s.REWARDS[month % len(s.REWARDS)] for month in range(1, 13)}) == 12
 
 
 def test_monthly_post_goes_out_once_and_retries(db):
