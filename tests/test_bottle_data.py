@@ -123,6 +123,8 @@ def test_dollars():
     ("jack daniels", "Jack Daniel's Old No. 7"),
     ("knob creek 12", "Knob Creek 12 Year"),
     ("four roses single barrel", "Four Roses Single Barrel"),
+    ("michters rye", "Michter's US*1 Rye"),
+    ("michters barrel strength rye", "Michter's US*1 Barrel Strength Rye"),
     ("jd heroes rye", "Jack Daniel's Heroes Selection Barrel Proof Rye 2026"),
     ("oak encore", "Bardstown Bourbon Company Oak Encore"),
     ("stranahan's snowflake", "Stranahan's Snowflake Mt. Lincoln"),
