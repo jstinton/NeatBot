@@ -137,6 +137,15 @@ def test_every_nawr_and_yawr_is_spelled_out():
     assert reaction_to("saw some Pappy", cog) == "🚨"  # neither uses up the channel's turn
 
 
+def test_every_blantons_gets_a_horse_and_a_potato():
+    cog = make_cog()
+    for text in ("Blantons", "found BLANTON'S today", "anyone have Blanton’s Gold?", "blanton", "pappy or blantons"):
+        assert all_reactions(text, cog) == ["🐴", "🥔"]
+    assert all_reactions("Blanton's for $400", cog) == ["🐴", "🥔", "💀"]  # still gets its price verdict
+    assert all_reactions("nawr, no blantons", cog) == ["❌", "👎", "🇳", "🇦", "🇼", "🇷", "🐴", "🥔"]
+    assert all_reactions("raffle: Blanton's", cog) == []
+
+
 def test_yawr_stops_if_a_reaction_is_refused():
     message = post("yawr")
     message.add_reaction.side_effect = discord.HTTPException(MagicMock(status=403), "no")
