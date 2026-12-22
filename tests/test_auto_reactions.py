@@ -73,7 +73,7 @@ def test_quiet_places():
     for channel in (place("tracker"), place("📦orders"), place("mod-chat"), place("thread", parent=place("orders")), place("x", category=place("Admin"))):
         assert reaction_to("saw some Pappy", channel=channel) is None
     assert reaction_to("saw some Pappy", channel=place("modern-whiskey")) == "🚨"
-    assert reaction_to("Nawrrr", channel=place("admin-bot-testing", category=place("Admin"))) == "❌"
+    assert reaction_to("Nawrrr", channel=place("admin-bot-testing", category=place("Admin"))) == "🇷"
     assert reaction_to("Nawrrr", channel=place("admin-chat")) is None
     assert reaction_to("saw some Pappy", is_bot=True) is None
 
@@ -119,24 +119,22 @@ def test_missing_permission_is_harmless():
     asyncio.run(make_cog().on_message(message))
 
 
-def test_every_nawr_gets_an_x():
-    cog = make_cog()
-    for text in ("nawr", "NAWRRRRRR", "naaawrrr dude", "nawwwr.", "naur", "nawr, pappy is mid"):
-        assert reaction_to(text, cog) == "❌"
-    for text in ("naw", "gnawr", "nawrth", "nah"):
-        assert reaction_to(text, cog) is None
-    assert reaction_to("saw some Pappy", cog) == "🚨"  # a nawr doesn't use up the channel's turn
+def all_reactions(text, cog):
+    message = post(text)
+    asyncio.run(cog.on_message(message))
+    return [call.args[0] for call in message.add_reaction.call_args_list]
 
 
-def test_every_yawr_is_spelled_out():
+def test_every_nawr_and_yawr_is_spelled_out():
     cog = make_cog()
+    for text in ("nawr", "NAWRRRRRR", "naaawrrr dude", "nawwwr.", "naur", "nawr, pappy is mid", "yawr or nawr"):
+        assert all_reactions(text, cog) == ["❌", "👎", "🇳", "🇦", "🇼", "🇷"]
     for text in ("yawr", "YAWRRRR", "yaaawr dude", "yaur"):
-        message = post(text)
-        asyncio.run(cog.on_message(message))
-        assert [call.args[0] for call in message.add_reaction.call_args_list] == ["✅", "👍", "🇾", "🇦", "🇼", "🇷"]
-    for text in ("yaw", "yawn", "your", "yard", "raffle: yawr if you're in"):
-        assert reaction_to(text, cog) is None
+        assert all_reactions(text, cog) == ["✅", "👍", "🇾", "🇦", "🇼", "🇷"]
+    for text in ("naw", "gnawr", "nawrth", "nah", "yaw", "yawn", "your", "yard", "raffle: yawr if you're in"):
+        assert all_reactions(text, cog) == []
     assert reaction_to("yawr", cog, channel=place("mod-chat")) is None
+    assert reaction_to("saw some Pappy", cog) == "🚨"  # neither uses up the channel's turn
 
 
 def test_yawr_stops_if_a_reaction_is_refused():
