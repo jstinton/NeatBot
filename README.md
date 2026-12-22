@@ -92,6 +92,8 @@ listed in older posts, then takes the voter IDs off them. Without a volume, post
 
 ## Easter Eggs
 
+Say "slurp" to rate a pour from 1 to 5 slurps: only the person who said it can vote, and the rating is posted to the channel.
+
 Secret phrases, Golden Pours, the Angel's Share, Tater Court (react 🥔 enough times) and `/wrapped` live in `easter_eggs.py`. `TATER_COURT_VOTES` sets how many potatoes start a trial. `CHAT_TRIGGER_COOLDOWN_SECONDS` sets how often each chat image can repeat in a channel.
 
 ## Tests
