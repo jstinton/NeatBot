@@ -36,7 +36,10 @@ COURT_VOTES = max(1, int(os.getenv("TATER_COURT_VOTES", "5")))
 COURT_MAX_AGE = timedelta(days=7)
 GOLD = discord.Color.from_str("#C9973A")
 
-LAST_CALL = re.compile(r"\blast call\b", re.IGNORECASE)
+# Only when it's the whole message, so "when is last call?" gets left alone.
+LAST_CALL = re.compile(r"^[^\w?]*last call[^\w?]*$", re.IGNORECASE)
+SLURP = re.compile(r"\bslurp(?:s|y|ed|ing|ers?)?\b", re.IGNORECASE)
+WHAT_TO_OPEN = re.compile(r"\bwhat (?:should|do|shall) (?:i|we) (?:open|pour|crack)\b", re.IGNORECASE)
 WORTH_IT = re.compile(r"\bis (?:it|this|that) worth it\b", re.IGNORECASE)
 PAPPY = re.compile(r"\bpappy\b", re.IGNORECASE)
 DONE_BUYING = re.compile(r"\bi(?:'?m| am) (?:so )?done buying (?:bottles?|bourbon|whiske?y)\b", re.IGNORECASE)
@@ -64,6 +67,89 @@ PAPPY_LINES = [
     "A member has uttered the P-word. Secondary prices rose $200 while you read this.",
     "Everyone remain calm. It's probably an empty bottle on an auction site. It is *always* an empty bottle.",
     "Grown adults are now refreshing a lottery page. Stay indoors. Hydrate. Open some Weller.",
+]
+SLURP_IMAGE = Path(__file__).parent / "assets" / "slurp.png"
+SLURP_SECONDS = 300  # how often one member can start a rating in a channel
+SLURP_EXPIRES = 900  # an unanswered prompt cleans itself up
+SLURP_LINES = {
+    1: [
+        "One slurp, and it was a mistake. The sink got the rest, and the sink has filed a complaint.",
+        "That wasn't a slurp, that was a flinch.",
+        "One. It needs an apology, not a Glencairn.",
+    ],
+    2: [
+        "Two slurps. The second was only to confirm the first one was real.",
+        "A strong candidate for the \"guests I don't like\" shelf.",
+        "Two. Add Coke, tell no one, move on with your life.",
+    ],
+    3: [
+        "Three slurps. Perfectly fine, like a rental car.",
+        "Not mad, not moaning. Just sitting there, being whiskey.",
+        "Three. You'd finish it, but you wouldn't text anybody about it.",
+    ],
+    4: [
+        "Four slurps! Somebody's lips are buzzing and it isn't just the proof.",
+        "Four. You checked how much was left in the bottle, didn't you?",
+        "One slurp shy of making the rest of the room uncomfortable.",
+    ],
+    5: [
+        "FIVE SLURPS. Get a napkin. Get two. Have some dignity.",
+        "FIVE. That glass has been licked clean and it would like a moment alone.",
+        "Full slurpage achieved. The neighbors heard it. The neighbors want a pour.",
+    ],
+}
+NOT_YOUR_SLURP = [
+    "Hands off. This isn't your slurp.",
+    "Say the word yourself if you want to rate something. This one's taken.",
+    "You can't slurp from someone else's glass. Well, you can, but we've talked about it.",
+]
+# (name, pattern, cooldown in seconds, odds of 1 in N, replies)
+QUIPS = [
+    ("one-bottle", re.compile(r"\bjust one bottle\b(?! left)", re.IGNORECASE), 900, 1, [
+        "Noted. We'll set out four chairs.",
+        "\"Just one bottle\" is how every one of these basements started.",
+        "One bottle. And one for the bunker. And one in case the first one gets lonely.",
+    ]),
+    ("spouse", re.compile(r"\bdon'?t tell (?:my|the) (?:wife|husband|spouse|wifey|hubby)\b", re.IGNORECASE), 900, 1, [
+        "This message has been forwarded to your spouse.",
+        "Too late. They've known since the second shelf.",
+        "Your secret is safe with me and everyone else in this channel.",
+    ]),
+    ("on-sale", re.compile(r"\bit was on sale\b", re.IGNORECASE), 900, 1, [
+        "Congratulations on saving $20 by spending $180.",
+        "At this rate you'll save yourself right into a second mortgage.",
+        "So is the treadmill, and yet here we are.",
+    ]),
+    ("a-guy", re.compile(r"\bi(?:'?ve)? (?:have|got|know) a guy\b", re.IGNORECASE), 900, 1, [
+        "Everybody has a guy. The guy has 40 guys.",
+        "Your guy told my guy he doesn't know you.",
+        "Does your guy know he's your guy, or do you just buy a lot of Fireball in front of him?",
+    ]),
+    ("ankles", re.compile(r"\bankles?\b", re.IGNORECASE), 900, 1, [
+        "Sir, this is a whiskey server.",
+        "Cover those up. There are taters present.",
+        "Ankles have been mentioned. Everyone please look at your own.",
+    ]),
+    ("smooth", re.compile(r"\bsmooth\b", re.IGNORECASE), 1800, 4, [
+        "Tasting note rejected. Please resubmit with a noun.",
+        "\"Smooth\" is a texture for countertops.",
+        "Smooth. And the nose, was it *smelly*?",
+    ]),
+    ("tater", re.compile(r"\btaters?\b", re.IGNORECASE), 1800, 5, [
+        "It takes one to know one.",
+        "Bold word from someone with that many unopened bottles.",
+        "Careful. The potatoes have a court here.",
+    ]),
+]
+OPEN_LINES = [
+    "Open **{}**. Don't argue with me.",
+    "**{}**. If you don't own it, that sounds like a you problem.",
+    "The barrel has spoken: **{}**. Put the other one down.",
+]
+OPEN_AGAIN_LINES = [
+    "I already said **{}**. Did you want an answer or an audience?",
+    "Still **{}**. Asking again doesn't make it a different bottle.",
+    "**{}**. Same as last time. Get a glass.",
 ]
 CRIMES = [
     "Aggravated Tatering in the First Degree",
@@ -133,9 +219,73 @@ def scheduled_posts(now: datetime):
     return due
 
 
+def slurp_embed(title: str, text: str):
+    embed = discord.Embed(title=title, description=text, color=discord.Color.from_str("#8E1B1B"))
+    embed.set_image(url="attachment://slurp.png")
+    return embed
+
+
+class SlurpButton(
+    discord.ui.DynamicItem[discord.ui.Button], template=r"slurp:(?P<user_id>\d+):(?P<score>[1-5])"
+):
+    answered: set[int] = set()  # prompts being posted, so a double click can't post twice
+
+    def __init__(self, user_id: int, score: int):
+        super().__init__(discord.ui.Button(
+            label=str(score), emoji="👅", style=discord.ButtonStyle.danger, custom_id=f"slurp:{user_id}:{score}"
+        ))
+        self.user_id, self.score = user_id, score
+
+    @classmethod
+    async def from_custom_id(cls, interaction, item, match):
+        return cls(int(match["user_id"]), int(match["score"]))
+
+    async def callback(self, interaction: discord.Interaction):
+        if interaction.user.id != self.user_id:
+            await interaction.response.send_message(random.choice(NOT_YOUR_SLURP), ephemeral=True)
+            return
+
+        await interaction.response.defer()
+        prompt = interaction.message
+
+        if prompt.id in self.answered:
+            return
+
+        self.answered.add(prompt.id)
+
+        try:
+            await interaction.channel.send(
+                embed=slurp_embed(
+                    f"{'👅' * self.score} {self.score} out of 5 slurps",
+                    f"{interaction.user.mention} has rated the pour.\n\n**{random.choice(SLURP_LINES[self.score])}**",
+                ),
+                file=discord.File(SLURP_IMAGE, filename="slurp.png"),
+            )
+        except discord.HTTPException as error:
+            self.answered.discard(prompt.id)
+            print(f"Could not post a slurp rating: {error}")
+            await interaction.followup.send("That rating got stuck in my throat. Try again.", ephemeral=True)
+            return
+
+        try:
+            await prompt.delete()
+        except discord.HTTPException:
+            pass
+
+
+def slurp_view(user_id: int):
+    view = discord.ui.View(timeout=None)
+
+    for score in SLURP_LINES:
+        view.add_item(SlurpButton(user_id, score))
+
+    return view
+
+
 class EasterEggCog(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
+        self.told_to_open: dict[int, tuple] = {}  # user id: (bottle, when)
         self.task: Optional[asyncio.Task] = None
         self.last_used: dict[tuple, float] = {}
         self.state = {"dry": {}, "golden": {}, "tried": [], "posted": []}
@@ -202,6 +352,16 @@ class EasterEggCog(commands.Cog):
 
         if DONE_BUYING.search(text):
             await self.done_buying(message)
+        elif SLURP.search(text) and self.ready(channel_id, f"slurp-{message.author.id}", SLURP_SECONDS):
+            await message.reply(
+                embed=slurp_embed("How many slurps was the pour?", f"{message.author.mention}, pick 1 to 5. Be honest."),
+                file=discord.File(SLURP_IMAGE, filename="slurp.png"),
+                view=slurp_view(message.author.id),
+                delete_after=SLURP_EXPIRES,
+                mention_author=False,
+            )
+        elif WHAT_TO_OPEN.search(text) and self.ready(channel_id, f"open-{message.author.id}", 15):
+            await message.reply(self.what_to_open(message.author.id), mention_author=False)
         elif LAST_CALL.search(text) and self.ready(channel_id, "last-call", 600):
             await self.last_call(message)
         elif WORTH_IT.search(text) and self.ready(channel_id, "worth-it", 60):
@@ -209,9 +369,25 @@ class EasterEggCog(commands.Cog):
         elif PAPPY.search(text) and self.ready(channel_id, "pappy", 1800):
             await message.channel.send(f"🚨🥔 **TATER ALERT** 🥔🚨\n{random.choice(PAPPY_LINES)}")
         else:
+            for name, pattern, seconds, odds, lines in QUIPS:
+                if pattern.search(text) and random.randrange(odds) == 0 and self.ready(channel_id, name, seconds):
+                    await message.reply(random.choice(lines), mention_author=False)
+                    return True
+
             return False
 
         return True
+
+    def what_to_open(self, user_id: int):
+        """A random bottle. Asking again within the hour gets the same answer and some attitude."""
+        bottle, when = self.told_to_open.get(user_id, (None, 0))
+
+        if bottle and time.monotonic() - when < 3600:
+            return random.choice(OPEN_AGAIN_LINES).format(bottle)
+
+        bottle = random.choice(self.pour_list())
+        self.told_to_open[user_id] = (bottle, time.monotonic())
+        return random.choice(OPEN_LINES).format(bottle)
 
     async def last_call(self, message: discord.Message):
         sign = await message.channel.send("💡 **LAST CALL!** 💡")
@@ -508,4 +684,5 @@ class EasterEggCog(commands.Cog):
 
 
 async def setup(bot: commands.Bot):
+    bot.add_dynamic_items(SlurpButton)
     await bot.add_cog(EasterEggCog(bot))
