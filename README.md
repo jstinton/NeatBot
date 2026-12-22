@@ -98,6 +98,10 @@ Say "slurp" to rate a pour from 1 to 5 slurps: only the person who said it can v
 
 Secret phrases, Golden Pours, the Angel's Share, Tater Court (react 🥔 enough times) and `/wrapped` live in `easter_eggs.py`. `TATER_COURT_VOTES` sets how many potatoes start a trial. `CHAT_TRIGGER_COOLDOWN_SECONDS` sets how often each chat image can repeat in a channel.
 
+## Reactions
+
+NeatBot sometimes adds an emoji to a member's post (`auto_reactions.py`): 🔥 or 💀 when a post names one bottle and one price, an emoji for words like "Malört", ❌ on every "nawr", 🥃 on haul photos, the same emoji once three members have used it, and 👀 on about 1 post in 100. It stays off bad news, votes and raffles, the allocation tracker, and channels with a word from `REACTION_SKIP_WORDS` in their name. It needs **Add Reactions** and **Read Message History**. Set `AUTO_REACTIONS=off` to stop it.
+
 ## Tests
 
 ```sh
