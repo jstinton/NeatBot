@@ -1,0 +1,222 @@
+import asyncio
+import os
+import tempfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import AsyncMock, MagicMock
+
+import discord
+import pytest
+
+import test_fixes  # noqa: F401  sets a test token and temp databases before bot is imported
+import bot
+
+os.environ["EASTER_EGG_STATE_PATH"] = str(Path(tempfile.mkdtemp()) / "eggs.json")
+
+import easter_eggs as eggs  # noqa: E402
+
+UTC = timezone.utc
+
+
+@pytest.fixture(autouse=True)
+def clean(monkeypatch):
+    eggs.STATE_PATH.unlink(missing_ok=True)
+    bot._chat_trigger_last_sent.clear()
+    real_sleep = asyncio.sleep
+    monkeypatch.setattr(eggs.asyncio, "sleep", lambda seconds: real_sleep(0))
+    monkeypatch.setattr(eggs.random, "randrange", lambda odds: 1)  # no lucky rolls unless a test asks
+
+
+def make_cog(**kwargs):
+    fake = MagicMock(bottles={"RR15": {}}, allocation_db_path=bot.ALLOCATION_DB_PATH, **kwargs)
+    fake.is_tracker_channel = lambda channel: channel.name == "tracker"
+    return eggs.EasterEggCog(fake)
+
+
+def make_message(text, author=7, channel="general"):
+    message = MagicMock(content=text, reply=AsyncMock(), reactions=[])
+    message.author.id, message.author.bot, message.author.mention = author, False, f"<@{author}>"
+    message.author.display_name = "Tater"
+    message.guild.id = 9
+    message.channel.id, message.channel.name = 5, channel
+    message.channel.send = AsyncMock(return_value=MagicMock(edit=AsyncMock()))
+    return message
+
+
+def say(cog, text, **kwargs):
+    message = make_message(text, **kwargs)
+    asyncio.run(cog.on_message(message))
+    return message
+
+
+def test_phrases():
+    cog = make_cog()
+    assert "TATER ALERT" in say(cog, "saw a Pappy today").channel.send.call_args.args[0]
+    assert "Magic Barrel" in say(cog, "is it worth it?").reply.call_args.args[0]
+    sign = say(cog, "Last call!").channel.send.return_value
+    assert "LAST CALL" in sign.edit.call_args.kwargs["content"]
+
+
+def test_phrases_have_a_cooldown():
+    cog = make_cog()
+    say(cog, "pappy")
+    say(cog, "pappy again").channel.send.assert_not_called()
+
+
+def test_ordinary_chat_and_the_tracker_channel_stay_quiet():
+    cog = make_cog()
+
+    for text, channel in [("nice pour", "general"), ("got a pappy", "tracker"), ("lastcall pappyland", "general")]:
+        message = say(cog, text, channel=channel)
+        message.channel.send.assert_not_called()
+        message.reply.assert_not_called()
+
+
+def test_done_buying_counter_survives_a_restart_and_resets_on_a_purchase():
+    message = say(make_cog(), "I’m done buying bottles")
+    assert "0 days" in message.reply.call_args.args[0]
+    cog = make_cog()
+    started = datetime.now(UTC) - timedelta(days=3, hours=1)
+    assert "7" in cog.state["dry"]["9"]
+    cog.state["dry"]["9"]["7"] = started.isoformat()
+    message.channel.guild.id = 9
+    asyncio.run(cog.on_allocation_logged(message.channel, message.author, "RR15"))
+    assert "3 days" in message.channel.send.call_args.args[0]
+    message.channel.send.reset_mock()
+    asyncio.run(cog.on_allocation_logged(message.channel, message.author, "RR15"))
+    message.channel.send.assert_not_called()
+
+
+def test_golden_pour(monkeypatch):
+    monkeypatch.setattr(eggs.random, "randrange", lambda odds: 0)
+    cog = make_cog()
+    assert "GOLDEN POUR" in say(cog, "hello").reply.call_args.kwargs["embed"].title
+    say(cog, "hello again")
+    assert make_cog().state["golden"]["9"]["7"] == 2
+
+
+async def log_bottles(guild_id, entries):
+    await bot.init_allocation_db()
+
+    for user, bottle in entries:
+        await bot.save_confirmed_allocation({
+            "guild_id": str(guild_id), "channel_id": "1", "user_id": str(user), "username": "x",
+            "bottle_name": bottle, "original_message": "", "message_id": "1",
+        })
+
+
+def test_angels_share_gives_everything_back(monkeypatch):
+    monkeypatch.setattr(eggs.random, "randrange", lambda odds: 0)
+    message = make_message("")
+    message.channel.guild.id = 71
+
+    async def run():
+        await log_bottles(71, [(7, "A")] * 10)
+        cog = make_cog()
+        await cog.on_allocation_logged(message.channel, message.author, "A")
+        return (await cog.year_stats(71, bot.allocation_year(), 7))["total"]
+
+    assert asyncio.run(run()) == 10
+    assert "9.80" in message.channel.send.call_args.args[0]
+    assert "restored: **10**" in message.channel.send.return_value.edit.call_args.kwargs["content"]
+
+
+def react(cog, message, voters, message_id):
+    reaction = MagicMock(count=len(voters), emoji="🥔")
+
+    async def users():
+        for voter in voters:
+            yield MagicMock(id=voter, bot=False)
+
+    reaction.users = users
+    message.reactions = [reaction]
+    cog.bot.get_channel.return_value.fetch_message = AsyncMock(return_value=message)
+    payload = MagicMock(emoji="🥔", guild_id=9, message_id=message_id, channel_id=5)
+    asyncio.run(cog.on_raw_reaction_add(payload))
+
+
+def test_tater_court():
+    cog, message = make_cog(), make_message("look at my shelf")
+    fresh = discord.utils.time_snowflake(datetime.now(UTC))
+    react(cog, message, [1, 2, 3, 4], fresh)
+    react(cog, message, [1, 2, 3, 4, 7], fresh)  # the author's own potato does not count
+    message.reply.assert_not_called()
+    react(cog, message, [1, 2, 3, 4, 5], fresh)
+    react(cog, message, [1, 2, 3, 4, 5, 6], fresh)
+    assert message.reply.await_count == 1
+    old = discord.utils.time_snowflake(datetime.now(UTC) - timedelta(days=30))
+    react(cog, message, [1, 2, 3, 4, 5], old)
+    assert message.reply.await_count == 1
+
+
+def test_wrapped():
+    async def run():
+        await log_bottles(72, [(7, "Stagg"), (7, "RR15"), (7, "RR15"), (8, "Blanton's")])
+        cog, year = make_cog(), bot.allocation_year()
+        user = MagicMock(id=7, mention="<@7>")
+        nobody = MagicMock(id=99, mention="<@99>")
+        return [
+            await cog.personal_wrapped(72, user, year), await cog.personal_wrapped(72, nobody, year),
+            await cog.server_wrapped(72, year), await cog.server_wrapped(73, year),
+        ]
+
+    mine, nobody, server, empty = asyncio.run(run())
+    fields = {field.name: field.value for field in mine.fields}
+    assert fields["🥃 Bottles logged"] == "**3** (2 different)"
+    assert fields["❤️ Top bottle"] == "RR15 ×2"
+    assert fields["🏆 Server rank"] == "#1 of 2"
+    assert "Casual Spud" in fields["Your tater level"]
+    assert "zero" in nobody.description
+    assert "<@7> — **3**" in next(f.value for f in server.fields if "hunters" in f.name)
+    assert len(empty.fields) == 1
+
+
+def test_schedule():
+    friday = datetime(2027, 1, 8, 23, 0, tzinfo=UTC)  # 5pm in Chicago
+    assert eggs.scheduled_posts(friday - timedelta(seconds=1)) == []
+    assert eggs.scheduled_posts(friday) == [("friday", "2027-01-08")]
+    assert eggs.scheduled_posts(friday + timedelta(hours=2)) == []
+    assert eggs.scheduled_posts(datetime(2026, 12, 30, 18, tzinfo=UTC)) == [("wrapped", "2026-12-30")]
+
+
+def test_scheduled_post_goes_out_once():
+    channel = MagicMock(send=AsyncMock())
+    channel.name = "general"
+    guild = MagicMock(id=9, text_channels=[channel])
+    friday = datetime(2027, 1, 8, 23, 0, tzinfo=UTC)
+
+    for _ in range(2):
+        asyncio.run(make_cog(guilds=[guild]).post_due(friday))
+
+    assert channel.send.await_count == 1
+    assert "RR15" in channel.send.call_args.kwargs["embed"].description
+
+
+def test_april_fools():
+    assert bot.is_april_fools(datetime(2027, 4, 1, 12, tzinfo=UTC))
+    assert not bot.is_april_fools(datetime(2027, 4, 1, 4, tzinfo=UTC))  # still March 31 in Chicago
+
+
+def test_chat_images_have_a_cooldown():
+    def post(text, channel_id=5):
+        message = make_message(text)
+        message.channel.id = channel_id
+        asyncio.run(bot.maybe_send_chat_trigger_image(message))
+        return message.channel.send.await_count
+
+    assert post("nerd") == 1
+    assert post("nerd") == 0
+    assert post("nerd", channel_id=6) == 1
+    assert post("pour them all") > 1
+    assert post("pour them all") == 0
+
+
+def test_confirming_an_allocation_tells_the_easter_eggs(monkeypatch):
+    dispatch = MagicMock()
+    monkeypatch.setattr(bot.bot, "dispatch", dispatch)
+    monkeypatch.setattr(bot, "claim_and_save_allocation", AsyncMock(return_value=("saved", {"bottle_name": "RR15"})))
+    monkeypatch.setattr(bot, "allocation_rank_context", AsyncMock(return_value=(None, None, None)))
+    interaction = MagicMock()
+    interaction.response.edit_message = AsyncMock()
+    asyncio.run(bot.AllocationConfirmButton("ab").callback(interaction))
+    dispatch.assert_called_once_with("allocation_logged", interaction.channel, interaction.user, "RR15")
