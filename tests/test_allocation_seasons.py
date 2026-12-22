@@ -1,0 +1,177 @@
+import asyncio
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import AsyncMock, MagicMock
+
+import aiosqlite
+import discord
+import pytest
+
+import test_fixes  # noqa: F401  sets a test token and temp databases before bot is imported
+import allocation_seasons as s
+import bot
+
+UTC = timezone.utc
+JAN = datetime(2027, 1, 1, 6, tzinfo=UTC)  # midnight in Chicago
+FEB = datetime(2027, 2, 1, 6, tzinfo=UTC)
+APR = datetime(2027, 4, 1, 5, tzinfo=UTC)  # daylight saving time has started
+SECOND = timedelta(seconds=1)
+
+
+@pytest.fixture
+def db(tmp_path, monkeypatch):
+    path = tmp_path / "allocations.db"
+    monkeypatch.setattr(bot, "ALLOCATION_DB_PATH", path)
+    asyncio.run(bot.init_allocation_db())
+    return path
+
+
+def log(path, *finds, guild="9"):
+    """finds: (user_id, when) or (user_id, when, bottle)"""
+    async def run():
+        async with aiosqlite.connect(path) as conn:
+            for user, when, *bottle in finds:
+                await conn.execute(
+                    "INSERT INTO allocations (guild_id, channel_id, user_id, username, bottle_name, original_message, "
+                    "message_id, created_at, year) VALUES (?, '1', ?, ?, ?, '', '1', ?, ?)",
+                    (guild, user, f"User{user}", bottle[0] if bottle else "Stagg", when.isoformat(), bot.allocation_year(when)),
+                )
+            await conn.commit()
+
+    asyncio.run(run())
+
+
+def test_seasons_start_in_january_and_turn_over_at_chicago_midnight():
+    assert s.current_period(JAN - SECOND) == 2026
+    assert s.current_period(JAN) == 202701
+    assert s.current_period(FEB - SECOND) == 202701
+    assert s.current_period(FEB) == 202702
+    assert s.current_period(APR - SECOND) == 202703
+    assert s.current_period(APR) == 202704
+
+
+def test_season_order():
+    assert s.next_season(202712) == 202801 and s.previous_period(202801) == 202712
+    assert s.previous_period(202702) == 202701 and s.previous_period(202701) == 2026
+    assert s.period_name(202701) == "January 2027 Season" and s.period_name(2026) == "2026"
+
+
+def test_each_find_counts_in_one_season_and_the_whole_year(db):
+    log(db, ("1", JAN - SECOND), ("1", JAN), ("1", FEB - SECOND), ("1", FEB - SECOND / 2), ("1", FEB), ("2", FEB + SECOND))
+    counts = {p: asyncio.run(bot.allocation_total_count(9, p)) for p in (2026, 202701, 202702, 202703, 2027)}
+    assert counts == {2026: 1, 202701: 3, 202702: 2, 202703: 0, 2027: 5}
+
+
+def test_a_new_season_starts_everyone_at_zero_but_keeps_the_year(db):
+    log(db, *[("1", JAN)] * 5, ("2", FEB))
+    rank, row, leader = asyncio.run(bot.allocation_rank_context(9, 2, 202702))
+    assert (rank, row["total"], leader["user_id"]) == (1, 1, "2")
+    assert asyncio.run(bot.allocation_user_stats(9, 1, 202702))[0] == 0
+
+    embed = asyncio.run(bot.allocation_leaderboard_embed(9, 202702))
+    board = {field.name: field.value for field in embed.fields}
+    assert "February 2027 Season" in embed.title
+    assert "User1" not in board["Top Hunters"] and "User1 — 5" in board["2027 So Far (6)"]
+    assert "2027 total: 1 (#2)" in asyncio.run(bot.allocation_logged_text(9, 2, 202702))
+
+
+def test_the_yearly_board_is_unchanged(db):
+    log(db, ("1", JAN - SECOND))
+    embed = asyncio.run(bot.allocation_leaderboard_embed(9, 2026))
+    assert embed.title == "🥃 2026 Allocation Tracker" and len(embed.fields) == 3
+    assert "total:" not in asyncio.run(bot.allocation_logged_text(9, 1, 2026))
+
+
+def test_ties_share_the_crown_and_the_current_season_has_none(db):
+    log(db, ("1", JAN), ("2", JAN + SECOND), ("1", FEB), ("2", FEB), ("2", FEB))
+    march = datetime(2027, 3, 5, tzinfo=UTC)
+    assert asyncio.run(s.crowns(db, 9, 1, march)) == [202701]
+    assert asyncio.run(s.crowns(db, 9, 2, march)) == [202701, 202702]
+    assert asyncio.run(s.crowns(db, 9, 2, FEB + SECOND)) == [202701]
+    assert asyncio.run(s.crowns(db, 9, 3, march)) == []
+
+
+def test_podium_ties():
+    assert s.podium([("1", 5), ("2", 5), ("3", 4), ("4", 1)]).splitlines() == [
+        "🥇 <@1> with **5**", "🥇 <@2> with **5**", "🥉 <@3> with **4**",
+    ]
+
+
+def test_opening_post_crowns_the_last_period(db):
+    log(db, ("1", JAN - SECOND), ("2", JAN), ("2", JAN, "Weller 12 Year"), ("2", JAN, "Weller 12 Year"), ("3", JAN, "Weller 12 Year"))
+    first = asyncio.run(s.season_post(db, 9, 202701))
+    assert "SEASONS START" in first["embed"].title and "<@1>" in first["embed"].fields[0].value
+    assert first["embed"].fields[0].name == "🏆 2026 champion"
+
+    second = asyncio.run(s.season_post(db, 9, 202702))["embed"]
+    assert "FEBRUARY 2027" in second.title and "<@2>" in second.fields[0].value
+    assert second.fields[1].value == "4 bottles" and second.fields[2].value == "Weller 12 Year ×3"
+
+
+def test_a_quiet_month_and_a_new_year(db):
+    log(db, ("1", JAN), ("2", datetime(2027, 12, 5, tzinfo=UTC)))
+    assert not asyncio.run(s.season_post(db, 9, 202704))["embed"].fields
+    names = [field.name for field in asyncio.run(s.season_post(db, 9, 202801))["embed"].fields]
+    assert names[0] == "🏆 December 2027 Season champion" and names[-1] == "🎖️ 2027 yearly podium"
+
+
+def test_monthly_post_goes_out_once_and_retries(db):
+    log(db, ("1", JAN - SECOND))
+    channel = MagicMock(send=AsyncMock(side_effect=discord.HTTPException(MagicMock(status=500), "oops")))
+    channel.name = "💬general"
+    guild = MagicMock(id=9, text_channels=[channel], system_channel=None)
+    quiet = MagicMock(id=10, text_channels=[channel], system_channel=None)
+    fake = MagicMock(guilds=[guild, quiet], allocation_db_path=db)
+    fake.wait_until_ready = AsyncMock()
+    fake.is_closed.return_value = True
+
+    async def run():
+        cog = s.SeasonCog(fake)
+        await cog.cog_load()
+        ten = JAN + timedelta(hours=10)
+        await cog.post_due(ten - SECOND)
+        assert channel.send.await_count == 0
+        await cog.post_due(ten)
+        channel.send.side_effect = None
+        await cog.post_due(ten + SECOND)
+        assert channel.send.await_count == 2
+
+        again = s.SeasonCog(fake)  # after a restart
+        await again.cog_load()
+        await again.post_due(ten + timedelta(hours=1))
+        await again.post_due(ten + timedelta(days=5))
+        assert channel.send.await_count == 2
+
+    asyncio.run(run())
+
+
+def test_board_choice():
+    assert bot.allocation_period_choice(None, None, JAN) == 202701
+    assert bot.allocation_period_choice(2026, None, JAN) == 2026
+    assert bot.allocation_period_choice(None, "last", FEB) == 202701
+    assert bot.allocation_period_choice(None, None, JAN - SECOND) == 2026
+    assert bot.allocation_period_choice(None, "last", JAN - SECOND) == 2025
+
+
+def test_old_and_new_leaderboard_buttons_both_work():
+    pattern = bot.AllocationLeaderboardButton.__discord_ui_compiled_template__
+    assert pattern.fullmatch("alloc_leaderboard:2026")["year"] == "2026"
+    assert pattern.fullmatch("alloc_leaderboard:202701")["year"] == "202701"
+
+
+def test_confirming_a_find_uses_the_season(db, monkeypatch):
+    log(db, ("7", JAN))
+    monkeypatch.setattr(bot.seasons, "current_period", lambda now=None: 202701)
+    monkeypatch.setattr(bot, "claim_and_save_allocation", AsyncMock(return_value=("saved", {"bottle_name": "Stagg"})))
+    monkeypatch.setattr(bot.bot, "dispatch", MagicMock())
+    interaction = MagicMock()
+    interaction.guild.id, interaction.user.id = 9, 7
+    interaction.response.edit_message = AsyncMock()
+    asyncio.run(bot.AllocationConfirmButton("ab").callback(interaction))
+    sent = interaction.response.edit_message.call_args.kwargs
+    assert "January 2027 Season" in sent["content"]
+    assert sent["view"].children[0].custom_id == "alloc_leaderboard:202701"
+
+
+def test_module_is_in_the_docker_image():
+    assert "allocation_seasons.py" in (Path(bot.__file__).parent / "Dockerfile").read_text()
