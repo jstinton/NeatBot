@@ -19,6 +19,7 @@ SKIP_WORDS = {
     for word in os.getenv("REACTION_SKIP_WORDS", "orders,order,admin,admins,mod,mods,moderator,moderators,staff,rules,announcements").split(",")
     if word.strip()
 }
+TEST_WORDS = {"test", "testing"}  # "admin-bot-testing" is for trying the bot, so it reacts there
 POTATO = "🥔"  # Tater Court counts these, so the bot must not add one
 STARE = "👀"
 STARE_ODDS = 100  # one message in this many
@@ -76,6 +77,9 @@ class AutoReactionCog(commands.Cog):
 
         if self.bot.is_tracker_channel(channel) or (parent and self.bot.is_tracker_channel(parent)):
             return False
+
+        if any(place and TEST_WORDS & set(re.split(r"[^a-z0-9]+", str(place.name).lower())) for place in (channel, parent)):
+            return True
 
         places = (channel, parent, getattr(channel, "category", None))
         words = {word for place in places if place for word in re.split(r"[^a-z0-9]+", str(place.name).lower())}
