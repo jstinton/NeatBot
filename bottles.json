@@ -13857,7 +13857,10 @@
   "Michter's US*1 Rye": {
     "name": "Michter's US*1 Rye",
     "aliases": [
-      "michter's us*1 rye"
+      "michter's us*1 rye",
+      "michters rye",
+      "michters us1 rye",
+      "michters straight rye"
     ],
     "proof": 84.8,
     "style": "Single barrel rye",
@@ -16041,5 +16044,22 @@
     "description": "The 2026 edition of Stranahan's annual Snowflake release.",
     "source_url": "https://whiskyadvocate.com/stranahans-2026-snowflake-mt-lincoln-review",
     "release_year": 2026
+  },
+  "Michter's US*1 Barrel Strength Rye": {
+    "name": "Michter's US*1 Barrel Strength Rye",
+    "aliases": [
+      "michter's us*1 barrel strength rye",
+      "michters barrel strength rye",
+      "michters barrel proof rye",
+      "michters bsr",
+      "michters bs rye"
+    ],
+    "proof": "Varies by barrel, 107.4-115.2",
+    "style": "Single barrel rye",
+    "distillery": "Michter's",
+    "msrp": 120,
+    "msrp_source": "Suggested retail, 2025",
+    "description": "A barrel strength version of the US*1 rye that isn't released every year. Figures are from the 2025 release, which averaged 110.5 proof.",
+    "source_url": "https://michters.com/us-1-barrel-strength-rye/"
   }
 }
