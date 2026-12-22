@@ -1,6 +1,6 @@
 """NeatBot adds an emoji to members' posts now and then: a price verdict, a word it knows, a haul photo, a pile-on, or no reason at all.
 
-It never adds more than one of its own choosing to a post, never reacts with the Tater Court potato, and keeps no messages.
+Apart from a yawr, it never adds more than one of its own choosing to a post. It never reacts with the Tater Court potato, and keeps no messages.
 """
 import os
 import random
@@ -39,6 +39,9 @@ KEYWORDS = [
 ]
 NAWR = re.compile(r"\bn+a+[wu]+r+\b", re.IGNORECASE)  # nawr, nawrrrrr, naaawr, naur
 NOPE = "❌"
+YAWR = re.compile(r"\by+a+[wu]+r+\b", re.IGNORECASE)
+# ✅ 👍, then the letter blocks Y A W R. Added in this order so they read as a word.
+YEP = ("✅", "👍", "\U0001F1FE", "\U0001F1E6", "\U0001F1FC", "\U0001F1F7")
 HAUL = re.compile(r"\b(?:haul|pick(?:ed)? ?up|pickups?|scored?|snagged|grabbed|landed|found|new bottles?|mail ?day|store pick)\b", re.IGNORECASE)
 
 # Bad news gets no jokes, not even a random one.
@@ -156,6 +159,9 @@ class AutoReactionCog(commands.Cog):
         if NAWR.search(text):
             return NOPE
 
+        if YAWR.search(text):
+            return YEP
+
         found = self.bottles_in(text)
         verdict = self.verdict(text, found)
 
@@ -182,7 +188,13 @@ class AutoReactionCog(commands.Cog):
 
         emoji = self.choose(message)
 
-        # A nawr always gets its ❌. Everything else is paced.
+        if emoji == YEP:
+            for letter in YEP:
+                if not await self.react(message, letter):
+                    break  # don't leave a word with holes in it
+            return
+
+        # A nawr always gets its ❌, and a yawr its full set. Everything else is paced.
         if emoji and (emoji == NOPE or self.may_react(message.channel.id, emoji)):
             await self.react(message, emoji)
 
@@ -229,8 +241,9 @@ class AutoReactionCog(commands.Cog):
     async def react(self, message: discord.Message, emoji):
         try:
             await message.add_reaction(emoji)
+            return True
         except discord.HTTPException:
-            pass  # no permission here, a deleted post, or an emoji from another server
+            return False  # no permission here, a deleted post, or an emoji from another server
 
 
 async def setup(bot: commands.Bot):
