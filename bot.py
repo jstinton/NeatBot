@@ -27,6 +27,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import allocation_seasons as seasons  # noqa: E402  reads settings, so it comes after load_dotenv
+from auto_reactions import SOMBER  # noqa: E402
 
 TOKEN = os.getenv("DISCORD_TOKEN")
 GUILD_ID = os.getenv("GUILD_ID")
@@ -77,6 +78,7 @@ YELLOW_DENT_IMAGE_PATH = Path(__file__).parent / "assets" / "yellow-dent.jpg"
 TRIBUSSY_IMAGE_PATH = Path(__file__).parent / "assets" / "tribussy.jpg"
 SANTA_IMAGE_PATH = Path(__file__).parent / "assets" / "santa.jpg"
 TANAGUSSY_IMAGE_PATH = Path(__file__).parent / "assets" / "tanagussy.jpg"
+SHID_IMAGE_PATH = Path(__file__).parent / "assets" / "shid.jpg"
 ALLOCATION_DB_PATH = Path(
     os.getenv(
         "ALLOCATION_DB_PATH",
@@ -121,6 +123,8 @@ COLORED_CORN_PATTERN = re.compile(
 )
 TRIBUSSY_PATTERN = re.compile(r"\btribu+ss+y+\b", re.IGNORECASE)
 TANAGUSSY_PATTERN = re.compile(r"\btana+gu+ss+y+\b|\btangy[\s_-]*bu+ss+y+\b", re.IGNORECASE)
+# shi, shit, shid, shiz, shyt, shiet and sheeeit, stretched any way: "shiiii", "shittttt", "shidddd".
+SHID_PATTERN = re.compile(r"\bsh+(?:i+e*|y+|e+i+)(?:t+|d+|z+)\b|\bsh+i+\b", re.IGNORECASE)
 SANTA_PATTERN = re.compile(
     r"\bmerry\s+(?:christmas|x-?mas)\b|\bsanta\b|\bmrs\.?\s+claus(?:e|es)?\b|🎅|🤶|🧑\u200d🎄",
     re.IGNORECASE,
@@ -6234,6 +6238,7 @@ CHAT_TRIGGER_IMAGES = [
     (TRIBUSSY_PATTERN, TRIBUSSY_IMAGE_PATH, "tribussy.jpg"),
     (SANTA_PATTERN, SANTA_IMAGE_PATH, "santa.jpg"),
     (TANAGUSSY_PATTERN, TANAGUSSY_IMAGE_PATH, "tanagussy.jpg"),
+    (SHID_PATTERN, SHID_IMAGE_PATH, "shid.jpg"),
 ]
 # Secret phrase that posts every trigger image at once.
 POUR_THEM_ALL_PATTERN = re.compile(r"\bpour\s+(?:them|th[ae]m|'?em)\s+all\b", re.IGNORECASE)
@@ -6276,6 +6281,8 @@ def matching_chat_trigger_images(content: str):
 
 CHAT_TRIGGER_COOLDOWN_SECONDS = int(os.getenv("CHAT_TRIGGER_COOLDOWN_SECONDS", "60"))
 POUR_THEM_ALL_COOLDOWN_SECONDS = 600
+# Everyday words that need a longer rest than the usual minute.
+CHAT_TRIGGER_LONG_COOLDOWNS = {"shid.jpg": 900}
 _chat_trigger_last_sent = {}
 
 
@@ -6304,7 +6311,12 @@ async def maybe_send_chat_trigger_image(message: discord.Message):
     else:
         matches = [
             match for match in matches
-            if chat_trigger_ready(message.channel.id, match[1], CHAT_TRIGGER_COOLDOWN_SECONDS)
+            # People swear at bad news too, and that's no time for a joke.
+            if not (match[1] == "shid.jpg" and SOMBER.search(message.content))
+            and chat_trigger_ready(
+                message.channel.id, match[1],
+                max(CHAT_TRIGGER_COOLDOWN_SECONDS, CHAT_TRIGGER_LONG_COOLDOWNS.get(match[1], 0)),
+            )
         ]
 
     for batch in batch_chat_trigger_images(matches):
