@@ -32,7 +32,7 @@ KEYWORDS = [
     (re.compile(r"\bpappy\b", re.IGNORECASE), "🚨"),
     (re.compile(r"\bmal[oö]rt\b", re.IGNORECASE), "🤢"),
     (re.compile(r"\byellow corn\b", re.IGNORECASE), "🌽"),
-    (re.compile(r"\b(?:mule|mules|muling|muled)\b", re.IGNORECASE), "🫏"),
+    (re.compile(r"\bmul(?:e|es|ed|er|ers|ing|eing|in|ein)\b", re.IGNORECASE), "🫏"),
     (re.compile(r"\bsmooth\b", re.IGNORECASE), "🙄"),
     (re.compile(r"\bankles?\b", re.IGNORECASE), "🫣"),
     (re.compile(r"\bcheers\b", re.IGNORECASE), "🥂"),
