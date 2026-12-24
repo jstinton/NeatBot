@@ -59,6 +59,7 @@ BOTTLE_SUBMISSIONS_PATH = Path(
 VOTES_DIR = Path(os.getenv("VOTES_DIR") or ("/data" if Path("/data").exists() else Path(__file__).parent))
 BOTY_VOTES_PATH = VOTES_DIR / "boty_votes.json"
 BATTLE_VOTES_PATH = VOTES_DIR / "battle_votes.json"
+DAILY_TRIGGERS_PATH = VOTES_DIR / "daily_triggers.json"
 # Without a volume, the list of votes in each post is the only copy that survives a deploy, so it has to stay there.
 VOTES_ARE_SAVED = VOTES_DIR != Path(__file__).parent
 WHADD_IMAGE_PATH = Path(__file__).parent / "assets" / "whadd.png"
@@ -6281,8 +6282,8 @@ def matching_chat_trigger_images(content: str):
 
 CHAT_TRIGGER_COOLDOWN_SECONDS = int(os.getenv("CHAT_TRIGGER_COOLDOWN_SECONDS", "60"))
 POUR_THEM_ALL_COOLDOWN_SECONDS = 600
-# Everyday words that need a longer rest than the usual minute.
-CHAT_TRIGGER_LONG_COOLDOWNS = {"shid.jpg": 900}
+# Everyday words that post once in this many seconds for the whole server, saved so a restart can't reset them.
+DAILY_TRIGGERS = {"shid.jpg": 24 * 60 * 60}
 _chat_trigger_last_sent = {}
 
 
@@ -6295,6 +6296,33 @@ def chat_trigger_ready(channel_id: int, trigger: str, seconds: int):
         return False
 
     _chat_trigger_last_sent[(channel_id, trigger)] = now
+    return True
+
+
+def daily_trigger_ready(guild_id: int, trigger: str):
+    """True for ordinary triggers, and once a day per server for the ones in DAILY_TRIGGERS."""
+    if trigger not in DAILY_TRIGGERS:
+        return True
+
+    try:
+        sent = load_json(DAILY_TRIGGERS_PATH, {})
+    except (OSError, ValueError):
+        sent = {}
+
+    key, now = f"{guild_id}:{trigger}", time.time()
+
+    if now - sent.get(key, 0) < DAILY_TRIGGERS[trigger]:
+        return False
+
+    sent[key] = now
+
+    try:
+        save_json(DAILY_TRIGGERS_PATH, sent)
+    except OSError as error:
+        # If it can't be remembered, staying quiet beats posting all day.
+        print(f"Couldn't save {DAILY_TRIGGERS_PATH.name}: {error}")
+        return False
+
     return True
 
 
@@ -6313,11 +6341,10 @@ async def maybe_send_chat_trigger_image(message: discord.Message):
             match for match in matches
             # People swear at bad news too, and that's no time for a joke.
             if not (match[1] == "shid.jpg" and SOMBER.search(message.content))
-            and chat_trigger_ready(
-                message.channel.id, match[1],
-                max(CHAT_TRIGGER_COOLDOWN_SECONDS, CHAT_TRIGGER_LONG_COOLDOWNS.get(match[1], 0)),
-            )
+            and chat_trigger_ready(message.channel.id, match[1], CHAT_TRIGGER_COOLDOWN_SECONDS)
         ]
+
+    matches = [match for match in matches if daily_trigger_ready(message.guild.id, match[1])]
 
     for batch in batch_chat_trigger_images(matches):
         try:
