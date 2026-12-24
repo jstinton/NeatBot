@@ -51,7 +51,7 @@ def say(cog, text, **kwargs):
 
 def test_phrases():
     cog = make_cog()
-    assert "TATER ALERT" in say(cog, "saw a Pappy today").channel.send.call_args.args[0]
+    say(cog, "saw a Pappy today").channel.send.assert_not_called()  # the TATER ALERT is retired
     assert "Magic Barrel" in say(cog, "is it worth it?").reply.call_args.args[0]
     sign = say(cog, "Last call!").channel.send.return_value
     assert "LAST CALL" in sign.edit.call_args.kwargs["content"]
@@ -59,14 +59,14 @@ def test_phrases():
 
 def test_phrases_have_a_cooldown():
     cog = make_cog()
-    say(cog, "pappy")
-    say(cog, "pappy again").channel.send.assert_not_called()
+    say(cog, "last call")
+    say(cog, "last call").channel.send.assert_not_called()
 
 
 def test_ordinary_chat_and_the_tracker_channel_stay_quiet():
     cog = make_cog()
 
-    for text, channel in [("nice pour", "general"), ("got a pappy", "tracker"), ("lastcall pappyland", "general")]:
+    for text, channel in [("nice pour", "general"), ("is it worth it", "tracker"), ("lastcall pappyland", "general")]:
         message = say(cog, text, channel=channel)
         message.channel.send.assert_not_called()
         message.reply.assert_not_called()
