@@ -41,7 +41,6 @@ LAST_CALL = re.compile(r"^[^\w?]*last call[^\w?]*$", re.IGNORECASE)
 SLURP = re.compile(r"\bslurp(?:s|y|ed|ing|ers?)?\b", re.IGNORECASE)
 WHAT_TO_OPEN = re.compile(r"\bwhat (?:should|do|shall) (?:i|we) (?:open|pour|crack)\b", re.IGNORECASE)
 WORTH_IT = re.compile(r"\bis (?:it|this|that) worth it\b", re.IGNORECASE)
-PAPPY = re.compile(r"\bpappy\b", re.IGNORECASE)
 DONE_BUYING = re.compile(r"\bi(?:'?m| am) (?:so )?done buying (?:bottles?|bourbon|whiske?y)\b", re.IGNORECASE)
 
 LAST_CALL_LINES = [
@@ -61,12 +60,6 @@ WORTH_IT_LINES = [
     "Concentrate and ask again, but this time look at the bottles you already own.",
     "Very doubtful. It tastes like the $35 one in a nicer hat.",
     "All signs point to splitting it with a friend.",
-]
-PAPPY_LINES = [
-    "Please step away from the wheated bourbon. Keep your hands where I can see them. Do **not** say \"MSRP.\"",
-    "A member has uttered the P-word. Secondary prices rose $200 while you read this.",
-    "Everyone remain calm. It's probably an empty bottle on an auction site. It is *always* an empty bottle.",
-    "Grown adults are now refreshing a lottery page. Stay indoors. Hydrate. Open some Weller.",
 ]
 SLURP_IMAGE = Path(__file__).parent / "assets" / "slurp.png"
 SLURP_SECONDS = 300  # how often one member can start a rating in a channel
@@ -361,8 +354,6 @@ class EasterEggCog(commands.Cog):
             await self.last_call(message)
         elif WORTH_IT.search(text) and self.ready(channel_id, "worth-it", 60):
             await message.reply(f"🎱 *The Magic Barrel swirls…*\n**{random.choice(WORTH_IT_LINES)}**", mention_author=False)
-        elif PAPPY.search(text) and self.ready(channel_id, "pappy", 1800):
-            await message.channel.send(f"🚨🥔 **TATER ALERT** 🥔🚨\n{random.choice(PAPPY_LINES)}")
         else:
             for name, pattern, seconds, odds, lines in QUIPS:
                 if pattern.search(text) and random.randrange(odds) == 0 and self.ready(channel_id, name, seconds):
