@@ -18,21 +18,27 @@ def test_ordinary_words_do_not(text):
     assert "shid.jpg" not in [name for _, name in bot.matching_chat_trigger_images(text)]
 
 
-def test_it_rests_fifteen_minutes_and_skips_bad_news(monkeypatch):
-    clock = [1000.0]
-    monkeypatch.setattr(bot.time, "monotonic", lambda: clock[0])
-    bot._chat_trigger_last_sent.clear()
+def test_it_posts_once_a_day_for_the_whole_server(monkeypatch, tmp_path):
+    clock = [1_800_000_000.0]
+    monkeypatch.setattr(bot.time, "time", lambda: clock[0])
+    monkeypatch.setattr(bot, "DAILY_TRIGGERS_PATH", tmp_path / "daily_triggers.json")
 
-    def post(text):
+    def post(text, channel=78, guild=1):
+        bot._chat_trigger_last_sent.clear()  # what a restart forgets
         message = MagicMock(content=text)
-        message.channel.id = 78
+        message.guild.id, message.channel.id = guild, channel
         message.channel.send = AsyncMock()
         asyncio.run(bot.maybe_send_chat_trigger_image(message))
-        return message.channel.send.await_count
+        return [f.filename for call in message.channel.send.await_args_list for f in call.kwargs["files"]]
 
-    assert post("shit, my uncle died") == 0
-    assert post("shiiiit") == 1
-    clock[0] += 899
-    assert post("shiiiit") == 0
+    assert post("shit, my uncle died") == []  # bad news doesn't use up the day
+    assert post("shiiiit") == ["shid.jpg"]
+    assert post("shiiiit", channel=79) == []
+    assert post("shiiiit", guild=2) == ["shid.jpg"]
+    pour = post("pour them all")
+    assert "santa.jpg" in pour and "shid.jpg" not in pour
+    assert post("shit that's mid") == [name for _, name in bot.matching_chat_trigger_images("mid")]
+    clock[0] += 24 * 3600 - 1
+    assert post("shiiiit") == []
     clock[0] += 2
-    assert post("shiiiit") == 1
+    assert post("shiiiit") == ["shid.jpg"]

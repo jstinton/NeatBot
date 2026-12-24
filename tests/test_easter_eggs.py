@@ -251,7 +251,7 @@ def test_common_words_only_answer_sometimes(monkeypatch):
 
 
 def test_quips_leave_ordinary_chat_and_the_tracker_alone():
-    for text in ("just one bottle left at LV", "I have a guyser", "smoother", "crankles", "slurpee"):
+    for text in ("just one bottle left at LV", "I have a guyser", "smoother", "crankles", "slurpee", "what a tater"):
         say(make_cog(), text).reply.assert_not_called()
 
     say(make_cog(), "slurp, just one bottle", channel="tracker").reply.assert_not_called()
