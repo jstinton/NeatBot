@@ -135,11 +135,6 @@ QUIPS = [
         "\"Smooth\" is a texture for countertops.",
         "Smooth. And the nose, was it *smelly*?",
     ]),
-    ("tater", re.compile(r"\btaters?\b", re.IGNORECASE), 1800, 5, [
-        "It takes one to know one.",
-        "Bold word from someone with that many unopened bottles.",
-        "Careful. The potatoes have a court here.",
-    ]),
 ]
 OPEN_LINES = [
     "Open **{}**. Don't argue with me.",
