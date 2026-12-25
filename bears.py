@@ -2,10 +2,12 @@ import asyncio
 import json
 import os
 import random
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
+from zoneinfo import ZoneInfo
 
 import aiohttp
 import discord
@@ -46,6 +48,13 @@ LAST_GAME_PATH = Path(
         "/data/bears_last_game.json" if Path("/data").exists() else Path(__file__).parent / "bears_last_game.json",
     )
 )
+# Bears wins are celebrated here. Without an ID, the channel named "sports" is used.
+SPORTS_CHANNEL_ID = (os.getenv("SPORTS_CHANNEL_ID") or "").strip()
+# Remembers which wins were celebrated, so a restart doesn't post one twice.
+CELEBRATED_PATH = Path(os.getenv("BEARS_CELEBRATED_PATH") or LAST_GAME_PATH.with_name("bears_celebrated.json"))
+# The scoreboard keeps showing a final for days, so only celebrate a game that kicked off this recently.
+CELEBRATE_WINDOW = timedelta(hours=12)
+CHICAGO = ZoneInfo("America/Chicago")
 BEARS_IMAGE_PATH = Path(__file__).parent / "assets" / "bears.jpg"
 NAVY = discord.Color.from_str("#0B162A")
 ORANGE = discord.Color.from_str("#C83803")
@@ -97,6 +106,21 @@ WON_LINES = [
     "as satisfyin'. Da Bears, Da Bourbon. Nothin' else needed.",
     "Bears win {us}-{them}! The {opp} are goin' home with a bitter finish and a short palate. "
     "Me? I'm goin' to the tavern. Tell Jon to warm up the decanter.",
+]
+
+CELEBRATION_LINES = [
+    "🚨 **PUT DOWN WHATEVER YOU'RE DOIN' AND POUR SOMETHIN'!** 🚨\n\nDa Bears just took down the {opp}, "
+    "**{us} to {them}**! Crack the wax, wake the neighbors, hug a stranger on the Red Line. "
+    "Tonight the allocated stuff is just called *stuff*, ya beautiful jagoffs!",
+    "🎺 **BEAR DOWN, CHICAGO BEARS!** 🎺\n\n**{us}-{them}** over the {opp}! I'm cryin' into a glass of "
+    "barrel proof and it's only makin' it BETTER. Somebody get me an Italian beef, dipped, and a "
+    "bottle I swore I'd never open. I'm openin' it!",
+    "🏙️ **THE WHOLE CITY SMELLS LIKE CHARRED OAK AND VICTORY!** 🏙️\n\nBears **{us}**, {opp} **{them}**. "
+    "Dye the river orange! Ditka just felt a warm breeze and he don't know why. "
+    "Nobody pours under two ounces tonight, that's the law now!",
+    "🍾 **POP THE CORK AND LOSE IT, WE AIN'T NEEDIN' IT!** 🍾\n\nThe {opp} came to play and left with a "
+    "participation Fireball. **{us} to {them}**, Da Bears! I told my wife this bottle was for a "
+    "special occasion. HONEY, IT'S A SPECIAL OCCASION!",
 ]
 
 LOST_LINES = [
@@ -170,7 +194,18 @@ def parse_event(event: dict) -> Optional[dict]:
         "opp_full": team.get("displayName") or team.get("shortDisplayName") or "Opponent",
         "home": bears.get("homeAway") == "home",
         "link": game_link(event),
+        "kickoff": parse_kickoff(competition.get("date") or event.get("date")),
     }
+
+
+def parse_kickoff(raw: Optional[str]) -> Optional[float]:
+    """Turn a feed's UTC start time into a Unix timestamp."""
+    try:
+        when = datetime.fromisoformat((raw or "").replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+    return (when if when.tzinfo else when.replace(tzinfo=timezone.utc)).timestamp()
 
 
 def game_link(event: dict) -> Optional[str]:
@@ -253,12 +288,60 @@ def parse_tsdb_event(event: dict) -> Optional[dict]:
         "opp_full": opp_full or "Opponent",
         "home": bears_home,
         "link": None,
+        "kickoff": parse_kickoff(
+            event.get("strTimestamp") or f"{event.get('dateEvent') or ''}T{event.get('strTime') or ''}"
+        ),
     }
 
 
 def game_is_complete(game: Optional[dict]) -> bool:
     # A started game without both scores is a half-filled feed; don't trust it over a saved score.
     return bool(game) and (game["state"] == "pre" or (game["us"] is not None and game["them"] is not None))
+
+
+def is_fresh_win(game: Optional[dict], now: float) -> bool:
+    if not game or game["state"] != "post" or game["us"] is None or game["them"] is None:
+        return False
+
+    kickoff = game.get("kickoff")  # Scores saved by older versions don't have one.
+    return game["us"] > game["them"] and bool(kickoff) and 0 <= now - kickoff <= CELEBRATE_WINDOW.total_seconds()
+
+
+def sports_channel(guild: discord.Guild):
+    def usable(channel):
+        allowed = channel.permissions_for(guild.me)
+        return allowed.view_channel and allowed.send_messages and allowed.embed_links and allowed.attach_files
+
+    if SPORTS_CHANNEL_ID.isdigit():
+        channel = guild.get_channel(int(SPORTS_CHANNEL_ID))
+
+        if channel and usable(channel):
+            return channel
+
+    # "🏈sports" is the best match, then a name with the word in it, like "sports-talk".
+    names = [(channel, re.findall(r"[a-z0-9]+", channel.name.lower())) for channel in guild.text_channels]
+    exact = [channel for channel, words in names if words == ["sports"]]
+    partial = [channel for channel, words in names if "sports" in words and words != ["sports"]]
+    return next((channel for channel in [*exact, *partial] if usable(channel)), None)
+
+
+def celebration_message(game: dict) -> dict:
+    embed = discord.Embed(
+        title="🐻🥃🎉 DA BEARS WIN! 🎉🥃🐻",
+        description=pick(CELEBRATION_LINES, us=game["us"], them=game["them"], opp=game["opp"]),
+        color=ORANGE,
+        url=game.get("link"),
+    )
+    embed.add_field(name="Final", value=f"**Bears {game['us']}**, {game['opp_full']} {game['them']}", inline=False)
+    embed.add_field(name="Roll call", value="What's in your victory pour? 👇", inline=False)
+    embed.set_footer(text="Bear down. Drink responsibly, ya jagoff.")
+    message = {"content": "🐻⬇️ **BEAR DOWN!** 🧡💙", "embeds": [embed]}
+
+    if BEARS_IMAGE_PATH.exists():
+        embed.set_image(url="attachment://bears.jpg")
+        message["file"] = discord.File(BEARS_IMAGE_PATH, filename="bears.jpg")
+
+    return message
 
 
 class BearsCog(commands.Cog):
@@ -273,6 +356,7 @@ class BearsCog(commands.Cog):
         self.source_url: Optional[str] = None
         self.lock = asyncio.Lock()
         self.poll_task: Optional[asyncio.Task] = None
+        self.celebrated = self.load_celebrated()
         self.load_saved()
 
     async def cog_load(self):
@@ -299,6 +383,55 @@ class BearsCog(commands.Cog):
             tmp.replace(LAST_GAME_PATH)
         except OSError as exc:
             print(f"/bears could not save the last score: {exc!r}")
+
+    # ---------- win celebration ----------
+
+    def load_celebrated(self) -> set:
+        try:
+            return set(json.loads(CELEBRATED_PATH.read_text()))
+        except (OSError, ValueError, TypeError):
+            return set()
+
+    def mark_celebrated(self, mark: str):
+        self.celebrated.add(mark)
+
+        try:
+            CELEBRATED_PATH.parent.mkdir(parents=True, exist_ok=True)
+            tmp = CELEBRATED_PATH.with_suffix(".tmp")
+            tmp.write_text(json.dumps(sorted(self.celebrated)))
+            tmp.replace(CELEBRATED_PATH)
+        except OSError as exc:
+            print(f"Could not save the Bears celebration state: {exc!r}")
+
+    async def celebrate_win(self):
+        """Post a fresh Bears win in each server's sports channel, once per game."""
+        game = self.cached
+
+        if not is_fresh_win(game, time.time()):
+            return
+
+        # The Bears play once a day at most, and the date matches no matter which source had the score.
+        day = datetime.fromtimestamp(game["kickoff"], CHICAGO).date().isoformat()
+
+        for guild in self.bot.guilds:
+            mark = f"{guild.id}:{day}"
+
+            if mark in self.celebrated:
+                continue
+
+            channel = sports_channel(guild)
+
+            if not channel:
+                print(f"No channel for the Bears win post in {guild.name}. Set SPORTS_CHANNEL_ID.")
+                continue
+
+            try:
+                await channel.send(**celebration_message(game))
+            except (discord.HTTPException, aiohttp.ClientError, OSError) as exc:
+                print(f"Could not post the Bears win in {guild.name}, will retry: {exc!r}")
+                continue
+
+            self.mark_celebrated(mark)
 
     # ---------- fetching ----------
 
@@ -414,8 +547,19 @@ class BearsCog(commands.Cog):
         # Keep the score warm so /bears answers instantly and has something recent if ESPN hiccups.
         await self.bot.wait_until_ready()
 
+        for guild in self.bot.guilds:
+            channel = sports_channel(guild)
+            print(f"Bears wins in {guild.name} go to: {'#' + channel.name if channel else 'NOWHERE, set SPORTS_CHANNEL_ID'}")
+
         while not self.bot.is_closed():
             await self.refresh()
+
+            try:
+                await self.celebrate_win()
+            except Exception as exc:
+                # Never let a bad post stop the score updates.
+                print(f"Bears win post failed: {exc!r}")
+
             live = bool(self.cached) and self.cached.get("state") == "in"
             await asyncio.sleep(LIVE_POLL_SECONDS if live else IDLE_POLL_SECONDS)
 
