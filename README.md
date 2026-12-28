@@ -7,6 +7,9 @@ NeatBot is a Discord bourbon bot built with Python, `discord.py`, and guild-scop
 - `/bottle name:` looks up proof, style, MSRP, profile, and similar bottles.
 - `/worth name: price:` compares a shelf price to MSRP, fair price, and secondary-ish pricing.
 - `/compare bottle_one: bottle_two:` compares two bottles and recommends a pick.
+- `/comps name:` shows what a bottle has sold for at auction: median, range, trend and latest sales.
+- `/sales-import file:` (mods) imports a CSV of auction sales.
+- `/sales-match title: bottle:` (mods) says which bottle an unmatched auction title is, or ignores it.
 - `/boty name:` starts a Bottle of the Year scorecard with 1-10 rating buttons and creates a discussion thread.
 - `/battle bottle_one: bottle_two:` starts a head-to-head vote and marks the winner with a trophy and the loser with a poop emoji.
 - `/alloc-add name:` logs an allocation by hand when the tracker does not pick up a post.
@@ -43,6 +46,19 @@ deleted: a season is a date range over the same records, and yearly totals keep 
 Allocation history lives in SQLite at `ALLOCATION_DB_PATH`. **This must point at a mounted
 volume** (`/data/allocations.db`), or every deploy erases the year. The bot prints a warning
 on startup if the path is not under `/data`.
+
+## Auction Sales
+
+`auction_sales.py` shows sold prices from Unicorn Auctions in `/comps`, `/worth` and `/bottle`. It only reads files a mod uploads.
+Unicorn's terms ban automated collection, and copying by hand, without their written consent, so **only import files they sent you
+or records of your own sales**.
+
+The CSV's first row must be column names: `lot title`, `final bid` and `sale date` are required, `bottle size` and `lot link` are
+optional. Prices are winning bids in US dollars, before the buyer's premium. Importing the same file twice adds nothing.
+
+A lot is matched only when every meaningful word in its title fits one bottle. An extra year, a store pick or a different proof goes to
+`/sales-match` instead, and that answer is remembered for later imports. Unsold lots and lots of several bottles are left out,
+and only 700 and 750 ml sales (or lots with no size given) count toward prices. Sales are stored in the database at `ALLOCATION_DB_PATH`.
 
 ## Referral Contest
 

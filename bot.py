@@ -6379,6 +6379,8 @@ async def setup_hook():
     bot.allocation_db_path = ALLOCATION_DB_PATH
     bot.is_tracker_channel = is_allocation_tracker_channel
     bot.find_exact_bottle = find_exact_bottle
+    bot.find_bottle = find_bottle
+    bot.bottle_autocomplete = bottle_autocomplete
     bot.price_verdict = price_verdict
     bot.bottle_details = lambda name: with_main_details(name, BOTTLES[name])[0]
     await bot.load_extension("easter_eggs")
@@ -6392,6 +6394,7 @@ async def setup_hook():
         )
     await init_allocation_db()
     await bot.load_extension("allocation_seasons")
+    await bot.load_extension("auction_sales")
     bot.add_dynamic_items(BOTYScoreButton)
     bot.add_dynamic_items(BattleVoteButton)
     bot.add_dynamic_items(FlipBinButton)
@@ -6457,6 +6460,13 @@ async def on_message(message: discord.Message):
     await bot.process_commands(message)
 
 
+async def add_auction_sales(embed: discord.Embed, bottle_name: str):
+    sales = bot.get_cog("AuctionSalesCog")
+
+    if sales:
+        await sales.add_field(embed, bottle_name)
+
+
 @bot.tree.command(name="bottle", description="Look up bourbon info by bottle name.")
 @app_commands.describe(name="Example: Weller Antique 107")
 @app_commands.autocomplete(name=bottle_autocomplete)
@@ -6470,7 +6480,9 @@ async def bottle(interaction: discord.Interaction, name: str):
         )
         return
 
-    await interaction.response.send_message(embed=bottle_embed(bottle_name, data))
+    embed = bottle_embed(bottle_name, data)
+    await add_auction_sales(embed, bottle_name)
+    await interaction.response.send_message(embed=embed)
 
 
 @bot.tree.command(name="bottlelist", description="Browse or search the full NeatBot bottle list.")
@@ -6537,6 +6549,8 @@ async def worth(interaction: discord.Interaction, name: str, price: float):
 
     if seen:
         embed.add_field(name="👀 Seen by members", value=seen, inline=False)
+
+    await add_auction_sales(embed, bottle_name)
 
     if data.get("verdict_notes"):
         embed.add_field(name="NeatBot Take", value=data["verdict_notes"], inline=False)
