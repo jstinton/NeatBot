@@ -236,6 +236,9 @@ def test_last_call_only_fires_as_the_whole_message():
 
 @pytest.mark.parametrize("text", [
     "just one bottle", "don’t tell my wife", "it was on sale", "I got a guy", "nice ankles",
+    "I don’t need another", "I really don't need it", "for the collection", "it's an investment",
+    "saving it for a special occasion", "just a neck pour", "hidden gem", "total sleeper", "I take it on the rocks",
+    "with ice", "Fireball",
 ])
 def test_quips(text):
     cog = make_cog()
@@ -250,8 +253,29 @@ def test_common_words_only_answer_sometimes(monkeypatch):
     assert say(cog, "so smooth").reply.await_count == 1
 
 
+def test_store_picks_trust_me_and_toes_only_answer_sometimes(monkeypatch):
+    for text in ("new store pick", "trust me", "toes", "nice feet"):
+        monkeypatch.setattr(eggs.random, "randrange", lambda odds: 1)
+        say(make_cog(), text).reply.assert_not_called()
+        monkeypatch.setattr(eggs.random, "randrange", lambda odds: 0)
+        assert say(make_cog(), text).reply.await_count == 1
+
+    for text in ("6 feet of snow", "tiptoes", "10feet"):
+        assert not say(make_cog(), text).reply.call_args_list or "Ankles" not in str(say(make_cog(), text).reply.call_args)
+
+
+def test_special_occasion_names_today():
+    reply = say(make_cog(), "it's for a special occasion").reply.call_args.args[0]
+    assert "{day}" not in reply and "day" in reply
+
+
+def test_bad_news_gets_no_quips():
+    say(make_cog(), "my dad passed away, saved this for a special occasion").reply.assert_not_called()
+
+
 def test_quips_leave_ordinary_chat_and_the_tracker_alone():
-    for text in ("just one bottle left at LV", "I have a guyser", "smoother", "crankles", "slurpee", "what a tater"):
+    for text in ("just one bottle left at LV", "I have a guyser", "smoother", "crankles", "slurpee", "what a tater",
+                 "I don't need it to be fancy", "with ice cream", "sleeper sofa"):
         say(make_cog(), text).reply.assert_not_called()
 
     say(make_cog(), "slurp, just one bottle", channel="tracker").reply.assert_not_called()
