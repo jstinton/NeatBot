@@ -18,6 +18,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
+from auto_reactions import SOMBER
 from holiday_posts import post_channel
 
 
@@ -127,6 +128,60 @@ QUIPS = [
         "Tasting note rejected. Please resubmit with a noun.",
         "\"Smooth\" is a texture for countertops.",
         "Smooth. And the nose, was it *smelly*?",
+    ]),
+    ("dont-need-it", re.compile(r"\bi (?:really |definitely |probably )?(?:don'?t|do not) (?:really )?need (?:it|another(?: (?:one|bottle))?)\b(?! to\b)", re.IGNORECASE), 900, 1, [
+        "Correct. Anyway, cash or card?",
+        "Nobody asked what you *need*.",
+        "Strong words from somebody already in line.",
+    ]),
+    ("collection", re.compile(r"\bfor (?:the|my) collection\b", re.IGNORECASE), 900, 1, [
+        "It's a drinking problem with shelving.",
+        "A museum with one visitor, and he's in sweatpants.",
+        "The collection called. It would like to be opened.",
+    ]),
+    ("investment", re.compile(r"\b(?:it'?s|it is|as|they'?re) an investment\b|\binvestment bottles?\b", re.IGNORECASE), 900, 1, [
+        "Your financial advisor has left the server.",
+        "Diversify. Buy a second bottle.",
+        "Past performance does not guarantee future pours.",
+    ]),
+    ("occasion", re.compile(r"\bspecial occasions?\b", re.IGNORECASE), 900, 1, [
+        "It's {day}. Congratulations, that's the occasion.",
+        "You survived until {day}. Get a glass.",
+        "The occasion is {day}. The bottle has been briefed.",
+    ]),
+    ("neck-pour", re.compile(r"\bneck ?pours?\b", re.IGNORECASE), 1800, 1, [
+        "Give it two weeks. It's shy.",
+        "Never judge a bottle by its neck.",
+        "It needs air. So does everyone sitting next to you.",
+    ]),
+    ("hidden-gem", re.compile(r"\bhidden gems?\b|\bsleeper (?:pick|bottle|pour|hit)s?\b|\b(?:a|total|real|absolute) sleeper\b(?! (?:sofa|couch|car|agent|cell))", re.IGNORECASE), 1800, 1, [
+        "Great, now it's $90. Thanks.",
+        "It was hidden. Then you typed.",
+        "Delete this before the store owners see it.",
+    ]),
+    ("store-pick", re.compile(r"\bstore ?picks?\b", re.IGNORECASE), 1800, 4, [
+        "Let me guess: this barrel was *different*.",
+        "Does it have a funny sticker? The sticker is $15 of that.",
+        "Hand selected by a guy who'd had eleven samples.",
+    ]),
+    ("ice", re.compile(r"\bon the rocks\b|\bwith ice\b(?![ -]cream)", re.IGNORECASE), 1800, 1, [
+        "I'm not mad. I'm just telling everyone.",
+        "The distiller felt that.",
+        "Drink it how you like. Quietly. Over there.",
+    ]),
+    ("fireball", re.compile(r"\bfireball\b", re.IGNORECASE), 1800, 1, [
+        "We have a support channel for that. It's the parking lot.",
+        "Notes of cinnamon, regret and somebody's cousin.",
+        "Finally, something you can find at MSRP.",
+    ]),
+    ("trust-me", re.compile(r"\btrust me\b", re.IGNORECASE), 1800, 4, [
+        "Said every man holding a $200 bottle of MGP.",
+        "I've seen your shelf. No.",
+        "The last person who said that owns nine bottles of the same mistake.",
+    ]),
+    # Not after a number, so "6 feet of snow" gets left alone.
+    ("toes", re.compile(r"(?<!\d )(?<!\d)\b(?:toes?|feet)\b", re.IGNORECASE), 900, 3, [
+        "We have been over this. Ankles is the limit.",
     ]),
 ]
 OPEN_LINES = [
@@ -355,9 +410,14 @@ class EasterEggCog(commands.Cog):
         elif WORTH_IT.search(text) and self.ready(channel_id, "worth-it", 60):
             await message.reply(f"🎱 *The Magic Barrel swirls…*\n**{random.choice(WORTH_IT_LINES)}**", mention_author=False)
         else:
+            if SOMBER.search(text):
+                return False  # bad news gets no jokes
+
             for name, pattern, seconds, odds, lines in QUIPS:
                 if pattern.search(text) and random.randrange(odds) == 0 and self.ready(channel_id, name, seconds):
-                    await message.reply(random.choice(lines), mention_author=False)
+                    await message.reply(
+                        random.choice(lines).replace("{day}", f"{datetime.now(CHICAGO):%A}"), mention_author=False
+                    )
                     return True
 
             return False

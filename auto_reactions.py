@@ -36,6 +36,11 @@ KEYWORDS = [
     (re.compile(r"\bsmooth\b", re.IGNORECASE), "🙄"),
     (re.compile(r"\bankles?\b", re.IGNORECASE), "🫣"),
     (re.compile(r"\bcheers\b", re.IGNORECASE), "🥂"),
+    (re.compile(r"\bhaz ?mat\b", re.IGNORECASE), "☢️"),
+    (re.compile(r"\bdust(?:y|ies)\b", re.IGNORECASE), "🕸️"),
+    (re.compile(r"\bbuffalo trace\b|\bbt\b", re.IGNORECASE), "🦬"),
+    (re.compile(r"\bwild turkey\b|\bwt(?: ?\d+)?\b|\brussell'?s\b", re.IGNORECASE), "🦃"),
+    (re.compile(r"\bfour roses\b", re.IGNORECASE), "🌹"),
 ]
 NAWR = re.compile(r"\bn+a+[wu]+r+\b", re.IGNORECASE)  # nawr, nawrrrrr, naaawr, naur
 YAWR = re.compile(r"\by+a+[wu]+r+\b", re.IGNORECASE)

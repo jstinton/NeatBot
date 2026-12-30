@@ -46,6 +46,8 @@ def reaction_to(text="", cog=None, **kwargs):
     ("they want $250 for Weller Special Reserve lol", "💀"),
     ("saw some Pappy", "🚨"), ("MALÖRT time", "🤢"), ("so smooth", "🙄"), ("can anyone mule this?", "🫏"),
     ("If you’re muleing more than one...yo.", "🫏"), ("muling it", "🫏"), ("mulein' for Nick", "🫏"), ("mulling it over", None), ("mulled wine", None),
+    ("love Buffalo Trace", "🦬"), ("grabbed some BT", "🦬"), ("btw I left", None), ("WT is solid", "🦃"), ("WT101 night", "🦃"), ("wtf", None), ("Wild Turkey tonight", "🦃"), ("Russell’s fan", "🦃"), ("Four Roses", "🌹"),
+    ("found a dusty", "🕸️"), ("that's hazmat", "☢️"), ("dust it off", None),
     ("just a normal message", None),
     ("Weller Special Reserve sample $30", None),  # not a bottle price
     ("Weller Special Reserve or Larceny for $30?", None),  # which one?
