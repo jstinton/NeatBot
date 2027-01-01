@@ -6387,6 +6387,7 @@ async def setup_hook():
     bot.bottle_details = lambda name: with_main_details(name, BOTTLES[name])[0]
     await bot.load_extension("easter_eggs")
     await bot.load_extension("bar_games")
+    await bot.load_extension("last_pour")
     await bot.load_extension("auto_reactions")
 
     if not REFERRAL_TRACKING_ENABLED:
