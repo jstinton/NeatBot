@@ -81,6 +81,7 @@ SANTA_IMAGE_PATH = Path(__file__).parent / "assets" / "santa.jpg"
 TANAGUSSY_IMAGE_PATH = Path(__file__).parent / "assets" / "tanagussy.jpg"
 SHID_IMAGE_PATH = Path(__file__).parent / "assets" / "shid.jpg"
 PABLO_IMAGE_PATH = Path(__file__).parent / "assets" / "pablo.jpg"
+KOK_IMAGE_PATH = Path(__file__).parent / "assets" / "kok.jpg"
 ALLOCATION_DB_PATH = Path(
     os.getenv(
         "ALLOCATION_DB_PATH",
@@ -127,6 +128,7 @@ TRIBUSSY_PATTERN = re.compile(r"\btribu+ss+y+\b", re.IGNORECASE)
 TANAGUSSY_PATTERN = re.compile(r"\btana+gu+ss+y+\b|\btangy[\s_-]*bu+ss+y+\b", re.IGNORECASE)
 # Pablo, Rare Character, or RC. The cola and the toy cars don't count.
 PABLO_PATTERN = re.compile(r"\bpablo\b|\brare\s+characters?\b|\brc\b(?![\s-]*(?:colas?|cars?|trucks?|planes?|drones?)\b)", re.IGNORECASE)
+KOK_PATTERN = re.compile(r"\bkok\b", re.IGNORECASE)
 # shi, shit, shid, shiz, shyt, shiet and sheeeit, stretched any way: "shiiii", "shittttt", "shidddd".
 SHID_PATTERN = re.compile(r"\bsh+(?:i+e*|y+|e+i+)(?:t+|d+|z+)\b|\bsh+i+\b", re.IGNORECASE)
 SANTA_PATTERN = re.compile(
@@ -6244,6 +6246,7 @@ CHAT_TRIGGER_IMAGES = [
     (TANAGUSSY_PATTERN, TANAGUSSY_IMAGE_PATH, "tanagussy.jpg"),
     (SHID_PATTERN, SHID_IMAGE_PATH, "shid.jpg"),
     (PABLO_PATTERN, PABLO_IMAGE_PATH, "pablo.jpg"),
+    (KOK_PATTERN, KOK_IMAGE_PATH, "kok.jpg"),
 ]
 # Secret phrase that posts every trigger image at once.
 POUR_THEM_ALL_PATTERN = re.compile(r"\bpour\s+(?:them|th[ae]m|'?em)\s+all\b", re.IGNORECASE)
