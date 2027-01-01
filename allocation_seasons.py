@@ -222,6 +222,39 @@ async def season_post(db_path, guild_id: int, season: int):
     return {"content": f"Please see the attached memo regarding {award}.", "embed": embed}
 
 
+def final_standings(board: discord.Embed, rows, year: int):
+    """Turns the yearly leaderboard into the post that closes the year."""
+    winners = champions(rows)
+    names = ", ".join(f"<@{user_id}>" for user_id in winners[:5])
+    verb = "tie for the year" if len(winners) > 1 else "takes the year"
+    board.title = f"🏁 {year} Is Closed: Final Standings"
+    board.description = (
+        f"👑 {names} {verb} with **{bottles(rows[0][1])}**.\n\n"
+        f"**Server Total:** {bottles(sum(total for _, total in rows))} from "
+        f"{len(rows)} hunter{'' if len(rows) == 1 else 's'}"
+    )
+    latest = next((i for i, field in enumerate(board.fields) if field.name == "Latest Allocations"), None)
+
+    if latest is not None:
+        board.remove_field(latest)
+
+    board.set_footer(text=f"Every {year} bottle is saved. See it any time with /alloc-leaderboard year:{year}")
+    return board
+
+
+def kickoff(year: int):
+    return discord.Embed(
+        title=f"🥃 {year} Is Open",
+        description=(
+            f"The {year} count started at zero on January 1. Post your bottle here and hit Confirm, same as always.\n\n"
+            "**Monthly seasons:** the board starts over on the 1st, and each month's top hunter earns a crown.\n"
+            f"**The long game:** every bottle also counts toward the {year} total.\n\n"
+            "Happy hunting."
+        ),
+        color=discord.Color.from_str("#C9973A"),
+    )
+
+
 class SeasonCog(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
@@ -277,6 +310,81 @@ class SeasonCog(commands.Cog):
                 await db.execute("INSERT OR IGNORE INTO allocation_season_posts VALUES (?, ?)", key)
                 await db.commit()
 
+    async def tracker_channel(self, guild):
+        """The tracker channel, preferring the one that last had a leaderboard."""
+        usable = []
+
+        for channel in guild.text_channels:
+            allowed = channel.permissions_for(guild.me)
+
+            if self.bot.is_tracker_channel(channel) and (
+                allowed.view_channel and allowed.send_messages and allowed.embed_links
+            ):
+                usable.append(channel)
+
+        async with aiosqlite.connect(self.bot.allocation_db_path) as db:
+            cursor = await db.execute(
+                "SELECT channel_id FROM allocation_tracker_state WHERE guild_id = ? ORDER BY updated_at DESC",
+                (str(guild.id),),
+            )
+            recent = [row[0] for row in await cursor.fetchall()]
+
+        for channel_id in recent:
+            for channel in usable:
+                if str(channel.id) == channel_id:
+                    return channel
+
+        return usable[0] if usable else None
+
+    async def turn_year(self, now: datetime):
+        """In January, close last year and open the new one in the tracker channel, once."""
+        season = month_of(now)
+        year = season // 100
+
+        if season < FIRST_SEASON or season % 100 != 1 or now < season_start(season, POST_HOUR):
+            return
+
+        db_path = self.bot.allocation_db_path
+
+        for guild in self.bot.guilds:
+            # Saved under the year (2027), so it can't collide with the monthly memo (202701).
+            key = (str(guild.id), year)
+
+            async with aiosqlite.connect(db_path) as db:
+                cursor = await db.execute("SELECT 1 FROM allocation_season_posts WHERE guild_id = ? AND season = ?", key)
+                posted = await cursor.fetchone()
+
+            rows = [] if posted else await standings(db_path, guild.id, year - 1)
+
+            if not rows:
+                continue
+
+            channel = await self.tracker_channel(guild)
+
+            if not channel:
+                print(f"No usable allocation tracker channel for the {year} kickoff in {guild.name}.")
+                continue
+
+            closing = final_standings(await self.bot.allocation_leaderboard_embed(guild.id, year - 1), rows, year - 1)
+
+            try:
+                await channel.send(embeds=[closing, kickoff(year)])
+            except discord.HTTPException as error:
+                print(f"The {year} allocation kickoff failed in {guild.name}: {error}")
+                continue
+
+            # Saved before the board and the channel name, so trouble with those can't post it twice.
+            async with aiosqlite.connect(db_path) as db:
+                await db.execute("INSERT OR IGNORE INTO allocation_season_posts VALUES (?, ?)", key)
+                await db.commit()
+
+            try:
+                await self.bot.update_allocation_leaderboard(channel, season)
+            except discord.HTTPException as error:
+                print(f"The {year} leaderboard failed in {guild.name}: {error}")
+
+            await self.bot.update_allocation_channel_name(channel, guild.id, year)
+
     async def uses_tracker(self, guild_id: int):
         async with aiosqlite.connect(self.bot.allocation_db_path) as db:
             cursor = await db.execute("SELECT 1 FROM allocations WHERE guild_id = ? LIMIT 1", (str(guild_id),))
@@ -286,10 +394,11 @@ class SeasonCog(commands.Cog):
         await self.bot.wait_until_ready()
 
         while not self.bot.is_closed():
-            try:
-                await self.post_due(datetime.now(timezone.utc))
-            except Exception as error:
-                print(f"Allocation season loop failed: {error!r}")
+            for job in (self.post_due, self.turn_year):
+                try:
+                    await job(datetime.now(timezone.utc))
+                except Exception as error:
+                    print(f"Allocation season loop failed: {error!r}")
 
             await asyncio.sleep(CHECK_SECONDS)
 

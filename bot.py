@@ -6385,6 +6385,9 @@ async def setup_hook():
     bot.bottles = BOTTLES
     bot.allocation_db_path = ALLOCATION_DB_PATH
     bot.is_tracker_channel = is_allocation_tracker_channel
+    bot.allocation_leaderboard_embed = allocation_leaderboard_embed
+    bot.update_allocation_leaderboard = update_allocation_leaderboard
+    bot.update_allocation_channel_name = update_allocation_channel_name
     bot.find_exact_bottle = find_exact_bottle
     bot.price_verdict = price_verdict
     bot.bottle_details = lambda name: with_main_details(name, BOTTLES[name])[0]

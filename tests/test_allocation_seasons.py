@@ -159,6 +159,57 @@ def test_monthly_post_goes_out_once_and_retries(db):
     asyncio.run(run())
 
 
+def test_january_closes_the_year_in_the_tracker_channel_once(db, monkeypatch):
+    log(db, ("1", JAN - SECOND), ("1", JAN - SECOND, "Weller 12 Year"), ("2", JAN - SECOND), ("2", JAN))
+    monkeypatch.setattr(bot, "_allocation_channel_rename_at", {})
+
+    def channel(id, name):
+        made = MagicMock(spec=discord.TextChannel, id=id)
+        made.name = name
+        made.send = AsyncMock(return_value=MagicMock(id=77))
+        made.edit = AsyncMock()
+        return made
+
+    general, old, tracker = channel(1, "general"), channel(2, "allocation-tracker-old"), channel(3, "🔢allocation-tracker-3")
+    guild = MagicMock(id=9, text_channels=[general, old, tracker])
+    for each in guild.text_channels:
+        each.guild = guild
+    fake = MagicMock(guilds=[guild, MagicMock(id=10, text_channels=[general])], allocation_db_path=db)
+    fake.wait_until_ready = AsyncMock()
+    fake.is_closed.return_value = True
+    fake.is_tracker_channel = bot.is_allocation_tracker_channel
+    for name in ("allocation_leaderboard_embed", "update_allocation_leaderboard", "update_allocation_channel_name"):
+        setattr(fake, name, getattr(bot, name))
+
+    async def run():
+        await bot.save_tracker_message_id(9, 3, 2026, 5)
+        cog = s.SeasonCog(fake)
+        await cog.cog_load()
+        ten = JAN + timedelta(hours=10)
+        await cog.turn_year(ten - SECOND)
+        assert tracker.send.await_count == 0
+
+        tracker.send.side_effect = discord.HTTPException(MagicMock(status=500), "oops")
+        await cog.turn_year(ten)
+        tracker.send.side_effect = None
+        tracker.send.reset_mock()
+        await cog.turn_year(ten + timedelta(days=9))  # a late deploy still gets it
+        await cog.turn_year(ten + timedelta(days=10))
+        await cog.turn_year(FEB + timedelta(hours=10))
+
+    asyncio.run(run())
+    assert tracker.send.await_count == 2  # the post, then the January board
+    closing, opening = tracker.send.await_args_list[0].kwargs["embeds"]
+    assert closing.title.startswith("🏁 2026 Is Closed") and "<@1> takes the year with **2 bottles**" in closing.description
+    assert "3 bottles from 2 hunters" in closing.description
+    assert [field.name for field in closing.fields] == ["Top Hunters", "Top Bottles"]
+    assert opening.title == "🥃 2027 Is Open"
+    assert "January 2027 Season" in tracker.send.await_args_list[1].kwargs["embed"].title
+    tracker.edit.assert_awaited_once_with(name="🔢allocation-tracker-1")
+    general.send.assert_not_awaited()
+    old.send.assert_not_awaited()
+
+
 def test_board_choice():
     assert bot.allocation_period_choice(None, None, JAN) == 202701
     assert bot.allocation_period_choice(2026, None, JAN) == 2026

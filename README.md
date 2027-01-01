@@ -40,6 +40,9 @@ Chicago time, and at 10am a dry office memo in the general channel names last mo
 deleted: a season is a date range over the same records, and yearly totals keep counting. Mods can check the next post with
 `/season-preview`.
 
+Each January (from 10am on the 1st), the tracker channel also gets one post with last year's final standings and the new year's
+kickoff, followed by the January board. The count in the channel name switches to the new year at the same time.
+
 Allocation history lives in SQLite at `ALLOCATION_DB_PATH`. **This must point at a mounted
 volume** (`/data/allocations.db`), or every deploy erases the year. The bot prints a warning
 on startup if the path is not under `/data`.
