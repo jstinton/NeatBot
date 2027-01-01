@@ -1,7 +1,7 @@
 """The Last Pour: the New Year's Eve game, on Chicago time, in the "whatcha sippin on" channel.
 
 Members enter their last pour of the year and a resolution from 9 PM. NeatBot reads some out at 10 and 11,
-voting opens at 11:45, and winners get Tater Points at 11:59. Entries are kept, so resolutions can come back later.
+voting opens at 11:45, and winners get Tater Points at 11:59. On February 1 every resolution comes back, and its owner says whether it survived.
 """
 import asyncio
 import json
@@ -30,10 +30,13 @@ STATE_PATH = Path(
 )
 GOLD = discord.Color.from_str("#C9973A")
 WIN_POINTS = 10
+KEPT_POINTS = 10
+HONESTY_POINTS = 3  # for admitting it
 ROASTS_PER_ROUND = 4
 MAX_MENUS = 5  # Discord allows 5 menus of 25 choices on a message
 RETRY_SECONDS = 20
 
+FEBRUARY = 32 * 24  # hours from the start of December 31 to the start of February 1
 # stage: (starts, no longer worth posting after), both as hours and minutes after midnight on December 31
 STAGES = {
     "open": ((21, 0), (23, 30)),
@@ -41,6 +44,8 @@ STAGES = {
     "roast-2": ((23, 0), (23, 30)),
     "vote": ((23, 45), (23, 57)),
     "results": ((23, 59), (26, 0)),
+    "callback": ((FEBRUARY + 18, 0), (FEBRUARY + 36, 0)),  # 6 PM on February 1
+    "reckoning": ((FEBRUARY + 42, 0), (FEBRUARY + 66, 0)),  # 6 PM on February 2
 }
 QUESTIONS = {
     "pour": "🥃 Best last pour",
@@ -82,9 +87,9 @@ def is_serious(entry: dict):
 
 
 def game_year(now: datetime):
-    """The year being finished. Just after midnight it's still last year's game."""
+    """The year being finished. Last year's game runs until its resolutions are settled in February."""
     local = now.astimezone(CHICAGO)
-    return local.year - 1 if local.month == 1 else local.year
+    return local.year - 1 if local.month <= 2 else local.year
 
 
 def at(year: int, when: tuple):
@@ -107,9 +112,29 @@ def voting_open(now: datetime):
     return at(year, STAGES["vote"][0]) <= now < at(year, STAGES["results"][0])
 
 
+def callback_open(now: datetime):
+    year = game_year(now)
+    return at(year, STAGES["callback"][0]) <= now < at(year, STAGES["reckoning"][0])
+
+
+def chunked(lines: list, characters: int = 3800, count: int = 40):
+    """Lines grouped so each group fits in one embed, and pinging its members fits in one message."""
+    groups, size = [[]], 0
+
+    for line in lines:
+        if groups[-1] and (size + len(line) > characters or len(groups[-1]) >= count):
+            groups.append([])
+            size = 0
+
+        groups[-1].append(line)
+        size += len(line) + 2
+
+    return groups
+
+
 def seconds_until_next(now: datetime):
     year = now.astimezone(CHICAGO).year
-    starts = [at(y, start) for y in (year, year + 1) for start, _ in STAGES.values()]
+    starts = [at(y, start) for y in (year - 1, year, year + 1) for start, _ in STAGES.values()]
     return min((start - now).total_seconds() for start in starts if start > now)
 
 
@@ -193,6 +218,20 @@ class VoteView(discord.ui.View):
             ]))
 
 
+class CallbackView(discord.ui.View):
+    def __init__(self, cog: "LastPourCog"):
+        super().__init__(timeout=None)
+        self.cog = cog
+
+    @discord.ui.button(label="I kept it", emoji="😇", style=discord.ButtonStyle.success, custom_id="last-pour:kept")
+    async def kept(self, interaction: discord.Interaction, _button):
+        await self.cog.confess(interaction, True)
+
+    @discord.ui.button(label="I broke it", emoji="💔", style=discord.ButtonStyle.danger, custom_id="last-pour:broke")
+    async def broke(self, interaction: discord.Interaction, _button):
+        await self.cog.confess(interaction, False)
+
+
 class LastPourCog(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
@@ -225,6 +264,7 @@ class LastPourCog(commands.Cog):
 
     async def cog_load(self):
         self.bot.add_view(EnterView(self))
+        self.bot.add_view(CallbackView(self))
 
         for question in QUESTIONS:
             self.bot.add_view(VoteView(self, question))
@@ -277,6 +317,31 @@ class LastPourCog(commands.Cog):
 
         await interaction.response.send_message(text, ephemeral=True)
 
+    async def confess(self, interaction: discord.Interaction, kept: bool):
+        now = self.now()
+        user_id = str(interaction.user.id)
+        game = self.game(interaction.guild.id, game_year(now))
+        entry = game["entries"].get(user_id)
+
+        if not callback_open(now):
+            text = "The books are closed on that one."
+        elif not entry:
+            text = "You didn't make a resolution. Honestly, the safest move of anyone here."
+        else:
+            game.setdefault("kept", {})[user_id] = kept
+            self.save_state()
+            text = f"📜 *{shown(entry['resolution'])}*\n"
+
+            if is_serious(entry):
+                text += "Good on you. " if kept else "That's alright. Tomorrow counts too. "
+                text += "This one stays between us and won't be in tomorrow's post."
+            elif kept:
+                text += f"Marked as **kept**. That's **+{KEPT_POINTS} Tater Points** tomorrow, and we're choosing to believe you."
+            else:
+                text += f"Marked as **broken**. That's **+{HONESTY_POINTS} Tater Points** tomorrow for honesty."
+
+        await interaction.response.send_message(text, ephemeral=True)
+
     # ---------- posts ----------
 
     def roast(self, game: dict, year: int):
@@ -314,12 +379,69 @@ class LastPourCog(commands.Cog):
 
             if ids:
                 lines.append(f"{votes} vote{'' if votes == 1 else 's'}{' each' if len(ids) > 1 else ''} · +{WIN_POINTS} Tater Points")
-                awards += ids[:5]
+                awards += [(user_id, WIN_POINTS) for user_id in ids[:5]]
 
             embed.add_field(name=title, value="\n".join(lines) or "Nobody voted. The jury was busy pouring.", inline=False)
 
         embed.set_footer(text=f"Your resolutions are saved. NeatBot never forgets. See you in {year + 1}.")
         return embed, awards
+
+    def callback(self, game: dict, year: int):
+        """Every resolution, back from the dead. Serious ones aren't listed, but their owners can still answer."""
+        entries = [(user_id, entry) for user_id, entry in game["entries"].items() if not is_serious(entry)]
+        lines = [f"<@{user_id}>: *{shown(entry['resolution'])}*" for user_id, entry in entries]
+        sends = []
+
+        for group in chunked(lines):
+            embed = discord.Embed(description="\n\n".join(group) or None, color=GOLD)
+            sends.append({"content": " ".join(line.split(":")[0] for line in group) or None, "embed": embed})
+
+        sends[0]["embed"].title = f"👻 Your {year + 1} resolutions would like a word"
+        sends[-1]["embed"].add_field(
+            name="Did it survive January?",
+            value=(
+                f"Press a button. Kept it: **+{KEPT_POINTS} Tater Points**. Broke it and admit it: **+{HONESTY_POINTS}**. "
+                "Say nothing and we'll assume the worst.\n\nAnswers close tomorrow at 6 PM Central."
+            ),
+        )
+        sends[-1]["view"] = CallbackView(self)
+        return sends
+
+    def reckoning(self, game: dict, year: int):
+        kept = game.get("kept", {})
+        awards = [(user_id, KEPT_POINTS if survived else HONESTY_POINTS) for user_id, survived in kept.items()]
+        groups = {True: [], False: [], None: []}
+
+        for user_id, entry in game["entries"].items():
+            if not is_serious(entry):
+                groups[kept.get(user_id)].append(f"<@{user_id}>: *{shown(entry['resolution'])}*")
+
+        if not any(groups.values()):
+            return [], awards
+
+        lines = []
+
+        for answer, title in (
+            (True, f"😇 **Kept it, allegedly** (+{KEPT_POINTS} points)"),
+            (False, f"💔 **Broke it and owned it** (+{HONESTY_POINTS} points)"),
+            (None, "🦗 **Said nothing, which says everything**"),
+        ):
+            if groups[answer]:
+                lines += [title, *groups[answer]]
+
+        doomed = self.winners(game, "broken")[0][:5]
+        called = [
+            f"You voted <@{user_id}> most likely to fold. "
+            + {True: "They didn't. Apologize.", False: "They folded. Well called.", None: "No word from them. Draw your own conclusions."}[kept.get(user_id)]
+            for user_id in doomed
+        ]
+        sends = [{"embed": discord.Embed(description="\n".join(group), color=GOLD)} for group in chunked(lines)]
+        sends[0]["embed"].title = f"⚖️ The {year + 1} resolution reckoning"
+
+        if called:
+            sends[-1]["embed"].add_field(name="🔮 How the jury did", value="\n".join(called))
+
+        return sends, awards
 
     def messages(self, stage: str, game: dict, year: int):
         """What to send for a stage, plus anyone it roasts and anyone it awards."""
@@ -357,8 +479,16 @@ class LastPourCog(commands.Cog):
 
             return sends, [], []
 
+        if stage == "callback":
+            return self.callback(game, year), [], []
+
+        if stage == "reckoning":
+            # If February 1 was missed, nobody had a chance to answer.
+            sends, awards = self.reckoning(game, year) if "callback" in game["posted"] else ([], [])
+            return sends, [], awards
+
         embed, awards = self.results(game, year)
-        return [{"content": " ".join(f"<@{user_id}>" for user_id in dict.fromkeys(awards)) or None, "embed": embed}], [], awards
+        return [{"content": " ".join(f"<@{user_id}>" for user_id in dict.fromkeys(user_id for user_id, _ in awards)) or None, "embed": embed}], [], awards
 
     async def post_due(self, now: datetime):
         """Post whatever is due. Returns False if something should be retried."""
@@ -397,8 +527,8 @@ class LastPourCog(commands.Cog):
                 self.save_state()
                 bar_games = self.bot.get_cog("BarGamesCog")
 
-                for user_id in awards if bar_games else []:
-                    bar_games.award(guild.id, int(user_id), WIN_POINTS)
+                for user_id, points in awards if bar_games else []:
+                    bar_games.award(guild.id, int(user_id), points)
 
         return finished
 

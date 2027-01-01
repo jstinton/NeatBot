@@ -18,6 +18,10 @@ def nye(hour, minute=0, second=0):
     return datetime(2026, 12, 31, hour, minute, second, tzinfo=lp.CHICAGO)
 
 
+def feb(day, hour):
+    return datetime(2027, 2, day, hour, tzinfo=lp.CHICAGO)
+
+
 @pytest.fixture(autouse=True)
 def clean():
     lp.STATE_PATH.unlink(missing_ok=True)
@@ -70,7 +74,11 @@ def test_the_schedule():
     assert lp.due_stages(late) == ["results"] and lp.game_year(late) == 2026
     assert lp.due_stages(nye(23, 59) + timedelta(hours=3)) == []
     assert lp.seconds_until_next(nye(20, 59)) == 60
-    assert lp.seconds_until_next(nye(23, 59)) > 300 * 86400
+    assert lp.seconds_until_next(nye(23, 59)) == 32 * 86400 - 5 * 3600 - 59 * 60  # February 1 at 6 PM
+    assert lp.due_stages(feb(1, 17)) == [] and lp.due_stages(feb(1, 18)) == ["callback"]
+    assert lp.due_stages(feb(2, 18)) == ["reckoning"] and lp.due_stages(feb(4, 0)) == []
+    assert lp.game_year(feb(1, 18)) == 2026
+    assert lp.seconds_until_next(feb(2, 17)) == 3600 and lp.seconds_until_next(feb(3, 0)) > 300 * 86400
 
 
 def test_a_whole_night():
@@ -176,3 +184,84 @@ def test_a_big_crowd_fits_in_discords_limits():
 ])
 def test_serious_resolutions(text, serious):
     assert lp.is_serious({"bottle": "W12", "resolution": text}) is serious
+
+
+def test_february():
+    async def run():
+        now = [nye(21)]
+        cog, _, _ = setup_game(now)
+
+        for user_id, resolution in [(1, "buy less"), (2, "no store picks"), (3, "quit drinking"), (4, "share more")]:
+            await cog.enter(click(user_id, f"P{user_id}"), "x", resolution)
+
+        cog.game(9, 2026)["votes"]["broken"] = {"1": "2"}
+        cog.save_state()
+        early = click(1)
+        await cog.confess(early, True)
+        assert "closed" in said(early)
+
+        now[0] = feb(1, 18)
+        cog, sipping, bar = setup_game(now)
+        await cog.post_due(now[0])
+        await cog.post_due(now[0])
+        assert sipping.send.await_count == 1
+        sent = sipping.send.call_args.kwargs
+        assert sent["content"] == "<@1> <@2> <@4>" and "quit drinking" not in sent["embed"].description
+        assert sent["view"].is_persistent()
+
+        await cog.confess(click(1), False)
+        await cog.confess(click(1), True)  # changed their mind
+        await cog.confess(click(2), False)
+        private = click(3)
+        await cog.confess(private, True)
+        assert "between us" in said(private)
+        stranger = click(8)
+        await cog.confess(stranger, True)
+        assert "didn't make" in said(stranger)
+
+        now[0] = feb(2, 18)
+        cog, sipping, bar = setup_game(now)  # a restart keeps the answers
+        await cog.post_due(now[0])
+        await cog.post_due(now[0])
+        embed = sipping.send.call_args.kwargs["embed"]
+        assert sipping.send.await_count == 1 and "<@3>" not in embed.description
+        kept, rest = embed.description.split("💔")
+        broke, silent = rest.split("🦗")
+        assert "<@1>" in kept and "<@2>" in broke and "<@4>" in silent
+        assert "Well called" in embed.fields[0].value
+        assert [call.args for call in bar.award.call_args_list] == [(9, 1, 10), (9, 2, 3), (9, 3, 10)]
+
+    asyncio.run(run())
+
+
+def test_february_stays_quiet_without_a_game_or_a_callback():
+    async def run():
+        cog, sipping, bar = setup_game([feb(1, 18)])
+        await cog.post_due(feb(1, 18))
+        cog.state.clear()
+        cog.game(9, 2026)["entries"]["1"] = {"name": "a", "bottle": "b", "resolution": "c"}
+        await cog.post_due(feb(2, 18))
+        sipping.send.assert_not_called()
+        bar.award.assert_not_called()
+
+    asyncio.run(run())
+
+
+def test_a_big_february_fits_in_discords_limits():
+    async def run():
+        cog, _, _ = setup_game([feb(1, 18)])
+        game = cog.game(9, 2026)
+
+        for resolution in ("*" * 90, "ok"):
+            game["entries"] = {str(10**18 + i): {"name": "x", "bottle": "y", "resolution": resolution} for i in range(200)}
+            game["votes"]["broken"] = {user_id: user_id for user_id in game["entries"]}
+            sends = cog.callback(game, 2026)
+            assert all(len(send["content"]) <= 2000 and len(send["embed"]) <= 6000 for send in sends)
+            assert sum(send["embed"].description.count("<@") for send in sends) == 200
+            assert ["view" in send for send in sends] == [False] * (len(sends) - 1) + [True]
+
+            for send in sends + cog.reckoning(game, 2026)[0]:
+                assert len(send["embed"].description) <= 4096
+                assert all(len(field.value) <= 1024 for field in send["embed"].fields)
+
+    asyncio.run(run())
