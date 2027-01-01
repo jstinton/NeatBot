@@ -6389,6 +6389,7 @@ async def setup_hook():
     await bot.load_extension("bar_games")
     await bot.load_extension("last_pour")
     await bot.load_extension("auto_reactions")
+    await bot.load_extension("midnight_mode")
 
     if not REFERRAL_TRACKING_ENABLED:
         print(
