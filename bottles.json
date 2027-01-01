@@ -16676,5 +16676,137 @@
     "description": "A blend of rye barrels aged 10 years, from a historic Chicago whiskey name brought back in 2026.",
     "source_url": "https://grommesullrich.com/",
     "release_year": 2026
+  },
+  "Bulleit '87": {
+    "name": "Bulleit '87",
+    "aliases": [
+      "bulleit '87",
+      "bulleit 87",
+      "bulleit '87 whiskey"
+    ],
+    "proof": 90,
+    "style": "Blend of bourbon and rye",
+    "distillery": "Bulleit",
+    "msrp": 29.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A permanent blend of Bulleit's Kentucky bourbon and Indiana rye, named for the year the brand was founded.",
+    "source_url": "https://breakingbourbon.com/bourbon-whiskey-press-releases/bulleit-frontier-whiskey-introduces-new-core-expression-bulleit-87-the-distillerys-first-ever-blend-of-bourbon-and-rye",
+    "release_year": 2026
+  },
+  "Hardin's Creek Distillation Series Low Distillation Proof": {
+    "name": "Hardin's Creek Distillation Series Low Distillation Proof",
+    "aliases": [
+      "hardin's creek distillation series low distillation proof",
+      "hardin's creek the dandelion",
+      "hardin's creek low distillation",
+      "the dandelion"
+    ],
+    "proof": 109,
+    "style": "Straight bourbon",
+    "distillery": "James B. Beam",
+    "msrp": 125,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "An 8 year bourbon showing the effect of a low distillation proof, nicknamed The Dandelion; sold in 700ml bottles.",
+    "source_url": "https://breakingbourbon.com/review/hardins-creek-distillation-series-low-distillation-proof-the-dandelion",
+    "release_year": 2026
+  },
+  "Hardin's Creek Distillation Series Middle Distillation Proof": {
+    "name": "Hardin's Creek Distillation Series Middle Distillation Proof",
+    "aliases": [
+      "hardin's creek distillation series middle distillation proof",
+      "hardin's creek the cabin",
+      "hardin's creek middle distillation",
+      "the cabin"
+    ],
+    "proof": 109,
+    "style": "Straight bourbon",
+    "distillery": "James B. Beam",
+    "msrp": 125,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "An 8 year bourbon showing the effect of a middle distillation proof, nicknamed The Cabin; sold in 700ml bottles.",
+    "source_url": "https://breakingbourbon.com/review/hardins-creek-distillation-series-middle-distillation-proof-the-cabin",
+    "release_year": 2026
+  },
+  "Hardin's Creek Distillation Series High Distillation Proof": {
+    "name": "Hardin's Creek Distillation Series High Distillation Proof",
+    "aliases": [
+      "hardin's creek distillation series high distillation proof",
+      "hardin's creek the mountain goat",
+      "hardin's creek high distillation",
+      "the mountain goat"
+    ],
+    "proof": 109,
+    "style": "Straight bourbon",
+    "distillery": "James B. Beam",
+    "msrp": 125,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "An 8 year bourbon showing the effect of a high distillation proof, nicknamed The Mountain Goat; sold in 700ml bottles.",
+    "source_url": "https://breakingbourbon.com/review/hardins-creek-distillation-series-high-distillation-proof-the-mountain-goat",
+    "release_year": 2026
+  },
+  "Orphan Barrel Latverian Cask": {
+    "name": "Orphan Barrel Latverian Cask",
+    "aliases": [
+      "orphan barrel latverian cask",
+      "latverian cask",
+      "orphan barrel avengers doomsday"
+    ],
+    "proof": 92,
+    "style": "American light whiskey",
+    "distillery": "Orphan Barrel",
+    "msrp": 200,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A one-time light whiskey aged over 20 years, released as a tie-in with the film Avengers: Doomsday.",
+    "source_url": "https://breakingbourbon.com/bourbon-whiskey-press-releases/orphan-barrel-unveils-latverian-cask-inspired-by-marvel-studios-avengers-doomsday",
+    "release_year": 2026
+  },
+  "Frank August Horology Collection Reference 26112": {
+    "name": "Frank August Horology Collection Reference 26112",
+    "aliases": [
+      "frank august horology collection reference 26112",
+      "frank august horology",
+      "horology reference 26112"
+    ],
+    "proof": "Varies by barrel, 138.5-148.4",
+    "style": "Single barrel cask strength bourbon",
+    "distillery": "Frank August",
+    "msrp": 399.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 14.5 year Kentucky bourbon bottled barrel by barrel, about 1,500 bottles in all.",
+    "source_url": "https://breakingbourbon.com/bourbon-whiskey-press-releases/frank-august-introduces-horology-collection-an-expression-of-time",
+    "release_year": 2026
+  },
+  "Garrison Brothers Bottled in Bond Fall 2020": {
+    "name": "Garrison Brothers Bottled in Bond Fall 2020",
+    "aliases": [
+      "garrison brothers bottled in bond fall 2020",
+      "garrison brothers bottled in bond",
+      "garrison bib",
+      "garrison bottled in bond"
+    ],
+    "proof": 100,
+    "style": "Bottled-in-bond bourbon",
+    "distillery": "Garrison Brothers",
+    "msrp": 89.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A 6 year Texas bourbon distilled in October 2020, the distillery's second bottled-in-bond release.",
+    "source_url": "https://breakingbourbon.com/bourbon-whiskey-press-releases/garrison-brothers-distillery-announces-second-bottled-in-bond-release",
+    "release_year": 2026
+  },
+  "Chattanooga Whiskey Ranger 111": {
+    "name": "Chattanooga Whiskey Ranger 111",
+    "aliases": [
+      "chattanooga whiskey ranger 111",
+      "ranger 111",
+      "chattanooga ranger"
+    ],
+    "proof": 111,
+    "style": "Tennessee bourbon",
+    "distillery": "Chattanooga Whiskey",
+    "msrp": 59.99,
+    "msrp_source": "Suggested retail, 2026",
+    "description": "A limited single batch picked by members of the U.S. Army's 3rd Ranger Battalion, about 1,800 bottles.",
+    "source_url": "https://breakingbourbon.com/bourbon-whiskey-press-releases/chattanooga-whiskeys-ranger-111",
+    "release_year": 2026
   }
 }
