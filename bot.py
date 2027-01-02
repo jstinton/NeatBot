@@ -27,7 +27,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import allocation_seasons as seasons  # noqa: E402  reads settings, so it comes after load_dotenv
-from auto_reactions import SOMBER  # noqa: E402
+from auto_reactions import SOMBER, is_quiet_channel  # noqa: E402
 
 TOKEN = os.getenv("DISCORD_TOKEN")
 GUILD_ID = os.getenv("GUILD_ID")
@@ -6334,7 +6334,7 @@ def daily_trigger_ready(guild_id: int, trigger: str):
 
 
 async def maybe_send_chat_trigger_image(message: discord.Message):
-    if not message.guild:
+    if not message.guild or is_quiet_channel(message.channel):
         return
 
     # Every trigger in the message posts its image, together in one message.

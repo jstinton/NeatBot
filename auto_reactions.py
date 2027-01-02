@@ -6,6 +6,7 @@ import os
 import random
 import re
 import time
+import unicodedata
 from collections import OrderedDict
 from datetime import timedelta
 
@@ -20,6 +21,10 @@ SKIP_WORDS = {
     if word.strip()
 }
 TEST_WORDS = {"test", "testing"}  # "admin-bot-testing" is for trying the bot, so it reacts there
+# The bot never speaks up on its own in the buy/sell/trade channel. It's found by name, or by ID if these are set.
+QUIET_CHANNEL_IDS = set(re.findall(r"\d+", os.getenv("QUIET_CHANNEL_IDS", "")))
+BUY_SELL_TRADE = re.compile(r"buy(?:ing)?(?:and|n)?sell(?:ing)?(?:and|n|or)?trad(?:e|ing)")
+BST = re.compile(r"(?<![a-z])b[^a-z0-9]*s[^a-z0-9]*t(?![a-z])")
 POTATO = "🥔"  # Tater Court skips bots' potatoes, so the one on a Blanton's isn't a vote
 STARE = "👀"
 STARE_ODDS = 100  # one message in this many
@@ -66,6 +71,24 @@ NOT_A_BOTTLE_PRICE = re.compile(r"\b(?:samples?|\d*\s?oz|ounces?|pours?|glass|sh
 NOT_BOTTLE_WORDS = {"basil", "1910", "1920"}
 
 
+def is_quiet_channel(channel):
+    """True in the buy/sell/trade channel and its threads, where the bot only answers commands and buttons."""
+    for place in (channel, getattr(channel, "parent", None)):
+        if not place:
+            continue
+
+        name = unicodedata.normalize("NFKC", str(getattr(place, "name", ""))).lower()
+
+        if (
+            str(getattr(place, "id", "")) in QUIET_CHANNEL_IDS
+            or BUY_SELL_TRADE.search(re.sub(r"[^a-z]", "", name))
+            or BST.search(name)
+        ):
+            return True
+
+    return False
+
+
 def tidy(text: str):
     return re.sub(r"[^a-z0-9 ]+", " ", text.lower().replace("'", "").replace("’", "")).split()
 
@@ -82,8 +105,11 @@ class AutoReactionCog(commands.Cog):
     # ---------- where it stays quiet ----------
 
     def is_welcome(self, channel):
-        """False in the allocation tracker, orders, mod and announcement channels, and in threads or categories of those."""
+        """False in the buy/sell/trade channel, the allocation tracker, orders, mod and announcement channels, and in threads or categories of those."""
         parent = getattr(channel, "parent", None)
+
+        if is_quiet_channel(channel):
+            return False
 
         if self.bot.is_tracker_channel(channel) or (parent and self.bot.is_tracker_channel(parent)):
             return False

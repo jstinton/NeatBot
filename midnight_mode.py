@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 import discord
 from discord.ext import commands
 
-from auto_reactions import BALLOT, SOMBER
+from auto_reactions import BALLOT, SOMBER, is_quiet_channel
 from holiday_posts import post_channel
 from last_pour import game_channel
 
@@ -155,7 +155,10 @@ class MidnightCog(commands.Cog):
     # ---------- replies ----------
 
     def is_welcome(self, channel):
-        """The same places the automatic reactions go: not orders, mod, announcement or tracker channels."""
+        """The same places the automatic reactions go: not orders, mod, announcement, tracker or buy/sell/trade channels."""
+        if is_quiet_channel(channel):
+            return False
+
         reactions = self.bot.get_cog("AutoReactionCog")
         return reactions.is_welcome(channel) if reactions else not self.bot.is_tracker_channel(channel)
 

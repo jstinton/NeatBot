@@ -18,7 +18,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from auto_reactions import SOMBER
+from auto_reactions import SOMBER, is_quiet_channel
 from holiday_posts import post_channel
 
 
@@ -382,6 +382,9 @@ class EasterEggCog(commands.Cog):
         if message.author.bot or not message.guild or self.bot.is_tracker_channel(message.channel):
             return
 
+        if is_quiet_channel(message.channel):
+            return
+
         text = (message.content or "").replace("’", "'")
 
         try:
@@ -540,6 +543,10 @@ class EasterEggCog(commands.Cog):
 
         try:
             channel = self.bot.get_channel(payload.channel_id) or await self.bot.fetch_channel(payload.channel_id)
+
+            if is_quiet_channel(channel):
+                return
+
             message = await channel.fetch_message(payload.message_id)
             reaction = next((r for r in message.reactions if str(r.emoji) == POTATO), None)
 

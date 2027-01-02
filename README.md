@@ -103,6 +103,10 @@ Secret phrases, Golden Pours, the Angel's Share, Tater Court (react 🥔 enough 
 
 NeatBot sometimes adds an emoji to a member's post (`auto_reactions.py`): 🔥 or 💀 when a post names one bottle and one price, an emoji for words like "Malört", ❌ 👎 or ✅ 👍 plus the word in letter emojis on every "nawr" or "yawr", 🐴 🥔 on every "Blanton's", 🥃 on haul photos, the same emoji once three members have used it, and 👀 on about 1 post in 100. It stays off bad news, votes and raffles, the allocation tracker, and channels with a word from `REACTION_SKIP_WORDS` in their name (unless the name also has "test" or "testing"). It needs **Add Reactions** and **Read Message History**. Set `AUTO_REACTIONS=off` to stop it.
 
+## Quiet Channels
+
+NeatBot never speaks up on its own in the buy/sell/trade channel or its threads: no chat images, quips, secret phrases, Golden Pours, Tater Court, reactions or midnight replies. Slash commands and buttons, such as `/flip`, still work there. The channel is found by name ("buy-sell-trade", "bst" and similar, ignoring emoji). If it has another name, or to silence more channels, set `QUIET_CHANNEL_IDS` to a comma-separated list of channel IDs.
+
 ## Tests
 
 ```sh
